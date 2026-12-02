@@ -3096,5 +3096,115 @@
 "id": "a-demure-sheet",
 "src": "drawings/demure-sheet.webp",
 "thumb": "drawings/thumb/demure-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Cavity / Hole, character sheet (ID 0115)",
+"char": "hole",
+"created": 1796230001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.2,
+"y": 0.5
+},
+"drawn": "Nov 30, 2026",
+"main": true,
+"sheet": {
+"name": "Cavity",
+"id": "0115",
+"date": "Nov 30, 2026",
+"focus_x": 0.2,
+"abilities": [
+{
+"name": "Trypophobia (the Hole Devil)",
+"text": "The ability makes him able to create holes, tiny and huge, and to dig through holes in humans or solid matter. He can also revive himself a few times per 10 years by making nerves reconnect to his brain; the catch is it only works through holes. It also amplifies if the opponent gets scared of even 1 of his holes."
+},
+{
+"name": "Devil form",
+"text": "Devil form is usually his last resort, but it amplifies the holes' power by 3x, and he is able to use wormholes to teleport / dig extremely fast."
+}
+],
+"info": [
+"Containment level: High.",
+"Forms: base form and Devil form.",
+"A 16 year old who was afraid of holes. After being attacked by a devil, he developed the ability to escape through a hole.",
+"The face scar stretches because his mouth gets torn open by each use of Devil form, and it's extremely hard to heal."
+],
+"unclear": []
+},
+"updated": 1796230001000,
+"id": "a-hole-sheet",
+"src": "drawings/hole-sheet.webp",
+"thumb": "drawings/thumb/hole-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Marrowline, character sheet (ID 0103)",
+"char": "marrowline",
+"created": 1796230002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.77,
+"y": 0.5
+},
+"drawn": "Nov 22, 2026",
+"main": true,
+"sheet": {
+"name": "Marrowline",
+"id": "0103",
+"date": "Nov 22, 2026",
+"focus_x": 0.77,
+"abilities": [
+{
+"name": "The Canon Devil",
+"text": "The living embodiment of the fear of cannons. At max, its damage can level entire blocks."
+}
+],
+"info": [
+"Old universe ID: 5927.",
+"Height: 6.6. Nationality: German.",
+"It formed in hell and is extremely intelligent, almost being able of speech.",
+"It's been said a huge scent of gunpowder appears around where he is, and Fal-125 struggles to even fight against it.",
+"It originally appeared in Germany, but Fal-125 thinks it snuck there from an airplane when first appearing. This would explain the slaughter he committed at Rhein-Main Airport, where he killed 200+ people.",
+"Cannon-like head with fuses; three armors; bone wires; cannons on the arms (another cannon on the other arm).",
+"The orange parts turn red when firing; matches as fingers.",
+"Angered form: its head during it (small drawing)."
+],
+"unclear": [
+"\"Three armors is bone wires\": the arrow labels near the chest are hard to read."
+]
+},
+"updated": 1796230002000,
+"id": "a-marrowline-sheet",
+"src": "drawings/marrowline-sheet.webp",
+"thumb": "drawings/thumb/marrowline-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "ID 0140, first drawing",
+"char": "c0140",
+"created": 1796230003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.22,
+"y": 0.5
+},
+"drawn": "",
+"main": true,
+"sheet": {
+"name": "",
+"id": "0140",
+"date": "",
+"focus_x": 0.22,
+"abilities": [],
+"info": [
+"The name and ability lines on the sheet are still empty."
+],
+"unclear": []
+},
+"updated": 1796230003000,
+"id": "a-new0140-sheet",
+"src": "drawings/new0140-sheet.webp",
+"thumb": "drawings/thumb/new0140-sheet.webp"
 }
 ]
