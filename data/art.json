@@ -3025,5 +3025,76 @@
 "id": "a-xekna-sheet",
 "src": "drawings/xekna-sheet.webp",
 "thumb": "drawings/thumb/xekna-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Caspic, character sheet (ID 0105)",
+"char": "caspic",
+"created": 1796220001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.17,
+"y": 0.5
+},
+"drawn": "Nov 30, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Ability Canceller",
+"text": "Cancels literally any ability used against him."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.17,
+"id": "0105",
+"info": [],
+"name": "Caspic",
+"unclear": []
+},
+"updated": 1796220001000,
+"id": "a-caspic-sheet",
+"src": "drawings/caspic-sheet.webp",
+"thumb": "drawings/thumb/caspic-sheet.webp"
+},
+{
+"ar": 1.779,
+"caption": "Demure, character sheet (ID 0104)",
+"char": "demure",
+"created": 1796220002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.19,
+"y": 0.55
+},
+"drawn": "Nov 30, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Nature's Call",
+"text": "Adapts his body based on the season. In the winter his body is extremely warm, and his attacks also have effects based on the season: Winter = Freezing, Summer = Incinerate, Autumn = Soaked, Spring = Leeched. It specifically sucks out heat from anything it can, which is why his attacks still give a freezing effect."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.19,
+"id": "0104",
+"name": "Demure",
+"info": [
+"Scent: grass.",
+"His hair turns white in the winter.",
+"Fur hood (brownish stuff).",
+"Camo clothes, and a lot of his skin is covered with moss/grass.",
+"Real name: Horea. His name comes from all his life in nature alone; it would make anyone insane.",
+"He's 18-22 (he's sure)."
+],
+"unclear": [
+"\"He's 18-22 (he's sure)\": the last words are hard to read."
+]
+},
+"updated": 1796220002000,
+"id": "a-demure-sheet",
+"src": "drawings/demure-sheet.webp",
+"thumb": "drawings/thumb/demure-sheet.webp"
 }
 ]

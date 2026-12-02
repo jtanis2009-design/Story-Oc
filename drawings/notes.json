@@ -351,5 +351,46 @@
    "uquna-ugoonu-2023.webp (\"Ugoonu\", 19/7 2023?, Guts and Glory)",
    "uquna-ugomo-2023.webp (\"Ugomo\", 7 July 2023?, Guts and Glory)"
   ]
+ },
+ "caspic": {
+  "sheet": {
+   "abilities": [
+    {
+     "name": "Ability Canceller",
+     "text": "Cancels literally any ability used against him."
+    }
+   ],
+   "date": "Nov 30, 2026",
+   "focus_x": 0.17,
+   "id": "0105",
+   "info": [],
+   "name": "Caspic",
+   "unclear": []
+  }
+ },
+ "demure": {
+  "sheet": {
+   "abilities": [
+    {
+     "name": "Nature's Call",
+     "text": "Adapts his body based on the season. In the winter his body is extremely warm, and his attacks also have effects based on the season: Winter = Freezing, Summer = Incinerate, Autumn = Soaked, Spring = Leeched. It specifically sucks out heat from anything it can, which is why his attacks still give a freezing effect."
+    }
+   ],
+   "date": "Nov 30, 2026",
+   "focus_x": 0.19,
+   "id": "0104",
+   "name": "Demure",
+   "info": [
+    "Scent: grass.",
+    "His hair turns white in the winter.",
+    "Fur hood (brownish stuff).",
+    "Camo clothes, and a lot of his skin is covered with moss/grass.",
+    "Real name: Horea. His name comes from all his life in nature alone; it would make anyone insane.",
+    "He's 18-22 (he's sure)."
+   ],
+   "unclear": [
+    "\"He's 18-22 (he's sure)\": the last words are hard to read."
+   ]
+  }
  }
 }
