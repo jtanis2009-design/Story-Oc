@@ -1,5 +1,5 @@
 {
-"version": "FAL-125 v289",
+"version": "FAL-125 v313",
 "characters": [
 {
 "key": "book1",
@@ -18,6 +18,8 @@
 "recruit": [],
 "sprite": "",
 "origin": "book",
+"versions": [],
+"gallery": [],
 "book": {
 "ability": "???",
 "abilityPlus": "???",
@@ -28,9 +30,7 @@
 "awakened": "???",
 "notes": "Playable in the side quest Never Ending Battle (v181) as God. 6 moves, cannot be defeated. Not part of the normal roster.",
 "source": "Book"
-},
-"versions": [],
-"gallery": []
+}
 },
 {
 "key": "book2",
@@ -49,6 +49,8 @@
 "recruit": [],
 "sprite": "",
 "origin": "book",
+"versions": [],
+"gallery": [],
 "book": {
 "ability": "???",
 "abilityPlus": "???",
@@ -59,9 +61,7 @@
 "awakened": "???",
 "notes": "Playable in the side quest Never Ending Battle (v181) as Satan. 6 moves, cannot be defeated. Not part of the normal roster.",
 "source": "Book"
-},
-"versions": [],
-"gallery": []
+}
 },
 {
 "key": "snavo",
@@ -108,15 +108,36 @@
 "containment": "High",
 "scent": "Wet Slate",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Hybrid",
 "awakened": "No",
 "notes": "",
 "source": "Book"
 },
 "sprite": "sprites/snavo.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v294",
+"src": "sprites/ver/snavo_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v295",
+"src": "sprites/ver/snavo_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/snavo_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/snavo_ko.webp"
+},
 {
 "label": "Horror Drawing",
 "kind": "drawing",
@@ -181,7 +202,7 @@
 "containment": "High",
 "scent": "Burnt Copper",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Hybrid",
 "awakened": "No",
 "notes": "V272 buff (balance test: one of the weakest): HP and DEF raised, Constrict and Shared Skin now Taunt, Symbiote Claws heals 50%.",
 "source": "Book"
@@ -196,7 +217,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/sna_v2.webp"
 }
 ],
@@ -282,7 +303,7 @@
 "containment": "High",
 "scent": "Scorched Rubber",
 "threat": "High",
-"bookType": "Demon/Devil",
+"bookType": "Demon",
 "awakened": "No",
 "notes": "",
 "source": "Book"
@@ -323,7 +344,7 @@
 "name": "Fuja",
 "id": "0006",
 "role": "Tank",
-"type": "Other",
+"type": "Cosmic",
 "title": "Black Hole",
 "color": "#5c8cff",
 "build": "Regenerator",
@@ -367,7 +388,7 @@
 "containment": "Low",
 "scent": "Unlit match heads",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Cosmic",
 "awakened": "No",
 "notes": "",
 "source": "Book"
@@ -461,8 +482,29 @@
 },
 "sprite": "sprites/radiant.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v290",
+"src": "sprites/ver/radiant_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v291–v295",
+"src": "sprites/ver/radiant_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/radiant_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/radiant_ko.webp"
+},
 {
 "label": "Prologue look (temporary art)",
 "kind": "form",
@@ -531,7 +573,7 @@
 "containment": "Medium",
 "scent": "Cold glass",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Demon",
 "awakened": "No",
 "notes": "v199 healer identity: PULSE healer. Watchful Eye 30% (every turn); Infused Eyes 18% every 3 turns; eyes regrow at 50% HP with Guard.",
 "source": "Book"
@@ -540,6 +582,21 @@
 "origin": "game",
 "versions": [],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/eyianix_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/eyianix_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_eyianix_classic.webp"
+},
 {
 "label": "Horror Drawing",
 "kind": "drawing",
@@ -562,7 +619,7 @@
 "name": "Tulu",
 "id": "0009",
 "role": "Damage",
-"type": "Other",
+"type": "Machine",
 "title": "Power Cord",
 "color": "#ff9a3c",
 "build": "Charger",
@@ -606,19 +663,35 @@
 "containment": "High (Requires Air-Gapped Isolation)",
 "scent": "Static Electricity",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "",
 "source": "Book"
 },
 "sprite": "sprites/tulu.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v290",
+"src": "sprites/ver/tulu_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v291–v295",
+"src": "sprites/ver/tulu_v2.webp"
+}
+],
 "gallery": [
 {
-"label": "Classic",
-"kind": "skin",
-"src": "sprites/alt/skin_tulu_classic.webp"
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/tulu_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/tulu_ko.webp"
 },
 {
 "label": "Horror Drawing",
@@ -686,7 +759,7 @@
 "containment": "High",
 "scent": "Blood",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Hybrid",
 "awakened": "No",
 "notes": "",
 "source": "Book"
@@ -695,6 +768,21 @@
 "origin": "game",
 "versions": [],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/vor_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/vor_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_vor_classic.webp"
+},
 {
 "label": "Scribble Original",
 "kind": "drawing",
@@ -761,15 +849,36 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Demon/Devil",
+"bookType": "Demon",
 "awakened": "No",
 "notes": "",
 "source": "Book"
 },
 "sprite": "sprites/renku.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v294",
+"src": "sprites/ver/renku_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v295",
+"src": "sprites/ver/renku_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/renku_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/renku_ko.webp"
+},
 {
 "label": "Scribble Original",
 "kind": "drawing",
@@ -867,7 +976,7 @@
 "name": "Void",
 "id": "0013",
 "role": "Damage",
-"type": "Other",
+"type": "Cosmic",
 "title": "Hollow Weaver",
 "color": "#c9c4ff",
 "build": "Charger",
@@ -904,7 +1013,7 @@
 "containment": "Extreme",
 "scent": "Ozone",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Cosmic",
 "awakened": "???",
 "notes": "",
 "source": "Book"
@@ -1045,7 +1154,7 @@
 "containment": "High",
 "scent": "Rotting Organic",
 "threat": "High",
-"bookType": "Demon/Human",
+"bookType": "Hybrid",
 "awakened": "No",
 "notes": "Brought over from old universe, still good for this one, doesn't need a rework.",
 "source": "Book"
@@ -1149,14 +1258,14 @@
 "name": "Anigari",
 "id": "0017",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "Bullseye Paradox",
 "color": "#ff3b5c",
 "build": "Regenerator",
 "stats": {
-"hp": 140,
+"hp": 157,
 "atk": 11,
-"def": 10,
+"def": 11,
 "spd": 10
 },
 "passive": "Instability: 20% of enemy attacks aimed at her pass straight through her body. Reconstruction: if she is downed while an ally holds a Piece of her (Feed a Piece), she incarnates in them and gets back up.",
@@ -1186,7 +1295,7 @@
 "containment": "Extreme",
 "scent": "Spinal Fluid",
 "threat": "High",
-"bookType": "Demon/Human",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Brought over from old universe, still good for this one, doesn't need a rework.",
 "source": "Book"
@@ -1195,6 +1304,21 @@
 "origin": "game",
 "versions": [],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/anigari_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/anigari_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_anigari_classic.webp"
+},
 {
 "label": "Original Drawing",
 "kind": "drawing",
@@ -1217,7 +1341,7 @@
 "name": "Sadie & The Stray",
 "id": "0018",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Good Girl",
 "color": "#6b4a2a",
 "build": "Warden",
@@ -1254,7 +1378,7 @@
 "containment": "High",
 "scent": "Blood",
 "threat": "Low",
-"bookType": "Human/Other",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Brought over from old universe, still good for this one, doesn't need a rework. V272 buff (balance test: one of the weakest): HP and DEF raised, heals stronger.",
 "source": "Book"
@@ -1290,14 +1414,14 @@
 "name": "Flick",
 "id": "0019",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "The Flipside",
 "color": "#5a1a1a",
 "build": "Retaliator",
 "stats": {
-"hp": 150,
+"hp": 165,
 "atk": 10,
-"def": 12,
+"def": 13,
 "spd": 6
 },
 "passive": "Invisible Threat: Flick can't be seen or targeted by enemies until Flipside Transfer turns him active and Taunting. Eye Contact forces a look into his mouth — it stuns him too, so use it with care.",
@@ -1327,7 +1451,7 @@
 "containment": "High",
 "scent": "Nothing",
 "threat": "High",
-"bookType": "Human",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Brought over from old universe, still good for this one, doesn't need a rework.",
 "source": "Book"
@@ -1336,6 +1460,21 @@
 "origin": "game",
 "versions": [],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/flick_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/flick_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_flick_classic.webp"
+},
 {
 "label": "Deep Flipside",
 "kind": "recolour",
@@ -1353,7 +1492,7 @@
 "name": "Hound Dog",
 "id": "0020",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Human Protocol",
 "color": "#8a5a3c",
 "build": "Hunter",
@@ -1390,7 +1529,7 @@
 "containment": "High",
 "scent": "Blood/meat",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Brought over from old universe, still good for this one, doesn't need a rework.",
 "source": "Book"
@@ -1416,13 +1555,13 @@
 "name": "Cloak",
 "id": "0021",
 "role": "Damage",
-"type": "Other",
+"type": "Anomaly",
 "title": "Kinetic Blast",
 "color": "#8a2fc0",
 "build": "Bomber",
 "stats": {
-"hp": 95,
-"atk": 15,
+"hp": 103,
+"atk": 16.2,
 "def": 5,
 "spd": 11
 },
@@ -1453,7 +1592,7 @@
 "containment": "High",
 "scent": "Hot brake pads",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Nothing it touches is ever finished with.",
 "source": "Generated"
@@ -1479,7 +1618,7 @@
 "name": "Serpentine",
 "id": "0022",
 "role": "Healer",
-"type": "Other",
+"type": "Cosmic",
 "title": "Drop of Sand",
 "color": "#d8d0c0",
 "build": "Medic",
@@ -1516,15 +1655,36 @@
 "containment": "Medium",
 "scent": "Dry sand and old coins",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Cosmic",
 "awakened": "No",
 "notes": "Tongue grows another slither with every sleep. v199 buff: HP 100>112, ATK 10>11, DEF 6, SPD 9>10; Hooked Fang 1.0x, 35% leech; Waking Dream 32%; Drop of Sand 20% + Slow 3 turns. V272 buff (balance test: one of the weakest): HP and DEF raised, heals stronger.",
 "source": "Generated"
 },
 "sprite": "sprites/serpentine.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v293",
+"src": "sprites/ver/serpentine_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v294–v295",
+"src": "sprites/ver/serpentine_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/serpentine_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/serpentine_ko.webp"
+},
 {
 "label": "Plague Doctor",
 "kind": "recolour",
@@ -1547,7 +1707,7 @@
 "color": "#8a1a1a",
 "build": "Controller",
 "stats": {
-"hp": 102,
+"hp": 112,
 "atk": 14,
 "def": 6,
 "spd": 10
@@ -1589,6 +1749,21 @@
 "versions": [],
 "gallery": [
 {
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/felodese_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/felodese_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_felodese_classic.webp"
+},
+{
 "label": "Ashen Vow",
 "kind": "recolour",
 "filter": "hue-rotate(200deg) brightness(.8) saturate(1.2)"
@@ -1605,7 +1780,7 @@
 "name": "Dragonfire",
 "id": "0024",
 "role": "Tank",
-"type": "Other",
+"type": "Machine",
 "title": "Mech Circuit",
 "color": "#8a2a2a",
 "build": "Guardian",
@@ -1642,7 +1817,7 @@
 "containment": "High",
 "scent": "Burnt solder",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "Dead soldier kept moving inside a cyborg shell.",
 "source": "Generated"
@@ -1678,9 +1853,9 @@
 "color": "#3a1a4a",
 "build": "Protector",
 "stats": {
-"hp": 150,
+"hp": 168,
 "atk": 11,
-"def": 10,
+"def": 12,
 "spd": 6
 },
 "passive": "Forced Fusion: forces things together to make something new, whether they want to merge or not. Fuse Together and Abomination bind allies to him: a Fused ally passes a share of every hit to Devic (softened by his DEF). He heals as he fuses and braces with +20% DEF, so he can hold the load.",
@@ -1725,7 +1900,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/devic_v2.webp"
 }
 ],
@@ -1825,7 +2000,7 @@
 "name": "Iris",
 "id": "0027",
 "role": "Tank",
-"type": "Other",
+"type": "Hybrid",
 "title": "Morphomane",
 "color": "#6a1a1a",
 "build": "Regenerator",
@@ -1862,7 +2037,7 @@
 "containment": "Medium",
 "scent": "Wet soil",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Hybrid",
 "awakened": "No",
 "notes": "Semi-immortal; regenerates between incidents.",
 "source": "Generated"
@@ -2024,14 +2199,14 @@
 "name": "Lifewire",
 "id": "0030",
 "role": "Tank",
-"type": "Other",
+"type": "Machine",
 "title": "Lifewire",
 "color": "#ff2020",
 "build": "Regenerator",
 "stats": {
-"hp": 150,
+"hp": 173,
 "atk": 11,
-"def": 11,
+"def": 13,
 "spd": 8
 },
 "passive": "Lifewire: wires across its body passively steal power and electricity from anything nearby, and every blow he takes earths into him as 1 Charge. He soaks it, stores it, and pays it back in a Discharge that also hardens him. Got caught in a tub of wires on a job site, which burned him into something unrecognizable.",
@@ -2061,7 +2236,7 @@
 "containment": "High (Requires Air-Gapped Isolation)",
 "scent": "Hot copper",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "Drains nearby power; stores it for later.",
 "source": "Generated"
@@ -2157,7 +2332,7 @@
 "name": "Dia",
 "id": "0032",
 "role": "Tank",
-"type": "Hybrid",
+"type": "Anomaly",
 "title": "Frozen Clock",
 "color": "#2a8ac0",
 "build": "Disruptor",
@@ -2194,7 +2369,7 @@
 "containment": "Low",
 "scent": "Snowmelt",
 "threat": "Medium",
-"bookType": "Hybrid",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Former Neico Clan soldier.",
 "source": "Generated"
@@ -2225,7 +2400,7 @@
 "name": "Sunshine",
 "id": "0033",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Killer Sunrise",
 "color": "#8a1a1a",
 "build": "Burst",
@@ -2262,7 +2437,7 @@
 "containment": "High",
 "scent": "Sunscreen",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Strikes at dawn. Night staff report no incidents.",
 "source": "Generated"
@@ -2288,7 +2463,7 @@
 "name": "Akuna",
 "id": "0034",
 "role": "Damage",
-"type": "Other",
+"type": "Demon",
 "title": "Thy Devourer",
 "color": "#7a2bd1",
 "build": "Leech",
@@ -2325,7 +2500,7 @@
 "containment": "High",
 "scent": "Spoiled milk",
 "threat": "Extreme",
-"bookType": "Other",
+"bookType": "Demon",
 "awakened": "No",
 "notes": "Containment level confirmed High in game data.",
 "source": "Generated"
@@ -2356,9 +2531,9 @@
 "color": "#9a2a2a",
 "build": "Retaliator",
 "stats": {
-"hp": 140,
+"hp": 171,
 "atk": 12,
-"def": 11,
+"def": 14,
 "spd": 6
 },
 "passive": "Spiked Hide: whoever hits him takes 15% of that damage back. Barbed Swipe and Hardened Hide grow his Spikes (max 5, +6% ATK each, resets each wave).",
@@ -2414,14 +2589,14 @@
 "name": "Sleepy",
 "id": "0036",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Sleep Powder",
 "color": "#e04545",
 "build": "Debuffer",
 "stats": {
-"hp": 105,
+"hp": 116,
 "atk": 11,
-"def": 6,
+"def": 7,
 "spd": 11
 },
 "passive": "Sleep Powder: dust from her moth wings. Moth Rake heals the most hurt ally, Lullaby Scales mend and shield one friend, and Sleep Powder slows every enemy while the strongest one drops off to sleep.",
@@ -2451,7 +2626,7 @@
 "containment": "Low",
 "scent": "Lavender and dust",
 "threat": "Low",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Moth-wing dust causes sleep. Wear a mask.",
 "source": "Generated"
@@ -2477,7 +2652,7 @@
 "name": "Spiral",
 "id": "0037",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "Spiral Gut",
 "color": "#8a1010",
 "build": "Disruptor",
@@ -2514,7 +2689,7 @@
 "containment": "Medium",
 "scent": "Stomach acid",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Something turns inside it. Do not ask what.",
 "source": "Generated"
@@ -2529,7 +2704,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/whorl_v2.webp"
 }
 ],
@@ -2561,7 +2736,7 @@
 "name": "Nukasaurus",
 "id": "0038",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Poison Nuke",
 "color": "#6a2ad0",
 "build": "Plague",
@@ -2605,7 +2780,7 @@
 "containment": "High",
 "scent": "Wet ash and citrus",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Fal-125 experiment: dinosaur DNA fused with living entities.",
 "source": "Generated"
@@ -2706,14 +2881,14 @@
 "name": "Sinkhole",
 "id": "0040",
 "role": "Tank",
-"type": "Other",
+"type": "Human",
 "title": "Four Syringes",
 "color": "#7a2bd0",
 "build": "Bruiser",
 "stats": {
-"hp": 150,
+"hp": 173,
 "atk": 12,
-"def": 10,
+"def": 12,
 "spd": 7
 },
 "passive": "Containment Level: Medium. A huge masked brute that needs his four syringes to survive (Purple, Yellow, Blue, Red), each one mixed with his own blood and each with a price. Purple, Yellow and Blue build Dose (max 5, resets each wave): each Dose is +5% DEF and +4% ATK. The needles no longer have a downside; the Red Syringe still does. The Red Syringe, Final Mode, is only ever his Divine Ultimate and spends every Dose. He wants to quit, but can't. He has a daughter he misses.",
@@ -2750,7 +2925,7 @@
 "containment": "Medium",
 "scent": "Antiseptic and mud",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Containment level Medium per game data.",
 "source": "Generated"
@@ -2786,9 +2961,9 @@
 "color": "#e8b400",
 "build": "Guardian",
 "stats": {
-"hp": 160,
+"hp": 192,
 "atk": 11,
-"def": 11,
+"def": 14,
 "spd": 5
 },
 "passive": "Containment Level: Medium. A 29-year-old man who absorbs gold from anything into his body, making it sturdier. Gold runs through him like veins and about 70% of his body is gold. He must purge it every 8 days (sacrificing most of it) and can pull in all the gold within 10 km. Every move builds Gold (max 5, +5% DEF each, resets each wave); Purge the Gold spends it all.",
@@ -2856,7 +3031,7 @@
 "name": "Nose",
 "id": "0042",
 "role": "Damage",
-"type": "Other",
+"type": "Human",
 "title": "Fireworks",
 "color": "#e0342a",
 "build": "Bomber",
@@ -2893,7 +3068,7 @@
 "containment": "Medium",
 "scent": "Stale popcorn",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Wears a stitched-on copy of its own face.",
 "source": "Generated"
@@ -2924,7 +3099,7 @@
 "name": "The Watcher",
 "id": "0043",
 "role": "Damage",
-"type": "Other",
+"type": "Anomaly",
 "title": "Screech",
 "color": "#d01010",
 "build": "Leech",
@@ -2961,7 +3136,7 @@
 "containment": "High",
 "scent": "Cold static",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Scream is not to be recorded.",
 "source": "Generated"
@@ -2992,7 +3167,7 @@
 "name": "Maw",
 "id": "0044",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "Needy Spiral",
 "color": "#d01818",
 "build": "Protector",
@@ -3036,7 +3211,7 @@
 "containment": "High",
 "scent": "Warm breath",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Tank since v140.2: Taunts, counters every hit, Banana Chips add ATK and DEF. Containment level High per game data.",
 "source": "Generated"
@@ -3067,13 +3242,13 @@
 "name": "Back Shatter",
 "id": "0045",
 "role": "Damage",
-"type": "Other",
+"type": "Cosmic",
 "title": "Mini Black Hole",
 "color": "#e0304a",
 "build": "Controller",
 "stats": {
-"hp": 112,
-"atk": 15,
+"hp": 118,
+"atk": 15.8,
 "def": 7,
 "spd": 8
 },
@@ -3111,7 +3286,7 @@
 "containment": "High",
 "scent": "Ozone and dust",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Cosmic",
 "awakened": "No",
 "notes": "Back collapsed into a mini black hole; still mobile.",
 "source": "Generated"
@@ -3191,8 +3366,29 @@
 },
 "sprite": "sprites/weepingangel.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v291",
+"src": "sprites/ver/weepingangel_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v292–v295",
+"src": "sprites/ver/weepingangel_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/weepingangel_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/weepingangel_ko.webp"
+},
 {
 "label": "Moonstone Mourner",
 "kind": "recolour",
@@ -3353,7 +3549,7 @@
 "name": "Seam",
 "id": "0049",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Virtual",
 "title": "Missing Texture",
 "color": "#1ab8a8",
 "build": "Medic",
@@ -3390,7 +3586,7 @@
 "containment": "Medium",
 "scent": "Fresh fabric",
 "threat": "Low",
-"bookType": "Hybrid",
+"bookType": "Virtual",
 "awakened": "No",
 "notes": "Her real model failed to load. v199 healer identity: TRIAGE healer. Re-Render heals 18% + up to 22% by missing HP and builds Missing Texture; Full Reload 16% + 5% per stack. V272 buff (balance test: one of the weakest): HP and DEF raised, heals stronger.",
 "source": "Generated"
@@ -3405,7 +3601,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/seam_v2.webp"
 }
 ],
@@ -3437,14 +3633,14 @@
 "name": "Glitch",
 "id": "0050",
 "role": "Tank",
-"type": "Other",
+"type": "Virtual",
 "title": "Digital Death",
 "color": "#e01010",
 "build": "Disruptor",
 "stats": {
-"hp": 155,
+"hp": 178,
 "atk": 11,
-"def": 12,
+"def": 14,
 "spd": 6
 },
 "passive": "Containment Level: Unknown. It grows a size and a head taller every time it's provoked, hardening as it goes — and nobody has seen what it looks like once it stops growing. IDENTITY, grow as enemies hit it and unleash the Chaos: every enemy hit on Glitch builds +1 Chaos (max 5) and a little DEF, and Digital Death cashes all of it out.",
@@ -3474,7 +3670,7 @@
 "containment": "Unknown",
 "scent": "Hot plastic",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Virtual",
 "awakened": "???",
 "notes": "Containment level Unknown per game data.",
 "source": "Generated"
@@ -3489,7 +3685,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/glitch_v2.webp"
 }
 ],
@@ -3584,7 +3780,7 @@
 "name": "Goodbye",
 "id": "0052",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "Last Face You See",
 "color": "#1a4bff",
 "build": "Guardian",
@@ -3621,15 +3817,36 @@
 "containment": "Extreme",
 "scent": "Nothing (scent fades after leaving)",
 "threat": "Extreme",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "???",
 "notes": "No one remembers meeting it.",
 "source": "Generated"
 },
 "sprite": "sprites/goodbye.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v290",
+"src": "sprites/ver/goodbye_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v291–v295",
+"src": "sprites/ver/goodbye_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/goodbye_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/goodbye_ko.webp"
+},
 {
 "label": "Cheshire Purple",
 "kind": "recolour",
@@ -3647,7 +3864,7 @@
 "name": "Eye of Sin",
 "id": "0053",
 "role": "Tank",
-"type": "Other",
+"type": "Cosmic",
 "title": "Sight Seeing",
 "color": "#1f2fff",
 "build": "Disruptor",
@@ -3691,7 +3908,7 @@
 "containment": "Extreme",
 "scent": "Warm orange peel",
 "threat": "Extreme",
-"bookType": "Other",
+"bookType": "Cosmic",
 "awakened": "???",
 "notes": "Many eyes, some of them floating.",
 "source": "Generated"
@@ -3776,6 +3993,21 @@
 "versions": [],
 "gallery": [
 {
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/envival_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/envival_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_envival_classic.webp"
+},
+{
 "label": "Original Drawing",
 "kind": "drawing",
 "src": "sprites/alt/skin_envival_drawing.webp"
@@ -3812,7 +4044,7 @@
 "name": "Inkating",
 "id": "0055",
 "role": "Healer",
-"type": "Other",
+"type": "Anomaly",
 "title": "Leeching Ink",
 "color": "#5a5a5a",
 "build": "Medic",
@@ -3849,7 +4081,7 @@
 "containment": "Medium",
 "scent": "Printer ink",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Cartoon from the 1930s, drawn in black and grey wash. V271 rework (the eraser): Ink Siphon strips an enemy buff, Redraw gives back recent damage, Fresh Page wipes bad statuses off the party and buffs off the enemy.",
 "source": "Generated"
@@ -4008,7 +4240,7 @@
 "name": "Corridor Stalker",
 "id": "0058",
 "role": "Damage",
-"type": "Other",
+"type": "Anomaly",
 "title": "Neverland",
 "color": "#d6d6e0",
 "build": "Controller",
@@ -4052,7 +4284,7 @@
 "containment": "High",
 "scent": "Damp carpet",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Stands 7.3 ft. Neck stretches.",
 "source": "Generated"
@@ -4141,7 +4373,7 @@
 "name": "Haz-378",
 "id": "0060",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Human",
 "title": "Ability: Charge",
 "color": "#d62b24",
 "build": "Medic",
@@ -4178,7 +4410,7 @@
 "containment": "Low",
 "scent": "Rubber and cold medicine",
 "threat": "Low",
-"bookType": "Hybrid",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Carries charge for the team.",
 "source": "Generated"
@@ -4204,7 +4436,7 @@
 "name": "Claire",
 "id": "0061",
 "role": "Damage",
-"type": "Other",
+"type": "Anomaly",
 "title": "Not Here To Be Loved",
 "color": "#e0b020",
 "build": "Burst",
@@ -4241,7 +4473,7 @@
 "containment": "Medium",
 "scent": "Bath water",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Glued back together many times.",
 "source": "Generated"
@@ -4272,7 +4504,7 @@
 "name": "Still-06",
 "id": "0062",
 "role": "Healer",
-"type": "Other",
+"type": "Anomaly",
 "title": "Stillborn Superstar",
 "color": "#8fe8c8",
 "build": "Debuffer",
@@ -4309,7 +4541,7 @@
 "containment": "Medium",
 "scent": "Baby powder",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Two knotted cords. Do not cut them. V272 buff (balance test: one of the weakest): HP and DEF raised, heals stronger.",
 "source": "Generated"
@@ -4335,7 +4567,7 @@
 "name": "Creep",
 "id": "0063",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "It Takes 2 To Kill Me",
 "color": "#a8c92a",
 "build": "Retaliator",
@@ -4372,14 +4604,25 @@
 "containment": "Medium",
 "scent": "Hairspray and cut grass",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Takes two to kill.",
 "source": "Generated"
 },
 "sprite": "sprites/creep.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v291",
+"src": "sprites/ver/creep_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v292–v295",
+"src": "sprites/ver/creep_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Rust Riot",
@@ -4598,7 +4841,7 @@
 "name": "Smiley.wires",
 "id": "0067",
 "role": "Healer",
-"type": "Other",
+"type": "Virtual",
 "title": "Power Outage",
 "color": "#e8232b",
 "build": "Debuffer",
@@ -4632,7 +4875,7 @@
 "containment": "Medium",
 "scent": "Burning dust",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Virtual",
 "awakened": "No",
 "notes": "Held together by error scribbles.",
 "source": "Generated"
@@ -4708,8 +4951,29 @@
 },
 "sprite": "sprites/walker.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v293",
+"src": "sprites/ver/walker_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v294–v295",
+"src": "sprites/ver/walker_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/walker_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/walker_ko.webp"
+},
 {
 "label": "Frostbitten",
 "kind": "recolour",
@@ -4732,9 +4996,9 @@
 "color": "#8a0f10",
 "build": "Disruptor",
 "stats": {
-"hp": 150,
+"hp": 168,
 "atk": 11,
-"def": 10,
+"def": 12,
 "spd": 6
 },
 "passive": "A hulking red demon: curved horns, swept-back spikes, black visor eyes, a grin of needle teeth, a stitched jacket studded with yellow rivets. His ability is listed as ???. He lives on the edge of losing himself, like a man with too much chrome. Psychosis (max 5, resets each wave): every hit he takes and every Gnash raises it, each point is +6% damage, and his spikes lash back at attackers for 0.25x (+0.05x per point). At 5 he goes GONE for 2 turns: +50% ATK, but Gnash becomes three unaimed bites at random enemies (never his allies), and when it ends he crashes (loses 12% max HP, is Stunned 1 turn, drops to 2 Psychosis). Hold It Together pulls him back while he still can. Break Down spends 3 Psychosis on purpose to hit the whole line.",
@@ -4795,8 +5059,8 @@
 "color": "#3a3a40",
 "build": "Bomber",
 "stats": {
-"hp": 106,
-"atk": 14,
+"hp": 114,
+"atk": 15.1,
 "def": 6,
 "spd": 10
 },
@@ -4842,7 +5106,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/ronin_v2.webp"
 }
 ],
@@ -4874,14 +5138,14 @@
 "name": "Hollowpoint",
 "id": "0071",
 "role": "Healer",
-"type": "Other",
+"type": "Cosmic",
 "title": "Leeching Void",
 "color": "#b01818",
 "build": "Leech",
 "stats": {
-"hp": 104,
+"hp": 114,
 "atk": 12,
-"def": 6,
+"def": 7,
 "spd": 9
 },
 "passive": "A hunched white entity with a black, tooth-lined face, one white-ringed eye and one red-ringed void eye, a red compass sigil on its throat, red-stained claws and a shotgun that is almost an extension of its arm. Its name is on no sheet, so the game calls it Hollowpoint. Ability: Leeching Void. He shoots enemies and leeches off them to heal himself and everyone else. Buckshot Taps its target and feeds two people at once: himself and the most wounded ally. While an enemy is Tapped, every hero who hits it heals for a share of the damage, so the whole party drinks from whatever he has shot. Transfusion fires at a Tapped enemy and pours it into the ally you pick. Void Shot fires every Shell he has loaded, drains a Tapped target into the whole party and erases what it leaves almost dead. Shells (max 5, resets each wave): every move loads one, each is +3% damage. The Wound at his weak spot tears a little every turn (2% max HP), and every kill closes it. A Healer whose healing is the damage he deals.",
@@ -4913,7 +5177,7 @@
 "containment": "High",
 "scent": "Gunpowder and old copper",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Cosmic",
 "awakened": "No",
 "notes": "Working name (the sheet has none). Healer: everything he shoots is leeched into healing, into himself (Buckshot) or into the ally you pick (Transfusion). Leech + Void Shot, built around his shotgun. From the 2025 art and the Oct 27th 2023 concept. V238 rework: Buckshot Taps its target and heals himself and the most wounded ally; every hero who hits a Tapped enemy heals for a share of the damage; Transfusion (was Mercy Slug) fires at a Tapped enemy; Void Shot no longer needs Shells and drains a Tapped target into the whole party; the Wound costs 2% a turn (was 3%).",
 "source": "Generated"
@@ -4939,7 +5203,7 @@
 "name": "Ghost",
 "id": "0072",
 "role": "Healer",
-"type": "Other",
+"type": "Virtual",
 "title": "Save File",
 "color": "#ff1f8a",
 "build": "Medic",
@@ -4978,7 +5242,7 @@
 "containment": "Medium",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Virtual",
 "awakened": "No",
 "notes": "Name from the sheet (Ghost, ID 0072). Healer: Save file puts a Save on an ally so they stand back up when they would fall; Dead media manipulation rewinds her Tapes into a party heal and cleanse. Drawn May 2026. Containment, Threat and Scent are my draft. V271 rework: Dead Air records an enemy (fighters it hits heal 8%); Dead Media replays one ally's last move.",
 "source": "Generated"
@@ -5004,7 +5268,7 @@
 "name": "Voltage 77",
 "id": "0073",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Human",
 "title": "Adrenaline Spike",
 "color": "#12a8b8",
 "build": "Duelist",
@@ -5043,7 +5307,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Name from the sheet (Voltage 77). ID 0073 is the next free number (the sheet has none). Adrenaline Spike: being hit raises his speed and damage; Sound Spikes: shock waves from his body, boosted by tearing off a replaceable spike, and spikes as melee weapons. Drawn Oct 22 2025. Containment, Threat and Scent are my draft.",
 "source": "Generated"
@@ -5069,7 +5333,7 @@
 "name": "Mindbender",
 "id": "0074",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "Warped Room",
 "color": "#d81b8c",
 "build": "Protector",
@@ -5110,7 +5374,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Name and abilities from the sheet (Mindbender). ID 0074 is the next free number (the sheet has none). Tank: Psycho Shift moves the party debuffs onto an enemy, Tel Port sends an enemy away for a turn, Wonder Room swaps every enemy ATK and DEF and hides the most wounded ally (Hide is folded into it, v149: 3 moves). Drawn May 9th 2024. Containment, Threat and Scent are my draft.",
 "source": "Generated"
@@ -5212,7 +5476,7 @@
 "name": "Kaleido",
 "id": "0076",
 "role": "Healer",
-"type": "Other",
+"type": "Anomaly",
 "title": "Wide Grin",
 "color": "#c40000",
 "build": "Debuffer",
@@ -5252,7 +5516,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Working name (the sheet has none). ID 0076 is the next free number. Healer (Debuffer): red spiral eye Blurs and heals, prism eye heals and cleanses, the chest mouth bites, feeds the party and the grin Slows everyone (Wide Grin is folded into Chest Maw, v149: 3 moves). Drawn Dec 2024. Containment, Threat and Scent are my draft.",
 "source": "Generated"
@@ -5278,7 +5542,7 @@
 "name": "Pyrelash",
 "id": "0077",
 "role": "Damage",
-"type": "Other",
+"type": "Demon",
 "title": "Six Lashes",
 "color": "#ff7a00",
 "build": "Controller",
@@ -5317,7 +5581,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Demon",
 "awakened": "No",
 "notes": "Working name (the sheet has none). ID 0077 is the next free number. Damage (Sweeper): six orange blades that sweep the whole line, building Blaze until the cracked body splits open for Eruption. Drawn May 14th 2024. Containment, Threat and Scent are my draft. V240 REWORK: Six Lashes replace Grip. Lashes stay wrapped around enemies (each: -5% damage dealt, 2+: Slowed); Lash wraps one, Whirl spreads the free ones, Strangle squeezes all (0.34x per lash, 3+ Interrupts). Lashes return when the enemy dies.",
 "source": "Generated"
@@ -5343,7 +5607,7 @@
 "name": "Outbreak",
 "id": "0078",
 "role": "Tank",
-"type": "Other",
+"type": "Anomaly",
 "title": "Biohazard",
 "color": "#f2e600",
 "build": "Disruptor",
@@ -5383,7 +5647,7 @@
 "containment": "Extreme",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Anomaly",
 "awakened": "No",
 "notes": "Working name (the sheet has none). ID 0078 is the next free number. Tank (Debuffer): a bulky poison wall. Toxic Spit Venoms two enemies and mends him, Antidote cleanses and Guards an ally, Biohazard Burst Slows the room, Guards the party and puts him in the doorway with Taunt and DEF. Moved from Healer to Tank in v150. Drawn December 21st 2024. Containment, Threat and Scent are my draft.",
 "source": "Generated"
@@ -5414,9 +5678,9 @@
 "color": "#6a1fd0",
 "build": "Disruptor",
 "stats": {
-"hp": 150,
+"hp": 188,
 "atk": 13,
-"def": 10,
+"def": 13,
 "spd": 6
 },
 "passive": "A purple-and-grey horned Demon with one yellow barred eye and one huge red eye, a red grin of needle teeth, a hand of red-tipped black fingers reaching out from behind its head, yellow-padded shoulders, a clawed, blood-soaked purple arm with white spikes, blue horns at the hips and white claws on every foot. Drawn April 21st 2025. Abilities on the sheet: Gravitational Manipulation, Side Swap, Slowing Time. Gravity (max 5, resets each wave): each Gravity makes its damage 4% stronger. Gravity Well hits two enemies and Slows the target. Side Swap drags the target to the other end of the enemy line (changing who stands next to whom), Marks it, Slows the enemy it displaced and Guards C-Ruin. Slowing Time spends 3 Gravity, hits and Slows every enemy, and at 5 Gravity the Slow lasts 3 turns and the whole party gets Haste for a turn.",
@@ -5475,7 +5739,7 @@
 "name": "Shamoon",
 "id": "0080",
 "role": "Damage",
-"type": "Other",
+"type": "Cosmic",
 "title": "Light Eater",
 "color": "#e8a800",
 "build": "Duelist",
@@ -5516,7 +5780,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Cosmic",
 "awakened": "No",
 "notes": "Drawn April 21st 2025 (the old ID on the sheet is ignored; ID 0080 is the game's). Sheet marks it Sinister 7, 1/7: may be the first of a set of seven. Playable since V175. Damage (Duelist): black-and-gold armoured figure, red spiral eye, white wisp mane. Light meter (max 5, resets each wave, +5% damage per Light). Shadow Sword: hits two enemies. Umbra Claw: ignores DEF, recovers HP. Shadow Puppeteering: spends 3 Light, hits and Marks every enemy (Slows at 5 Light); Shadow Armour is the Guard and DEF boost it gives afterwards. Containment, Threat and Scent are still drafts.",
 "source": "Generated"
@@ -5542,7 +5806,7 @@
 "name": "Triggerfinger",
 "id": "0081",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Machine",
 "title": "Minelayer",
 "color": "#3bd16f",
 "build": "Bomber",
@@ -5582,7 +5846,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "Drawn April 2025. Hulking grey war-frame with a lost soul shaped like a crow on its back. Damage (Minelayer): Mines meter. Moves: Speed Dash, Beacon of the Lost Soul, Landmine Eruption. V240 REWORK: real mines replace the Mines counter. Mines sit under enemies; the first attack an enemy makes on its turn sets one off (1.0x). Speed Dash lays one, Beacon pulls every mine under its target, Landmine Eruption sets all off (0.9x per mine, splash beside).",
 "source": "Book"
@@ -5679,12 +5943,12 @@
 "color": "#2fbf3a",
 "build": "Regenerator",
 "stats": {
-"hp": 152,
+"hp": 170,
 "atk": 12,
-"def": 10,
+"def": 12,
 "spd": 8
 },
-"passive": "A hunched vampire with a spiked red mane and wide red eyes, a grin full of needle teeth, a green ribbed coat of claws and vines, orange-banded knees and huge green claws, followed by his spirit The Lasher. Drawn March 1st 2024. Abilities on the sheet: Time Stop (10 sec), Blood Sucking, Blood Freezing, Ultra Strength, Vampire Regeneration. Arrogant and tactical, views himself as a god, loves toying with victims. Vampire Regeneration (passive): at the start of his turn he mends 2% max HP, +1% per Blood. Blood (max 5, resets each wave): he only gains it by draining. Blood Sucking bites and drinks back a share of the damage (25% + 8% per Blood) and gives 1 Blood, or 2 if the enemy is Slowed. Blood Freezing Slows one enemy and the one beside it (no Blood, but it doubles the next bite). Time Stop spends 3 Blood, hits and Slows every enemy, rewinds his body to how it was a turn ago and hastes him. He has no Taunt or Guard: he lives off regeneration and drain.",
+"passive": "A vampire with a wild green-and-red mane and wide red eyes, a grin full of needle teeth, thick thorny green tentacles spreading behind him, a green coat of vines with a little green heart, gold-banded arms and huge green claws, followed by his spirit The Lasher. Drawn March 1st 2024. Abilities on the sheet: Time Stop (10 sec), Blood Sucking, Blood Freezing, Ultra Strength, Vampire Regeneration. Arrogant and tactical, views himself as a god, loves toying with victims. Vampire Regeneration (passive): at the start of his turn he mends 2% max HP, +1% per Blood. Blood (max 5, resets each wave): he only gains it by draining. Blood Sucking bites and drinks back a share of the damage (25% + 8% per Blood) and gives 1 Blood, or 2 if the enemy is Slowed. Blood Freezing Slows one enemy and the one beside it (no Blood, but it doubles the next bite). Time Stop spends 3 Blood, hits and Slows every enemy, rewinds his body to how it was a turn ago and hastes him. He has no Taunt or Guard: he lives off regeneration and drain.",
 "ident": "A time-bending vampire: drinks from frozen enemies, regenerates every turn, and stops time to rewind his wounds.",
 "skills": [
 {
@@ -5724,6 +5988,21 @@
 "versions": [],
 "gallery": [
 {
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/reflux_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/reflux_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_reflux_classic.webp"
+},
+{
 "label": "Blood Moon",
 "kind": "recolour",
 "filter": "hue-rotate(-100deg) saturate(1.3)"
@@ -5745,8 +6024,8 @@
 "color": "#7a3cff",
 "build": "Duelist",
 "stats": {
-"hp": 100,
-"atk": 16,
+"hp": 108,
+"atk": 17.6,
 "def": 5,
 "spd": 13
 },
@@ -5806,7 +6085,7 @@
 "name": "Conquer",
 "id": "0085",
 "role": "Tank",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Brutal Fighter",
 "color": "#a04a4a",
 "build": "Bruiser",
@@ -5816,7 +6095,7 @@
 "def": 10,
 "spd": 6
 },
-"passive": "A hulking mass of dark-red, bristled fur with one huge black eye with a purple pupil, a maw of needle teeth, purple armour plates on the shoulders, stitched blue legs, chains hanging from the arms and long dangling claws. Drawn March 12th 2023. Abilities on the sheet: Claw Swipe, Chain of Torment, Touch of Paralysis. Brutal fighter with extreme strength, vengeful and cunning. Weakness: slow, so SPD is very low. V172: he is a Bruiser Tank, the front-line bully who hits back. Torment (max 5, resets each wave): each Torment makes his damage 5% stronger and his DEF 4% higher. Claw Swipe cuts two enemies. Chain of Torment Marks and Slows one enemy, hits harder when he is below half HP, and makes the enemy line fight him (Taunt). Touch of Paralysis spends 3 Torment, ignores DEF and Stuns.",
+"passive": "A hulking mass of shaggy brown fur with a round head wrapped in bandages, one huge black eye with a purple pupil, a dark mask of needle teeth, purple armour plates on the shoulders, stitched blue legs, chains hanging from the arms and long dangling claws. Drawn March 12th 2023. Abilities on the sheet: Claw Swipe, Chain of Torment, Touch of Paralysis. Brutal fighter with extreme strength, vengeful and cunning. Weakness: slow, so SPD is very low. V172: he is a Bruiser Tank, the front-line bully who hits back. Torment (max 5, resets each wave): each Torment makes his damage 5% stronger and his DEF 4% higher. Claw Swipe cuts two enemies. Chain of Torment Marks and Slows one enemy, hits harder when he is below half HP, and makes the enemy line fight him (Taunt). Touch of Paralysis spends 3 Torment, ignores DEF and Stuns.",
 "ident": "A slow, brutal bruiser Tank: swipes and chains build Torment (damage and DEF), the chains pull every enemy onto him, then one touch paralyzes the target.",
 "skills": [
 {
@@ -5846,7 +6125,7 @@
 "containment": "Extreme",
 "scent": "???",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Drawn March 12th 2023. Brutal fighter, extreme strength, vengeful and cunning. Weakness: slow. Tank (Bruiser): Torment meter (V172: moved from Damage to Tank; sheet had HP 118 / ATK 16 / DEF 8).",
 "source": "Book"
@@ -5855,6 +6134,21 @@
 "origin": "game",
 "versions": [],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/conquer_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/conquer_ko.webp"
+},
+{
+"label": "Previous Sprite",
+"kind": "skin",
+"src": "sprites/alt/skin_conquer_classic.webp"
+},
 {
 "label": "Pale Conqueror",
 "kind": "recolour",
@@ -5943,9 +6237,9 @@
 "color": "#9a2be2",
 "build": "Protector",
 "stats": {
-"hp": 150,
+"hp": 168,
 "atk": 11,
-"def": 11,
+"def": 13,
 "spd": 7
 },
 "passive": "A horned, purple-furred Demon with long stitched hair, one huge pink eye with a red pupil and one dark X-shaped eye, a mouth of needle teeth, a torn bandaged right arm ending in black blades and a long pink tail that ends in a stitched heart. The sheet has no name, so the game calls it Stitchheart. Heartbeat (max 5, resets each wave): each Heartbeat makes its damage and healing 4% stronger. V172: it is the damage-sharing Tank. Heart Tether ties it to one ally for 3 turns: 35% of every hit that ally would take goes to Stitchheart instead, which builds Heartbeat and stores Pain. Stitch Lash hits and mends it, and the shared pulse mends the tethered ally too. Cardiac Arrest spends 3 Heartbeat, hits and Slows every enemy, releases the stored Pain on all of them, and takes Taunt, DEF and a heal.",
@@ -5993,7 +6287,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/stitchheart_v2.webp"
 }
 ],
@@ -6025,7 +6319,7 @@
 "name": "Bloodspike",
 "id": "0088",
 "role": "Damage",
-"type": "Other",
+"type": "Animalistic",
 "title": "Quill Brute",
 "color": "#e01070",
 "build": "Execute",
@@ -6065,7 +6359,7 @@
 "containment": "Extreme",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Drawn March 26th 2025. Sheet has only the name; moves are the game's. Damage (Impaler, V172): Quills meter, single-target Bleed stacks.",
 "source": "Generated"
@@ -6157,7 +6451,7 @@
 "name": "Uquna",
 "id": "0090",
 "role": "Tank",
-"type": "Other",
+"type": "Animalistic",
 "title": "Monochrome Hell",
 "color": "#e8e8e8",
 "build": "Disruptor",
@@ -6197,7 +6491,7 @@
 "containment": "Extreme",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Sheet ID 5506, drawn Nov 24th 2025. Alienish creature 70 metres underground, needs daily feeding (3-5 dead cows), attacks the walls 24/7. Guts are a capture weapon. Tank (Containment): Hunger meter. Game ID 0090. V172: Gut Whip now CAPTURES one enemy (it deals less damage while held) and Feeding Time eats the captive.",
 "source": "Book"
@@ -6212,7 +6506,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289",
+"note": "game v289–v295",
 "src": "sprites/ver/uquna_v2.webp"
 }
 ],
@@ -6308,7 +6602,7 @@
 "name": "Clown.x2",
 "id": "0092",
 "role": "Damage",
-"type": "Other",
+"type": "Human",
 "title": "The Understudy",
 "color": "#9c1a2a",
 "build": "Duelist",
@@ -6346,7 +6640,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Rare special version of the Clown.x2 boss (red and charcoal jester art) in Clown's Massacre (10% of the time the Clown.x2 floor boss is this one). Beat him in Story and he joins your roster; in Freeplay he is open from the start. Damage (Duelist): Clawmark rakes and Marks, Temporary Duplication makes a real copy of him that fights beside him for 3 turns, False Finale hits everyone and heals him. Game ID 0092, key clownx2. Kit, stats and lore text are my draft, review them. Free alternate skin: Candy Cane (white and red).",
 "source": "Generated"
@@ -6392,7 +6686,7 @@
 "name": "Clown.x33",
 "id": "0093",
 "role": "Healer",
-"type": "Other",
+"type": "Human",
 "title": "Blood Patches",
 "color": "#c06a68",
 "build": "Leech",
@@ -6432,7 +6726,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Human",
 "awakened": "No",
 "notes": "The bandaged Clown.x33 from Clown's Massacre, playable from the start (art cut from that mode, sprites/clownx33.png). Healer (Leech): Patches meter, claws and bleeds enemies and drips the damage back into the team, bandages one ally, then wraps the whole party. Kit, stats and lore text are my draft, review them.",
 "source": "Generated"
@@ -6463,7 +6757,7 @@
 "name": "Devourer",
 "id": "0094",
 "role": "Healer",
-"type": "Other",
+"type": "Hybrid",
 "title": "Hunger",
 "color": "#b0303c",
 "build": "Leech",
@@ -6503,7 +6797,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Hybrid",
 "awakened": "No",
 "notes": "V227 rework from the user's drawing (calm face, Mask 1, Mouth Open). Healer (Leech): Flesh meter, eats enemy flesh and turns it into healing; Bleeding enemies heal her more. Art by the user. Kit and lore text are my draft, review them.",
 "source": "Book"
@@ -6539,8 +6833,8 @@
 "def": 8,
 "spd": 12
 },
-"passive": "A tall, pale, eyeless angel that finds everyone by sound, and is extremely friendly about it. Echo (max 5, resets each wave): every move adds one, and each Echo makes her heals 4% stronger. Click heals one ally and the echo bounces to the most wounded other ally. Hold Still quiets the room and heals and shields the whole party. Shriek spends 3 Echo on a sound that hits an enemy, Slows it and heals the party. But when she is hurt badly (under 35% HP) she stops listening: she SPIRALS for 2 turns, +60% ATK and +30% DEF, three unaimed hits per turn that mend the party with the damage, then goes quiet and slow for a turn. She can only spiral again once she has been healed above 60% HP.",
-"ident": "A blind, gentle angel that heals by echolocation. Keep her healthy: when she is hurt badly she stops listening.",
+"passive": "A tall, pale, eyeless angel that finds everyone by sound, and is extremely friendly about it. Fal-125 keeps them sealed inside a heavy dark metal suit, because of how dangerous they can be: only the round opening on the front, ringed with teeth, lets their sound out. Echo (max 5, resets each wave): every move adds one, and each Echo makes their heals 4% stronger. Click heals one ally and the echo bounces to the most wounded other ally. Hold Still quiets the room and heals and shields the whole party. Shriek spends 3 Echo on a sound that hits an enemy, Slows it and heals the party. But when they are hurt badly (under 35% HP) they stop listening: they SPIRAL for 2 turns, +60% ATK and +30% DEF, three unaimed hits per turn that mend the party with the damage, then goes quiet and slow for a turn. They can only spiral again once they have been healed above 60% HP.",
+"ident": "A blind, gentle angel that heals by echolocation. Keep them healthy: when they are hurt badly they stop listening.",
 "skills": [
 {
 "name": "Click",
@@ -6556,8 +6850,8 @@
 }
 ],
 "archive": [
-"Item FAL-0095 is held at Containment Level: Extreme. The subject is blind, gentle and extremely friendly. It must never be startled, and it must never be wounded where it can hear.",
-"Description: a tall pale angel with no eyes, large listening ears and a mouth that rarely opens. It clicks softly to find people and thanks them for being there.",
+"Item FAL-0095 is held at Containment Level: Extreme. The subject is blind, gentle and extremely friendly. It must never be startled, and it must never be wounded where it can hear. Because of how dangerous it can be, the subject is kept sealed inside a metal containment suit at all times.",
+"Description: a tall pale angel with no eyes, large listening ears and a mouth that rarely opens. It clicks softly to find people and thanks them for being there. Since containment it is only ever seen inside the suit: dark riveted plates with rust-red seams, long curved arms, and one round opening on the front ringed with teeth, where the sound comes out. The suit was not made to protect the subject.",
 "Click: a sound goes out, a sound comes back, and whoever it touched is a little better. The subject says it is only checking you are still there.",
 "Hold Still: the subject asks the room to stop moving. The room does. Observers note that they could not have disobeyed if they had wanted to.",
 "Shriek: kept sealed on request of the subject. If it is hurt badly enough the sound is no longer kind. Afterwards it apologises to everyone present. Remainder of entry expunged by order of O5-██."
@@ -6576,8 +6870,29 @@
 },
 "sprite": "sprites/hush.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v292",
+"src": "sprites/ver/hush_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v293–v295",
+"src": "sprites/ver/hush_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/hush_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/hush_ko.webp"
+},
 {
 "label": "Candle Wax",
 "kind": "recolour",
@@ -6595,7 +6910,7 @@
 "name": "Clown.x25",
 "id": "0096",
 "role": "Tank",
-"type": "Other",
+"type": "Human",
 "title": "Two to One",
 "color": "#9c2a2a",
 "build": "Protector",
@@ -6635,7 +6950,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Human",
 "awakened": "No",
 "notes": "The fused Clown.x25 ('2 to 1') from Clown's Massacre, playable from the start (art from that mode, sprites/clownx25.png). Tank (Protector): Hands meter, Taunts and holds an ally's hand so the armor takes the hits, then closes on the whole room. Kit, stats and lore text are my draft, review them.",
 "source": "Generated"
@@ -6644,6 +6959,11 @@
 "origin": "game",
 "versions": [],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/clownx25_atk.webp"
+},
 {
 "label": "Fused, enemy form",
 "kind": "form",
@@ -6868,7 +7188,7 @@
 "name": "Whiplash",
 "id": "0099",
 "role": "Tank",
-"type": "Other",
+"type": "Machine",
 "title": "Wired Guardian",
 "color": "#c8843c",
 "build": "Protector",
@@ -6908,7 +7228,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "Wired Guardian. Drawn April 25th 2025. Tank (Protector): sends wires out of its arms. Wires (max 5, resets each wave): Wire Lash 1.0x (+6% per Wire) and Slows; Wire Weave gives an ally Guard and +DEF while Whiplash Taunts; Wire Storm spends 3 Wires, hits every enemy and Slows and Marks them. Death Rage: once per wave, when it would fall it stays up on 1 HP for 2 turns, +60% ATK, and each turn is an unaimed rampage of 3 hits. If the rampage clears the wave it survives; if not it drops (permanent in Nuzlocke). Lore: stabbed ten times through the heart protecting some kids, it went into a death state, killed the attackers, then dropped. Art: brown stitched bunny plush, mismatched green and yellow eyes, striped blue-white arm and grey metal arm with wires and claws. Containment and Threat are my draft. V239 REWORK: Leash replaces Wires. A Leashed enemy can only single-target Whiplash (beats Taunt) and is lashed back when it hits him. No Taunt. Wire Lash leashes (yanks if already Leashed); Pull Them Behind guards an ally and leashes every enemy that hurt them this wave; Reel In drags all Leashed enemies in, more Leashed = more damage each. Death Rage leashes every enemy to him.",
 "source": "Generated"
@@ -6934,7 +7254,7 @@
 "name": "Crushdeath",
 "id": "0100",
 "role": "Tank",
-"type": "Other",
+"type": "Machine",
 "title": "Scrap Heap",
 "color": "#9a9ab8",
 "build": "Bruiser",
@@ -6974,7 +7294,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Other",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "Scrap Heap. Drawn June 8th 2025 (the sheet's ID reads 5519). Tank (Bruiser): scrap and trash manipulation. Scrap (max 5, resets each wave): Scrap Slam 1.1x (+4% per Scrap); Junk Plating gives Guard, +25% DEF (+3% per Scrap), Taunt and 5% healing; Thrasher spends 3 Scrap for a piercing (1.6x + 0.25x per Scrap) hit that Marks the target and splashes 0.5x on the rest. Art: round dark thread-scribbled head, spiky red-brown hair, pentagram eye and blank white eye, needle-tooth grin, thread-wrapped body, clawed gauntlet arm covered in purple eyes and a spiked horn-drill arm. Containment and Threat are my draft. V239 REWORK: the Junk Wall replaces Scrap. A shared pool of HP in front of the whole team (up to 60% of his max HP, resets each wave) that soaks half of every enemy hit on any hero; when knocked down the junk flies back at the attacker. No Taunt. Scrap Slam adds to it, Junk Wall builds it, Thrasher throws it (bigger wall = bigger hit).",
 "source": "Generated"
@@ -7005,9 +7325,9 @@
 "color": "#6ec8e8",
 "build": "Debuffer",
 "stats": {
-"hp": 106,
+"hp": 117,
 "atk": 11,
-"def": 6,
+"def": 7,
 "spd": 9
 },
 "passive": "A pale, ice-blue demon in a red Santa hat with one antler, pointed ears, a skull-like face with burning red X and diamond eyes and a mouth full of red needle teeth, wrapped in a white fur coat with ice-blue frost and a red-eyed belt, with wings of long icicles. Drawn as the Christmas demon of folklore, the one who is always imagined as the second one: the companion who comes with the gift-giver, and who deals with the naughty. Ability: Naughty or Nice. PRESENTS: his heals are wrapped. A Present waits on an ally and opens at the start of their next turn for a big heal, or straight away if they drop below half HP. THE LIST: Naughty List checks what an enemy has done this wave. If it has hurt someone it is Naughty and gets Coal, which bursts on its next turn. If it has not, it is Nice, and an ally gets a Present instead. Silent Night opens every Present and bursts every Coal at once. Its alternate skin is the red-and-white Candy Cane look.",
@@ -7140,7 +7460,7 @@
 "name": "Marrowline",
 "id": "0103",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Machine",
 "title": "The Cannoneer's Pawn",
 "color": "#c8202a",
 "build": "Bomber",
@@ -7183,15 +7503,36 @@
 "containment": "High difficulty",
 "scent": "A faint burnt smell",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "The Cannoneer's Pawn. The author's own character, drawn April 2026; New universe: the sheet number (5927) was dropped, 0103 is his new number (V245). 6'6, German. Contained, high difficulty, aggressive; little else is known. Ability: the user's body is permanently fused with a cannon, which part depends on the user (only the hands, or only the head); at max one blast destroys several city blocks. His head is the cannon: a spiked barrel with slits and a red eye under each, a toothed jaw under the barrel, a rope fuse hanging down the back; his right arm is a second cannon (no hand), his left arm ends in huge claws; zigzag-banded purple-grey arm armour; star-shaped chest plate with a red X; shaggy dark navy fur, clawed feet. GAME: the Fuse. Powder 0-5 (+1 each of his turns and each enemy hit on him; +5% damage dealt, +3% taken per Powder). Light the Fuse: 3-turn fuse, Red X on the target; enemy hits burn it faster; it lands on the Red X for (0.8 + 0.45 per Powder)x ignoring DEF and 35% splash; use again to set it off now. Red X 1.1x + Mark, moves the X. City Block at 5 Powder: 1.5x all ignoring DEF, recoil 12% HP and he skips a turn. Falls with the fuse lit: hits every enemy. Game sprite: the author's Gemini sprite (V247). Threat is my draft.",
 "source": "Book"
 },
 "sprite": "sprites/marrowline.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v292",
+"src": "sprites/ver/marrowline_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v293–v295",
+"src": "sprites/ver/marrowline_v2.webp"
+}
+],
 "gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/marrowline_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/marrowline_ko.webp"
+},
 {
 "label": "Gunmetal",
 "kind": "recolour",
@@ -7283,9 +7624,9 @@
 "color": "#3f7fe0",
 "build": "Medic",
 "stats": {
-"hp": 98,
+"hp": 108,
 "atk": 13,
-"def": 6,
+"def": 7,
 "spd": 12
 },
 "passive": "17. Messy black hair with a torn blue cloth over one side of his face, one big eye with a blue pupil, and blood across his cheeks that is not always his. A blue scarf, a black jacket with blue armoured shoulders crossed with straps, a red shirt, a belt, light blue jeans and black-and-white sneakers. Six glowing purple disks are fixed to his shoulders: he took them from #4, and stole more ability disks from the corpses. His arms were reattached from #2 and partly #24, and they do not match: one is pale with long white claws, the other dark red and shaggy. Ability: Ability Canceller. Abilities used against him simply stop working. THE DISKS: any bad status an enemy tries to put on him is cancelled before it lands. He heals by undoing what the enemy did to his team: every bad status he removes or cancels heals and gives him a Disk (max 6), and Null Field spends them all to clean, heal and ward the whole team.",
@@ -7336,7 +7677,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v278–v289",
+"note": "game v278–v295",
 "src": "sprites/ver/caspic_v2.webp"
 }
 ],
@@ -7426,7 +7767,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v278–v289",
+"note": "game v278–v295",
 "src": "sprites/ver/soundemon_v2.webp"
 }
 ],
@@ -7527,7 +7868,7 @@
 "name": "Luckster",
 "id": "0108",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Human",
 "title": "Rabbit's Luck",
 "color": "#6e64c8",
 "build": "Medic",
@@ -7570,7 +7911,7 @@
 "containment": "Low",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Hybrid",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Rabbit's Luck. The author's own character, sheet dated 16 January 2025. New universe: sheet number 5934 dropped, 0108 is his new number. Age 27, 6'3. Won Fade Bite; lost part of his chin during it. Ability: somehow always gets the way/stuff the user wants, in a very random yet effective way. Fuzzy black head, one big round eye and one small red eye, red ear marks, wide toothy mouth, part of the chin missing, bulky purple jacket, brown trousers, white clawed hands and feet. GAME: every move rolls an effect weighted by what the team needs (heal when low, cleanse when statused, shield/ATK when fine, sometimes an enemy trips). Lucky Break: 8% heal + roll. Rabbit's Foot (cd 2): team 5% + one roll for all. Jackpot (cd 4): three Lucky Breaks + 12% chance of team 30% heal and cleanse. 15% of hits on him miss. Game sprite: the author's Gemini sprite (V256). Containment, Threat, Scent and type are my draft.",
 "source": "Book"
@@ -7601,8 +7942,8 @@
 "color": "#2896c8",
 "build": "Controller",
 "stats": {
-"hp": 100,
-"atk": 15,
+"hp": 108,
+"atk": 16.5,
 "def": 6,
 "spd": 12
 },
@@ -7723,7 +8064,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v289",
+"note": "game v268–v295",
 "src": "sprites/ver/ixis_v2.webp"
 }
 ],
@@ -7813,7 +8154,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v289",
+"note": "game v276–v295",
 "src": "sprites/ver/tangler_v2.webp"
 }
 ],
@@ -7850,14 +8191,14 @@
 "name": "Bearable",
 "id": "0112",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Machine",
 "title": "Ticking Clock",
 "color": "#e8862a",
 "build": "Medic",
 "stats": {
-"hp": 120,
+"hp": 132,
 "atk": 12,
-"def": 8,
+"def": 9,
 "spd": 10
 },
 "passive": "Five foot nine and 50.3 kg. A scruffy plush thing with a big mop of shaggy brown hair, one eye ringed in blue with a purple pupil and one yellow eye with a red ring, a stitched frown, and fur scribbled in orange, yellow and red that hangs off its arms like flames. It wears orange dungarees with a stitched X patch, has huge dark grey-green feet, a blue band on one arm, and a golden wind-up key sticking out of its back. Its signature item is a long red-and-white striped blade. Drawn June 19th 2025; its old 2021 design was a black, red-eyed face. Ability: Ticking Clock. Its mind is a ticking clock, and each tick is an increase in the amount of storage for an attack. The more it uses, the more gets taken off. THE CLOCK: it gains 1 tick at the start of every one of its turns (up to 12). Wind Down spends every tick on one big heal, Tick heals the team a little and winds the clock 2 more, and Alarm spends every tick on one big hit that ignores DEF, but costs Bearable 2% of its own max HP for each tick. At 12 ticks it is MIDNIGHT: Wind Down also cleans every bad status off the ally.",
@@ -7893,7 +8234,7 @@
 "containment": "Medium",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Hybrid",
+"bookType": "Machine",
 "awakened": "No",
 "notes": "Ticking Clock. The author's own character, sheet dated June 19th 2025 (old design 2021: a black, red-eyed face; also an 'ugly AU Labubu version' in 2 colours). The sheet's name line was empty; the author chose 'Bearable'. New universe: sheet number 5950 dropped, 0112 is its new number. 5'9, 50.3 kg. Ability: its mind is a ticking clock; each tick is an increase in the storage for an attack, and the more it uses, the more gets taken off. Shaggy brown hair, one blue-ringed eye and one yellow, stitched frown, orange/yellow/red flame-like fur, orange dungarees with an X patch, huge dark feet, golden wind-up key; signature item a red-and-white striped blade. GAME: +1 tick per turn (max 12). Wind Down: spends all ticks, heals 18% + 4% per tick, +25% DEF 2t; at 12 (Midnight) also cleanses. Tick (cd 2): team heals 15%, +2 ticks. Alarm (cd 2): (0.6 + 0.15 per tick)x ignoring DEF, costs 2% max HP per tick. Sprite TEMPORARY (Claude). Containment, Threat and type are my draft. V272 buff (balance test: one of the weakest): HP and DEF raised, heals stronger.",
 "source": "Book"
@@ -7908,7 +8249,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v288–v289",
+"note": "game v288–v295",
 "src": "sprites/ver/bearable_v2.webp"
 }
 ],
@@ -7930,7 +8271,7 @@
 "name": "Blackbird",
 "id": "0113",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "The Moss",
 "color": "#3c8a4a",
 "build": "Leech",
@@ -7973,7 +8314,7 @@
 "containment": "Low",
 "scent": "???",
 "threat": "Low",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Moss. The author's own character, sheet dated June 23rd 2025 (old design shown on the sheet). New universe: sheet number 5960 dropped, 0113 is its new number. 5'5, 15 years old, depressed, favourite artist beabadoobee. Ability: can control moss at will and create it out of thin air; special moves Moss Whip, Moss Infection, Moss Spray. Body made of its dead alternate versions: eye of Player 5, bloodshot eye of Player 10, fur and spikes of Player 8, horns of Player 7, arm of Players 2 and 4, other arm of Player 1. Info: not much is known about Blackbird; it grieves the lives of its alternate versions after seeing them, they were the closest thing it ever had to a friend; it is a friendly creature but it desires friends like it. GAME: Moss Whip 0.9x, heals the most hurt ally 10%. Moss Infection (cd 1): 0.5x, 3t: enemy loses 5% max HP per turn, most hurt ally heals 8%. Moss Spray (cd 2): team heals 8% + Mossy 3t (7% per turn). Passive: +8% healing per other ally standing; grieves when a World 8 alternate falls (team heals 5%, once per wave). Sprite TEMPORARY (Claude). Containment, Threat and type are my draft. V271: Moss Infection now bursts when the infected enemy hits a fighter (6% max HP to it, 11% heal to the fighter) instead of ticking every turn.",
 "source": "Book"
@@ -7988,7 +8329,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v277–v289",
+"note": "game v277–v295",
 "src": "sprites/ver/blackbird_v2.webp"
 }
 ],
@@ -8083,7 +8424,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v289",
+"note": "game v268–v295",
 "src": "sprites/ver/rainbowripper_v2.webp"
 }
 ],
@@ -8173,7 +8514,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v266–v289",
+"note": "game v266–v295",
 "src": "sprites/ver/hole_v2.webp"
 }
 ],
@@ -8258,7 +8599,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v289",
+"note": "game v276–v295",
 "src": "sprites/ver/tomb_v2.webp"
 }
 ],
@@ -8348,7 +8689,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v289",
+"note": "game v268–v295",
 "src": "sprites/ver/gloom_v2.webp"
 }
 ],
@@ -8380,14 +8721,14 @@
 "name": "Ano",
 "id": "0118",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Human",
 "title": "Metal Bending",
 "color": "#9a5ac8",
 "build": "Warden",
 "stats": {
-"hp": 106,
+"hp": 117,
 "atk": 11,
-"def": 8,
+"def": 9,
 "spd": 9
 },
 "passive": "A big spiky mop of brown hair hanging over a grey face marked in purple like a mask, two small eyes that glint like stars in dark sockets, and a wide grin of big square teeth. A dark hoodie with a purple collar and pocket, short brown legs, and both hands sheathed in dark metal gauntlets with long silver claws that he bent into shape himself. Drawn October 16th 2025. Ano is an enigma in his world. He is extremely peaceful, he is allowed to walk freely through Fal-125, and he is good friends with Gloom and Lycion, who are far more dangerous. Containment Level -1 (easy). Ability: Metal Bending. He can bend metal any way he wants, but if he uses it too much his brain short-circuits for a little while. METAL: Metal Brace bends a plate and splint around an ally: it heals them and the plate soaks up damage. Metal Wall plates the whole team. Rebar bends a bar into a spike and throws it. STRAIN: every metal move builds Strain (Wall builds 2). At 5 his brain short-circuits and he loses his next turn, then it starts again from 0. PEACEFUL: Gloom is calm while he is standing, and a Metal Brace on Lycion in its Rage Form puts the mask back on, and the leftover rage heals Lycion.",
@@ -8423,7 +8764,7 @@
 "containment": "-1 (Easy)",
 "scent": "???",
 "threat": "Low",
-"bookType": "Hybrid",
+"bookType": "Human",
 "awakened": "No",
 "notes": "Metal Bending. The author's own character, sheet dated October 16th 2025. New universe: sheet number 5940 dropped, 0118 is his new number. Containment Level -1 (easy). Info: 5940 is an enigma in his world; he's peaceful, like extremely; he's allowed free access through Fal-125; he's also good friends with 5941 and 5939 (Lycion and Gloom), who are higher danger levels. Ability: can bend metal any way he wants, but if he uses it too much his brain short-circuits for a little. Brown shaggy hair, purple mask-like face with a stitched grin, dark fur body, purple collar. GAME: Metal Brace 22% heal + plate (15% max HP, 3t), +1 Strain. Rebar 0.8x, +1 Strain. Metal Wall (cd 3) 8% heal + plate 10% to all, +2 Strain. 5 Strain = loses a turn. Keeps Gloom calm; Brace on Lycion in Rage Form puts the mask back on and heals. Game sprites: the author's Gemini sprites, with an attack pose and a knocked-out pose (V268). Threat and type are my draft.",
 "source": "Book"
@@ -8438,7 +8779,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v289",
+"note": "game v268–v295",
 "src": "sprites/ver/ano_v2.webp"
 }
 ],
@@ -8528,7 +8869,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v289",
+"note": "game v276–v295",
 "src": "sprites/ver/lycion_v2.webp"
 }
 ],
@@ -8565,7 +8906,7 @@
 "name": "Parda",
 "id": "0120",
 "role": "Tank",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Parry",
 "color": "#7a8a9a",
 "build": "Retaliator",
@@ -8608,7 +8949,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Parry. The author's own character, sheet dated July 8th 2025 (old design 2021/2022; a sketch of it parrying a rock). New universe: sheet number 5951 dropped, 0120 is its new number. Ability: can literally parry anything, bullets/trucks, everything can be parried. Info: ???. Spiky grey fur, pointed ears, red shaggy face, huge dark green eyes, bloody stitched mouth, a green-and-blue scaled shoulder, a torn bloody arm, claws. GAME: Parry (cd 1): Taunt 1t, parries the next 2 enemy hits back at the attacker. Cover Parry (cd 2): parries the next hit on an ally. Riposte (0.7 + 0.15 per parry)x. Passive: 10% of hits parried anyway. Sprite TEMPORARY (Claude). Containment, Threat and type are my draft.",
 "source": "Book"
@@ -8623,7 +8964,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v277–v289",
+"note": "game v277–v295",
 "src": "sprites/ver/parda_v2.webp"
 }
 ],
@@ -8713,7 +9054,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v289",
+"note": "game v276–v295",
 "src": "sprites/ver/xainbow_v2.webp"
 }
 ],
@@ -8755,7 +9096,7 @@
 "def": 10,
 "spd": 8
 },
-"passive": "A hunched, pale grey-blue thing with a wild mop of purple hair, two pink spiral eyes, a huge mouth of red needle teeth, blue trousers, and arms so long and shaggy they drag on the floor, with bloody hands and long claws. Drawn June 29th 2025; its sketches show the little orange dolls it makes (entity 5956 and doll 5955). It has a rivalry with someone for killing its brother. Ability: Doll. It can make a doll of anyone it sees, turning it into a voodoo doll, and if they die before the voodoo doll, the doll keeps existing. It keeps all the dolls. DOLLS: Voodoo Doll makes a doll of an enemy: 30% of every hit Dollion takes also hurts every enemy it has a doll of. Doll Decoy Taunts and puts a doll of Dollion in front of the team that soaks the hits meant for them. Pin stabs an enemy, and harder if Dollion has its doll. THE COLLECTION: when an enemy dies before its doll, Dollion keeps the doll, and every doll it keeps gives it +2% max HP and DEF for the rest of the run (up to 15).",
+"passive": "A hunched, pale grey-blue thing with a wild mop of purple hair, two pink spiral eyes, a huge mouth of red needle teeth, blue trousers, and arms so long and shaggy they drag on the floor, with bloody hands and long claws. Drawn June 29th 2025; its sketches show the little orange dolls it makes (entity 5956 and doll 5955). Its brother was killed by Fal-125 itself, and it has never forgiven the facility. Ability: Doll. It can make a doll of anyone it sees, turning it into a voodoo doll, and if they die before the voodoo doll, the doll keeps existing. It keeps all the dolls. DOLLS: Voodoo Doll makes a doll of an enemy: 30% of every hit Dollion takes also hurts every enemy it has a doll of. Doll Decoy Taunts and puts a doll of Dollion in front of the team that soaks the hits meant for them. Pin stabs an enemy, and harder if Dollion has its doll. THE COLLECTION: when an enemy dies before its doll, Dollion keeps the doll, and every doll it keeps gives it +2% max HP and DEF for the rest of the run (up to 15).",
 "ident": "It has a doll of you already. It keeps all of them.",
 "skills": [
 {
@@ -8775,7 +9116,7 @@
 "Item FAL-0122 is held at Containment Level: High. A shelf in its cell holds every doll it has made. Do not touch the shelf. Ability: Doll.",
 "Description: a hunched pale grey-blue body, a wild mop of purple hair, two pink spiral eyes, a huge mouth of red needle teeth, blue trousers, and arms long enough to drag on the floor, ending in bloody claws.",
 "Incident Report: it can make a doll of anyone it sees, turning it into a voodoo doll. If the person dies before the doll, the doll keeps existing. It keeps all the dolls.",
-"Personnel Note: it has a rivalry with another subject, for killing its brother. Do not house them on the same floor.",
+"Personnel Note: its brother was killed by Fal-125 itself. Staff are asked never to say the facility's name in front of it. It makes a doll of whoever does.",
 "Doll: staff are reminded that it only has to SEE you. Remainder of entry expunged by order of O5-██."
 ],
 "recruit": [
@@ -8803,7 +9144,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v289",
+"note": "game v276–v295",
 "src": "sprites/ver/dollion_v2.webp"
 }
 ],
@@ -8893,7 +9234,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v277–v289",
+"note": "game v277–v295",
 "src": "sprites/ver/veinripper_v2.webp"
 }
 ],
@@ -8930,12 +9271,12 @@
 "color": "#c8202a",
 "build": "Duelist",
 "stats": {
-"hp": 108,
-"atk": 15,
+"hp": 130,
+"atk": 18,
 "def": 7,
 "spd": 10
 },
-"passive": "Messy dark hair, round glasses over tired eyes, a stitched scar and a red patch across half his face, and a thick dark beard. His sleeves are striped red and black, green straps cross a red chest with a row of white teeth across it, and his long black legs end in claws. He carries the Shield of Doom: a round red-and-black shield with a green cross. Drawn September 13th 2025. After the game ended, he killed Players 3 and 8. Ability: Doom's Curse. It enhances his strength and speed, but each time it is used it takes a piece of his skin. THE CURSE: Doom's Curse stacks up to 5 times in a wave: every stack makes him hit 15% harder and move 10% faster, but tears off skin, so his max HP drops for the rest of the wave (more each time). The skin grows back at the start of the next wave. Shield Throw slices through an enemy and comes back through another one. Shield Bash hits harder for every stack of the curse. The Shield of Doom also blocks: 15% of enemy hits on him only do half damage.",
+"passive": "Messy dark hair, round glasses over tired eyes, a stitched scar and a red patch across half his face, and a thick dark beard. His sleeves are striped red and black, green straps cross a red chest with a row of white teeth across it, and his long black legs end in claws. He carries the Shield of Doom: a round red-and-black shield with a green cross. Drawn September 13th 2025. He survived the death game Skinwalker's Paradise. After the game ended, he killed Players 3 and 8, who had played it with him. Ability: Doom's Curse. It enhances his strength and speed, but each time it is used it takes a piece of his skin. THE CURSE: Doom's Curse stacks up to 5 times in a wave: every stack makes him hit 15% harder and move 10% faster, but tears off skin, so his max HP drops for the rest of the wave (more each time). The skin grows back at the start of the next wave. Shield Throw slices through an enemy and comes back through another one. Shield Bash hits harder for every stack of the curse. The Shield of Doom also blocks: 15% of enemy hits on him only do half damage.",
 "ident": "Doom's Curse. Every bit of power costs a bit of skin.",
 "skills": [
 {
@@ -8954,7 +9295,7 @@
 "archive": [
 "Item FAL-0124 is held at Containment Level: High. The Shield of Doom is stored separately and returned to him only on assignment. Ability: Doom's Curse.",
 "Description: messy dark hair, round glasses, a stitched scar and a red patch across half the face, a thick beard, red-and-black striped sleeves, green straps over a red chest with a row of teeth, long black clawed legs.",
-"Incident Report: after the game ended, he killed Players 3 and 8. One was shot to death. The other was sliced by the shield.",
+"Incident Report: after Skinwalker's Paradise ended, he killed Players 3 and 8, who had played it with him. One was shot to death. The other was sliced by the shield.",
 "Personnel Note: the subject leaves strips of skin behind him wherever he has used his ability. Cleaning staff are to wear gloves.",
 "Doom's Curse: it enhances his strength and speed, but every time it is used it takes a piece of his skin. Remainder of entry expunged by order of O5-██."
 ],
@@ -8983,7 +9324,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v289",
+"note": "game v276–v295",
 "src": "sprites/ver/redwalker_v2.webp"
 }
 ],
@@ -9020,8 +9361,8 @@
 "color": "#b8323c",
 "build": "Execute",
 "stats": {
-"hp": 104,
-"atk": 16,
+"hp": 120,
+"atk": 18.4,
 "def": 6,
 "spd": 11
 },
@@ -9099,8 +9440,8 @@
 "color": "#5a4a7a",
 "build": "Controller",
 "stats": {
-"hp": 100,
-"atk": 15,
+"hp": 108,
+"atk": 16.2,
 "def": 6,
 "spd": 12
 },
@@ -9257,9 +9598,9 @@
 "color": "#8a5aa8",
 "build": "Warden",
 "stats": {
-"hp": 102,
+"hp": 112,
 "atk": 10,
-"def": 6,
+"def": 7,
 "spd": 10
 },
 "passive": "A tall shaggy figure with a heavy dark fringe over tired eyes and a long coat, his whole body and clothes covered in scribbled red, blue, green and black paint (it might be paint, it might be blood). One of a thousand painters who paint day in and day out. Sheet dated August 26th 2025 (sheet number 5945 dropped). Passive: Painter's Paradise. He can summon painting supplies out of nowhere, an infinite amount, so none of his moves ever runs out. Main ability: Painter's Dream. If he paints something, it comes true. Paint Over closes one ally's wound: heals 24% of max HP and wipes one bad status. Paint a Wall paints a shield on one ally: Guard, and +25% DEF for 2 turns. Painter's Dream paints how the next moments should go: the next 2 enemy hits on the team are painted out and never happen, and the whole team heals 10%.",
@@ -9331,7 +9672,7 @@
 "name": "Glacier",
 "id": "0129",
 "role": "Healer",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Chill",
 "color": "#58a8d8",
 "build": "Debuffer",
@@ -9374,7 +9715,7 @@
 "containment": "Medium",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Chill. The author's own character, sheet dated May 30th 2025 (sheet number 5967 dropped; old design: a small blue creature with big round eyes). Abilities on the sheet: Cold Aura (10 metres around itself is -50 degrees), Frozen Touch (the note beside it says it explains itself), Ice Beam (it can send an ice beam through its fingers). Blue fur-lined parka hood, dark face, green eyes, red patch on one cheek. GAME: Healer, build Debuffer. Cold Aura: every enemy is Slowed 15% every round. Frozen Touch heals 20%, stops bleeding and burning, Guard. Ice Beam Slows, and freezes an already Slowed target. Deep Freeze. Sprite TEMPORARY (Claude). Type, Containment and Threat are Claude's guesses.",
 "source": "Book"
@@ -9494,8 +9835,8 @@
 "color": "#e8c030",
 "build": "Charger",
 "stats": {
-"hp": 98,
-"atk": 15,
+"hp": 113,
+"atk": 18,
 "def": 5,
 "spd": 14
 },
@@ -9726,7 +10067,7 @@
 "name": "Copyright",
 "id": "0134",
 "role": "Healer",
-"type": "Other",
+"type": "Virtual",
 "title": "All Rights Reserved",
 "color": "#9a9aa8",
 "build": "Amplifier",
@@ -9769,7 +10110,7 @@
 "containment": "Medium",
 "scent": "???",
 "threat": "Medium",
-"bookType": "Other",
+"bookType": "Virtual",
 "awakened": "No",
 "notes": "The sheet says NAME Copying right (read as Copyright) and has NO ability written; sheet number 5951 (5962 crossed out), dropped. The author said it is a copyright-based character and its name is Copyright. THE ABILITIES ARE CLAUDE'S DRAFT. One of the author's 4 least favourite fighters (they go last). ROLE (Healer) is Claude's pick. GAME: Healer, build Amplifier. All Rights Reserved: it copies every buff an enemy gains onto the most hurt ally at half strength. Copyright Claim heals from the damage a Claimed enemy deals. Copy That, Fair Use. Sprite TEMPORARY (Claude). Type, Containment and Threat are Claude's guesses.",
 "source": "Book"
@@ -9805,13 +10146,13 @@
 "name": "Dog Hunter",
 "id": "0135",
 "role": "Damage",
-"type": "Hybrid",
+"type": "Animalistic",
 "title": "Hound Hunt",
 "color": "#c8a070",
 "build": "Execute",
 "stats": {
-"hp": 102,
-"atk": 16,
+"hp": 114,
+"atk": 18.4,
 "def": 5,
 "spd": 13
 },
@@ -9848,7 +10189,7 @@
 "containment": "High",
 "scent": "???",
 "threat": "High",
-"bookType": "Hybrid",
+"bookType": "Animalistic",
 "awakened": "No",
 "notes": "Sheet dated July 4th 2025 (sheet number 5953 dropped). NO ability written on the sheet. The author said Dog Hunter should be related to Hound Dog (0020): HOW is Claude's guess (it hunts hounds and tracks the same scent). THE ABILITIES ARE CLAUDE'S DRAFT. One of the author's 4 least favourite fighters (they go last). ROLE (Damage) is Claude's pick. GAME: Damage, build Execute. Pack Hunt: +30% damage against hounds and dogs, +5% while Hound Dog stands beside it. Mark the Prey, Wing Swoop, Rend. Sprite TEMPORARY (Claude). Type, Containment and Threat are Claude's guesses.",
 "source": "Book"
@@ -9881,7 +10222,7 @@
 },
 {
 "key": "kuikya",
-"name": "Kuikya",
+"name": "Kuiyka",
 "id": "0136",
 "role": "Tank",
 "type": "Demon",
@@ -9894,7 +10235,7 @@
 "def": 11,
 "spd": 6
 },
-"passive": "A big round grey head with two huge blood-red, ring-patterned eyes and a vast toothy grin, on a small red body with two grey, red-streaked arms. Old design from 2021 (a smaller face with two red round eyes). Sheet dated June 30th 2025 (sheet number 5954 dropped). The name on the sheet is hard to read: Kuikya or Kwikya. Ability: Head Slam. It sends shock waves when its head hits anything. SHOCK: every time Kuikya is hit he stores a Shock, and every Head Slam adds one (up to 5, all wave). HEAD SLAM: 1.0x on the target, 0.4x shock wave on the enemies beside it, and Taunts for 1 turn. SHOCKWAVE: needs at least 1 Shock and spends all of it: every enemy takes 0.5x plus 0.15x for each Shock. HARD HEAD: Taunts for 2 turns, +25% DEF for 2 turns and heals 10%.",
+"passive": "A big round grey head with two huge blood-red, ring-patterned eyes and a vast toothy grin, on a small red body with two grey, red-streaked arms. Old design from 2021 (a smaller face with two red round eyes). Sheet dated June 30th 2025 (sheet number 5954 dropped). The name on the sheet is hard to read: Kuiyka or Kwikya. Ability: Head Slam. It sends shock waves when its head hits anything. SHOCK: every time Kuiyka is hit he stores a Shock, and every Head Slam adds one (up to 5, all wave). HEAD SLAM: 1.0x on the target, 0.4x shock wave on the enemies beside it, and Taunts for 1 turn. SHOCKWAVE: needs at least 1 Shock and spends all of it: every enemy takes 0.5x plus 0.15x for each Shock. HARD HEAD: Taunts for 2 turns, +25% DEF for 2 turns and heals 10%.",
 "ident": "Every time something hits its head, the whole room feels it.",
 "skills": [
 {
@@ -9929,7 +10270,7 @@
 "threat": "High",
 "bookType": "Demon",
 "awakened": "No",
-"notes": "Head Slam. The author's own character, sheet dated June 30th 2025 (sheet number 5954 dropped; old design 2021). Ability: it sends shock waves when its head hits anything. NAME read as Kuikya (the handwriting could also be Kwikya): ASK THE AUTHOR. One of the author's 4 least favourite fighters (they go last). ROLE (Tank) is Claude's pick. GAME: Tank, build Bruiser. Shock (max 5) is stored by every hit he takes and every Head Slam; Shockwave spends it on every enemy. Sprite TEMPORARY (Claude). Type, Containment and Threat are Claude's guesses.",
+"notes": "Head Slam. The author's own character, sheet dated June 30th 2025 (sheet number 5954 dropped; old design 2021). Ability: it sends shock waves when its head hits anything. NAME confirmed by the author (V302): Kuiyka. One of the author's 4 least favourite fighters (they go last). ROLE (Tank) is Claude's pick. GAME: Tank, build Bruiser. Shock (max 5) is stored by every hit he takes and every Head Slam; Shockwave spends it on every enemy. Sprite TEMPORARY (Claude). Type, Containment and Threat are Claude's guesses.",
 "source": "Book"
 },
 "sprite": "sprites/kuikya.webp",
@@ -9955,6 +10296,243 @@
 "label": "Bone",
 "kind": "recolour",
 "filter": "saturate(.15) brightness(1.2)"
+}
+]
+},
+{
+"key": "dethtech",
+"name": "Tape-21",
+"id": "0137",
+"role": "Damage",
+"type": "Demon",
+"title": "Still Sick!",
+"color": "#3fe0c8",
+"build": "Plague",
+"stats": {
+"hp": 112,
+"atk": 15,
+"def": 6,
+"spd": 11
+},
+"passive": "Music trio.v2, from the music of DethTech: the name comes from the EP DETHTAPE and the song twenty one, and every move is one of his songs. A small grim reaper in a ragged black hood and cloak, a round white skull face with big black eye holes, dark gloves, and a heavy hand axe that he swings in wide arcs (the author's own sprite, V301). STILL SICK!: every bad status on him (Slow, Venom, Burn, Mark, Soak, Blur, Bleed) makes him hit 18% harder (up to 6). He makes himself sick on purpose. SHOT IN THE DARK: 1.5x on a random enemy, and he is Soaked for 2 turns. STILL SICK! (the move): 1.4x, and he gives himself Venom and a little Burn for 3 turns. THE PAVEMENT: throws every bad status on him onto one enemy (the fall won't kill you, the pavement will): 0.8x plus 0.35x for each status moved, and he is clean again. MUSIC TRIO.v2: while Luv-4 or Skatebored is standing, all three hit 5% harder and take 5% less damage.",
+"ident": "The sicker he gets, the harder he hits. Then he throws all of it at you.",
+"skills": [
+{
+"name": "Shot in the Dark",
+"desc": "1.5x on a RANDOM enemy (whoever you pick), and he is Soaked for 2 turns."
+},
+{
+"name": "Still Sick!",
+"desc": "1.4x, and he gives himself Venom and a little Burn for 3 turns. Every bad status on him makes him hit 18% harder."
+},
+{
+"name": "The Pavement",
+"desc": "Throws every bad status on him onto the target (they keep their turns), and hits it for 0.8x plus 0.35x for each status thrown. He is clean again."
+}
+],
+"archive": [
+"Item FAL-0137 is held at Containment Level: Medium. The subject is always ill, by choice. It catches anything it can and turns it into force. Staff are asked not to cough near it; it takes that as a gift. Ability: Still Sick!.",
+"Description: a small figure in a ragged black hood and cloak with a round white skull for a face, big black eye holes and dark gloves. It carries a heavy hand axe. Staff have noted that a cassette marked 21 is always somewhere in its cell.",
+"Incident Report: the subject drank a sample of every substance in Lab 3. Then it walked into the breach and the breach stopped. The subject asked afterwards if there was any more.",
+"Personnel Note: the tape in its face plays something different every day. Staff have recorded a Side A. Nobody has found a Side B.",
+"The Pavement: whatever is wrong with the subject, it can give all of it to you at once. Remainder of entry expunged by order of O5-██."
+],
+"recruit": [
+"Every speaker in a security booth is playing the same hiss of an old tape. In the corner, a small hooded figure with a white skull for a face is coughing into his black sleeve, a hand axe resting against his knee.",
+"A drain cover rattles. A long brown ribbon of tape is caught on it, still playing something nobody can quite hear. A little hooded skull climbs out after it, dragging an axe and wiping where his nose would be."
+],
+"book": {
+"ability": "Still Sick!",
+"abilityPlus": "Shot in the Dark, Still Sick!, The Pavement; divine ultimate ngmi",
+"containment": "Medium",
+"scent": "Burnt plastic and static (Claude)",
+"threat": "Medium",
+"bookType": "Demon",
+"awakened": "No",
+"notes": "Music trio.v2, from the music of DethTech (name from the EP DETHTAPE and the song twenty one; every move is a song). Reworked in V300 (was 'DethTech' in V298). The author chose the role and gave Claude full creative control: look and kit are CLAUDE'S DESIGN. Still Sick!: +18% damage per bad status on himself; The Pavement throws them all onto an enemy. GAME: build Plague. Sprite: the author's own (V301); the look follows the author's sprite. Containment, scent and threat are Claude's guesses.",
+"source": "Generated"
+},
+"sprite": "sprites/dethtech.webp",
+"origin": "game",
+"versions": [],
+"gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/dethtech_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/dethtech_ko.webp"
+},
+{
+"label": "Chrome Tape",
+"kind": "recolour",
+"filter": "grayscale(.6) brightness(1.05) contrast(1.15)"
+},
+{
+"label": "Side B",
+"kind": "recolour",
+"filter": "hue-rotate(150deg) saturate(1.6)"
+}
+]
+},
+{
+"key": "izumi",
+"name": "Luv-4",
+"id": "0138",
+"role": "Healer",
+"type": "Anomaly",
+"title": "Dead or Alive",
+"color": "#8fb8ff",
+"build": "Warden",
+"stats": {
+"hp": 114,
+"atk": 11,
+"def": 8,
+"spd": 11
+},
+"passive": "Music trio.v2, from the music of izumi is dead: the name comes from the song dying 4 ur luv, and every move is one of their songs. A very pale girl with a black bob, a big red bow and headband, tired grey eyes with dark rings under them, a blue top with red trim and striped sleeves, a green pleated skirt and a small stitched heart charm in one hand. When she bites, dark red threads lash out of her hand; when she dies, a little ghost leaves her and drifts above (the author's own sprite, V301). DEAD OR ALIVE: she switches between two states. ALIVE she fights: Emo Vampires Near You! bites an enemy for 1.0x and heals the most hurt ally for 100% of the damage. DEAD she is Hidden (single attacks cannot pick her), she cannot bite, her heals are 75% stronger, the moment she dies the team heals 8%, and at the start of each of her turns the whole team heals 9%. Dead lasts 3 of her turns, then she comes back. WITH BROKEN HEARTS: heals one ally 25% and gives them +15% ATK for 2 turns. DEAD OR ALIVE (the move): goes Dead, or comes back Alive early and heals the team 12%. MUSIC TRIO.v2: while Tape-21 or Skatebored is standing, all three hit 5% harder and take 5% less damage.",
+"ident": "Dead or alive, she keeps the team breathing. Dead, she does it better.",
+"skills": [
+{
+"name": "Emo Vampires Near You!",
+"desc": "Alive only: bites for 1.0x and heals the most hurt ally for 100% of the damage."
+},
+{
+"name": "With Broken Hearts",
+"desc": "Heals one ally 25% (44% while she is Dead) and gives them +15% ATK for 2 turns."
+},
+{
+"name": "Dead or Alive",
+"desc": "Alive: she goes Dead for 3 of her turns (the team heals 8% at once, then 9% each of her turns; she is Hidden and heals 75% better). Dead: she comes back early and the team heals 12%."
+}
+],
+"archive": [
+"Item FAL-0138 is held at Containment Level: Low. The subject is dead for part of every day. This has not been a problem for the subject. It has been a problem for the paperwork. Ability: Dead or Alive.",
+"Description: a very pale girl with a black bob, a large red bow and headband, tired grey eyes ringed in dark circles, a blue top with red trim, a green pleated skirt and a small stitched heart charm. When it dies, a little ghost is seen leaving it. It always comes back.",
+"Incident Report: a staff member collapsed in Corridor F. By the time the medical team arrived he was sitting up, covered in blue butterflies, asking for water. Cameras show the subject standing over him. The subject was, at that moment, dead.",
+"Personnel Note: while dead the subject cannot be targeted, filmed or billed. While alive it bites. It says both are a way of looking after people.",
+"Dead or Alive: observers note the subject heals better dead than alive, and has asked that nobody read into that. Remainder of entry expunged by order of O5-██."
+],
+"recruit": [
+"A cloud of glowing blue butterflies drifts down the corridor. In the middle walks a very pale girl with a black bob, a big red bow and dark rings under her eyes. She stops, goes very still, and for a moment she is simply not there. Then she is again.",
+"A flooded tunnel, and on the water hundreds of blue butterflies floating perfectly still. A pale girl with a red bow sits on a pipe above them, swinging her feet."
+],
+"book": {
+"ability": "Dead or Alive",
+"abilityPlus": "Emo Vampires Near You!, With Broken Hearts, Dead or Alive; divine ultimate Butterflies Will Fill the Sky Once Again",
+"containment": "Low",
+"scent": "Old paper and rain (Claude)",
+"threat": "Low",
+"bookType": "Anomaly",
+"awakened": "No",
+"notes": "Music trio.v2, from the music of izumi is dead (name from the song dying 4 ur luv; every move is a song). Reworked in V300 (was 'izumi is dead' in V298). The author chose the role and gave Claude full creative control: look and kit are CLAUDE'S DESIGN. Dead or Alive: alive she bites and heals with it, dead she is hidden and heals the team much more. GAME: build Warden. Sprite: the author's own (V301); the look follows the author's sprite. Containment, scent and threat are Claude's guesses.",
+"source": "Generated"
+},
+"sprite": "sprites/izumi.webp",
+"origin": "game",
+"versions": [],
+"gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/izumi_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/izumi_ko.webp"
+},
+{
+"label": "Faded Photo",
+"kind": "recolour",
+"filter": "sepia(.7) brightness(1.05)"
+},
+{
+"label": "Red Butterflies",
+"kind": "recolour",
+"filter": "hue-rotate(150deg) saturate(1.4)"
+}
+]
+},
+{
+"key": "anhero",
+"name": "Skatebored",
+"id": "0139",
+"role": "Tank",
+"type": "Human",
+"title": "Wasted Youth",
+"color": "#e8c27a",
+"build": "Guardian",
+"stats": {
+"hp": 190,
+"atk": 12,
+"def": 12,
+"spd": 8
+},
+"passive": "Music trio.v2, from the music of Anhero: the name comes from the song Skatebored on the album ANHERO, and every move is one of its songs. A bored, half-dead looking skater kid with grey-green skin, tired red eyes ringed in black, a plaster on his nose, a worn grey beanie, a torn red plaid flannel over a dirty shirt, ripped jeans, scuffed sneakers and a battered red skateboard with skulls on it that he uses as a shield (the author's own sprite, V301). Nothing impresses him. Everything hits him anyway. MISERY (max 6, all wave): +1 every time an ally takes a hit, and each Misery is +5% DEF for him. OUT TO LUNCH: kickflips into the front: 1.0x and he Taunts for 1 turn. WASTED YOUTH: rolls up to an ally: for 2 turns every single attack on them goes to him instead for 30% less, and he knocks one bad status off them. SICK OF IT: spends all Misery: he Taunts for 2 turns, heals 5% per Misery and every ally gets +4% DEF per Misery for 2 turns. MUSIC TRIO.v2: while Tape-21 or Luv-4 is standing, all three hit 5% harder and take 5% less damage.",
+"ident": "A bored skater who takes the hits nobody else wants. Misery makes him tougher.",
+"skills": [
+{
+"name": "Out To Lunch",
+"desc": "Kickflips into the front: 1.0x, and he Taunts for 1 turn."
+},
+{
+"name": "Wasted Youth",
+"desc": "Rolls up to an ally: for 2 turns every single attack on them goes to him instead, for 30% less. He also knocks one bad status off them."
+},
+{
+"name": "Sick Of It",
+"desc": "Spends all Misery: he Taunts for 2 turns, heals 5% per Misery, and every ally gets +4% DEF per Misery for 2 turns."
+}
+],
+"archive": [
+"Item FAL-0139 is held at Containment Level: Low. The subject has no powers on file. It has been stopped from skating in front of other subjects 212 times. It did not care any of those times. Ability: Misery.",
+"Description: a bored teenager with grey-green skin and tired red eyes, a worn grey beanie, a torn red plaid flannel, ripped jeans, a plaster on the nose and a battered red skateboard with skulls on it, carried like a shield.",
+"Incident Report: during a containment breach the subject sat in a doorway between eleven staff and a breached subject for forty minutes, on its board, yawning. It was hit nineteen times. It did not get up because it never sat down.",
+"Personnel Note: the subject's intake file says 'wasted youth'. The subject read it, shrugged, and asked if it could skate in the corridor.",
+"Misery: every time someone near it gets hurt, the subject gets harder to hurt. It says that is not caring. Observers disagree. Remainder of entry expunged by order of O5-██."
+],
+"recruit": [
+"A guard is about to strike a cowering subject when a battered skateboard slams into his shins. A grey-skinned kid in a beanie and a torn red flannel rolls in after it, picks it up and stands between them, looking extremely bored.",
+"Something is grinding down the sewer railing on a skateboard, very fast and very badly. It falls off, lands in the water, climbs out and checks the board before it checks itself."
+],
+"book": {
+"ability": "Wasted Youth",
+"abilityPlus": "Out To Lunch, Wasted Youth, Sick Of It; divine ultimate For The Hell Of It",
+"containment": "Low",
+"scent": "Wet cardboard (Claude)",
+"threat": "Low",
+"bookType": "Human",
+"awakened": "No",
+"notes": "Music trio.v2, from the music of Anhero (name from the song Skatebored on the album ANHERO; every move is a song). Reworked in V300 (was 'Anhero' in V298). The author chose the role and gave Claude full creative control: look and kit are CLAUDE'S DESIGN. Misery grows when allies are hit (+5% DEF each); Wasted Youth covers an ally. GAME: build Guardian. Sprite: the author's own (V301); the look follows the author's sprite. Containment, scent and threat are Claude's guesses.",
+"source": "Generated"
+},
+"sprite": "sprites/anhero.webp",
+"origin": "game",
+"versions": [],
+"gallery": [
+{
+"label": "Attack pose",
+"kind": "pose",
+"src": "sprites/alt/anhero_atk.webp"
+},
+{
+"label": "Knocked out",
+"kind": "pose",
+"src": "sprites/alt/anhero_ko.webp"
+},
+{
+"label": "Night Session",
+"kind": "recolour",
+"filter": "hue-rotate(200deg) brightness(.85) saturate(1.2)"
+},
+{
+"label": "Sunburnt",
+"kind": "recolour",
+"filter": "sepia(.5) saturate(1.8) hue-rotate(-15deg)"
 }
 ]
 }
@@ -10522,7 +11100,7 @@
 "index": 10,
 "name": "The Experimental Ringer",
 "side": false,
-"preview": true,
+"preview": false,
 "floors": [
 "The Intake Gate",
 "The Demonstration Floor",
@@ -10538,7 +11116,7 @@
 "The Collared Apex"
 ],
 "win": "The Collared Apex falls",
-"note": "PREVIEW (not in the story yet). Fal-125 shows off its successful experiments: obedient people, animals and revived dinosaurs, in a bright clean showroom. World special, The Bell: every enemy wears a collar, and every 4th round the bell rings and all collared enemies strike together (your team calms down and heals a little). Stun an enemy, or hit it for 40% of its HP in one blow, to cut its collar: it goes Wild, hits harder, ignores the bell and sometimes attacks its own side.",
+"note": "Fal-125 shows off its successful experiments: obedient people, animals and revived dinosaurs, in a bright clean showroom. World special, The Bell: every enemy wears a collar, and every 4th round the bell rings and all collared enemies strike together (your team calms down and heals a little). Stun an enemy, or hit it for 40% of its HP in one blow, to cut its collar: it goes Wild, hits harder, ignores the bell and sometimes attacks its own side.",
 "story": null
 }
 ]
