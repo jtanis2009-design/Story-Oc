@@ -3206,5 +3206,138 @@
 "id": "a-new0140-sheet",
 "src": "drawings/new0140-sheet.webp",
 "thumb": "drawings/thumb/new0140-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Goodbye, character sheet (ID 0052)",
+"char": "goodbye",
+"created": 1796240000000,
+"crop": {
+"bg": "#000000",
+"x": 0.27,
+"y": 0.5
+},
+"drawn": "Oct 22, 2021",
+"main": true,
+"updated": 1796240000000,
+"sheet": {
+"name": "Goodbye",
+"id": "0052",
+"date": "Oct 22, 2021",
+"focus_x": 0.27,
+"abilities": [
+{
+"name": "Say Goodbye",
+"text": ""
+}
+],
+"info": [],
+"unclear": []
+},
+"id": "a-goodbye-sheet",
+"src": "drawings/goodbye-sheet.webp",
+"thumb": "drawings/thumb/goodbye-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Sad\" — Victim 1, drowned",
+"char": "goodbye",
+"created": 1796240000001,
+"crop": {
+"bg": "#000000",
+"x": 0.37,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000001,
+"id": "a-goodbye-victim1",
+"src": "drawings/goodbye-victim1.webp",
+"thumb": "drawings/thumb/goodbye-victim1.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Goodbye fucker\" — drowned victim",
+"char": "goodbye",
+"created": 1796240000002,
+"crop": {
+"bg": "#000000",
+"x": 0.37,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000002,
+"id": "a-goodbye-goodbye-fucker",
+"src": "drawings/goodbye-goodbye-fucker.webp",
+"thumb": "drawings/thumb/goodbye-goodbye-fucker.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"I have found you\" — burned to death",
+"char": "goodbye",
+"created": 1796240000003,
+"crop": {
+"bg": "#000000",
+"x": 0.55,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000003,
+"id": "a-goodbye-found-you",
+"src": "drawings/goodbye-found-you.webp",
+"thumb": "drawings/thumb/goodbye-found-you.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Too easy… distracting you, then pushing you in the flames\" — burned to a crisp",
+"char": "goodbye",
+"created": 1796240000004,
+"crop": {
+"bg": "#000000",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000004,
+"id": "a-goodbye-too-easy",
+"src": "drawings/goodbye-too-easy.webp",
+"thumb": "drawings/thumb/goodbye-too-easy.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Pathetic\" — drowned",
+"char": "goodbye",
+"created": 1796240000005,
+"crop": {
+"bg": "#000000",
+"x": 0.72,
+"y": 0.5
+},
+"drawn": "19 Dec 2023",
+"main": false,
+"updated": 1796240000005,
+"id": "a-goodbye-pathetic",
+"src": "drawings/goodbye-pathetic.webp",
+"thumb": "drawings/thumb/goodbye-pathetic.webp"
+},
+{
+"ar": 1.857,
+"caption": "Goodbye and a victim killed by gunshots",
+"char": "goodbye",
+"created": 1796240000006,
+"crop": {
+"bg": "#000000",
+"x": 0.27,
+"y": 0.5
+},
+"drawn": "Dec 20, 2023",
+"main": false,
+"updated": 1796240000006,
+"id": "a-goodbye-gunshots",
+"src": "drawings/goodbye-gunshots.webp",
+"thumb": "drawings/thumb/goodbye-gunshots.webp"
 }
 ]

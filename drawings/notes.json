@@ -457,5 +457,21 @@
    ],
    "unclear": []
   }
+ },
+ "goodbye": {
+  "sheet": {
+   "name": "Goodbye",
+   "id": "0052",
+   "date": "Oct 22, 2021",
+   "focus_x": 0.27,
+   "abilities": [
+    {
+     "name": "Say Goodbye",
+     "text": ""
+    }
+   ],
+   "info": [],
+   "unclear": []
+  }
  }
 }
