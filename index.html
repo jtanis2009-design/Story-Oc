@@ -750,7 +750,7 @@ function renderFiles() {
   $('#count').textContent = list.length + ' of ' + allChars().length + ' files';
   $('#cards').innerHTML = list.length ? list.map(c => `
     <a class="card" href="#file-${esc(c.key)}">
-      <div class="pic"${F.pic === 'drawing' && mainArt(c.key) && mainArt(c.key).crop && mainArt(c.key).crop.bg ? ` style="background:${esc(mainArt(c.key).crop.bg)}"` : ''}><span class="swatch" style="background:${esc(c.color)}"></span>${c.mine ? '<span class="mine-tag">NEW</span>' : ''}${F.pic === 'drawing' && mainArt(c.key) ? coverImg(mainArt(c.key), c.name) : picHtml(c)}</div>
+      <div class="pic"${F.pic === 'drawing' && mainArt(c.key) && mainArt(c.key).crop && mainArt(c.key).crop.bg ? ` style="background:${esc(mainArt(c.key).crop.bg)}"` : ''}><span class="swatch" style="background:${esc(c.color)}"></span>${c.mine ? '<span class="mine-tag">NEW</span>' : ''}${F.pic === 'drawing' && mainArt(c.key) ? coverImg(mainArt(c.key), c.name, c.sprite) : picHtml(c)}</div>
       <div class="meta"><span class="id">FAL-${esc(c.id || '????')}</span><span class="nm">${esc(c.name)}</span><span class="tg">${esc([c.role, c.type].filter(Boolean).join(' · ') || 'Not decided')}</span></div>
     </a>`).join('') : '<div class="empty">No files match. Try fewer words.</div>';
 }
@@ -773,11 +773,12 @@ function cropOf(a) {
   if (a && a.sheet && typeof a.sheet.focus_x === 'number') return { x: a.sheet.focus_x, y: 0.5 };
   return { x: 0.5, y: 0.5 };
 }
-function coverImg(a, alt) {
+function coverImg(a, alt, fallback) {
   const k = cropOf(a), z = (a.crop && a.crop.zoom) || 0.92;
-  const src = a.thumb || artSrc(a);
+  const src = artThumb(a);
   const x = Math.min(1, Math.max(0, k.x)), y = Math.min(1, Math.max(0, k.y));
-  return `<img class="cover" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" style="height:${(z * 100).toFixed(0)}%;transform:translate(-${(x * 100).toFixed(1)}%,-${(y * 100).toFixed(1)}%)">`;
+  const fb = fallback ? ` data-fb="${esc(fallback)}" onerror="if(this.dataset.fb){this.onerror=null;this.className='';this.removeAttribute('style');this.src=this.dataset.fb;this.parentNode.style.background='';}"` : '';
+  return `<img class="cover" src="${esc(src)}" alt="${esc(alt)}" loading="lazy"${fb} style="height:${(z * 100).toFixed(0)}%;transform:translate(-${(x * 100).toFixed(1)}%,-${(y * 100).toFixed(1)}%)">`;
 }
 async function autoCrop(blob) {
   const bmp = await createImageBitmap(blob);
@@ -998,7 +999,17 @@ function allArt() {
 }
 function artFor(key) { return allArt().filter(a => a.char === key).sort((a, b) => (b.main ? 1 : 0) - (a.main ? 1 : 0) || (a.created || 0) - (b.created || 0)); }
 function mainArt(key) { return artFor(key)[0] || null; }
-function artSrc(a) { return a.assetId ? '/_blob/' + a.assetId : (a.src || ''); }
+/* Uploaded pictures (/_blob/...) only exist inside the Claude app. Elsewhere (GitHub Pages) use the copy in drawings/. */
+const staticOf = a => S.staticArt.find(b => b.id === a.id) || S.staticArt.find(b => b.char === a.char && a.assetId && b.caption === a.caption) || null;
+function artSrc(a) {
+  if (a.assetId && Store.mode === 'cloud') return '/_blob/' + a.assetId;
+  if (a.src && !a.src.startsWith('/_blob/')) return a.src;
+  const st = staticOf(a); return st ? st.src : (a.assetId ? '/_blob/' + a.assetId : '');
+}
+function artThumb(a) {
+  if (Store.mode === 'cloud') return a.thumb || artSrc(a);
+  const st = a.thumb ? a : staticOf(a); return (st && st.thumb) || artSrc(a);
+}
 async function addArt(key, files) {
   files = files.filter(f => f.type.startsWith('image/'));
   if (!files.length) return;
