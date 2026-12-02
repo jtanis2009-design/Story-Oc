@@ -361,7 +361,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
         <label class="field"><span>What you have so far</span><textarea id="rv-notes" rows="6" placeholder="Ability, personality, where they come from, which game they won, anything."></textarea></label>
         <label class="field"><span>Role you want</span><select id="rv-role"><option value="">Let Claude suggest</option><option>Tank</option><option>Damage</option><option>Healer</option></select></label>
         <label class="field"><span>Or review an existing file</span><select id="rv-existing"><option value="">None</option></select></label>
-        <label class="check"><input type="checkbox" id="rv-search" checked> Search the web for inspirations</label>
+        <label class="check"><input type="checkbox" id="rv-search" checked> <span class="search-lab">Search the web for inspirations</span></label>
         <button class="btn primary" type="submit" id="rv-go">Review this character</button>
         <p class="note ai-note"></p>
       </form>
@@ -388,7 +388,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
           <label class="field"><span>How many</span><select id="ab-n"><option>3</option><option>5</option><option>1</option></select></label>
         </div>
         <label class="field"><span>For a character (optional)</span><select id="ab-char"><option value="">Nobody yet</option></select></label>
-        <label class="check"><input type="checkbox" id="ab-search" checked> Search the web for inspirations</label>
+        <label class="check"><input type="checkbox" id="ab-search" checked> <span class="search-lab">Search the web for inspirations</span></label>
         <button class="btn primary" type="submit" id="ab-go">Generate abilities</button>
         <p class="note ai-note"></p>
       </form>
@@ -412,7 +412,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
           <label class="field"><span>Kind of idea</span><select id="cr-kind"><option value="plot">Plot</option><option value="character">Character</option><option value="world">World</option><option value="scene">Scene</option><option value="twist">Twist</option><option value="ending">Ending</option><option value="other">Other</option></select></label>
           <label class="field"><span>Where it would go</span><select id="cr-where"></select></label>
         </div>
-        <label class="check"><input type="checkbox" id="cr-search" checked> Search the web for inspirations</label>
+        <label class="check"><input type="checkbox" id="cr-search" checked> <span class="search-lab">Search the web for inspirations</span></label>
         <button class="btn primary" type="submit" id="cr-go">Judge this idea</button>
         <p class="note ai-note"></p>
       </form>
@@ -1169,6 +1169,7 @@ function aiNote() {
     : 'Claude is not connected yet. Open Setup to connect it.';
   $$('.ai-note').forEach(n => { n.textContent = t; });
   ['#rv-search', '#ab-search', '#cr-search'].forEach(s => { const b = $(s); const was = b.disabled; b.disabled = !AI.canSearch(); if (b.disabled) b.checked = false; else if (was) b.checked = true; });
+  $$('.search-lab').forEach(l => { l.textContent = AI.canSearch() ? 'Search the web for inspirations' : 'Web search is off in the Claude app (Claude cannot browse the web from here). Inspiration links open a Google search instead. Real web search works on the GitHub Pages copy with an API key.'; });
 }
 function working(out, ctl) {
   out.innerHTML = `<div class="panel working"><span class="spin" aria-hidden="true"></span><span class="msg">Starting…</span><button class="btn small" type="button" style="margin-left:auto">Stop</button></div>`;
