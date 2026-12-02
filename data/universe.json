@@ -123,7 +123,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v295",
+"note": "game v295–v313",
 "src": "sprites/ver/snavo_v2.webp"
 }
 ],
@@ -217,7 +217,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/sna_v2.webp"
 }
 ],
@@ -490,7 +490,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v291–v295",
+"note": "game v291–v313",
 "src": "sprites/ver/radiant_v2.webp"
 }
 ],
@@ -580,7 +580,18 @@
 },
 "sprite": "sprites/eyianix.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v308",
+"src": "sprites/ver/eyianix_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v309–v313",
+"src": "sprites/ver/eyianix_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -591,11 +602,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/eyianix_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_eyianix_classic.webp"
 },
 {
 "label": "Horror Drawing",
@@ -678,7 +684,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v291–v295",
+"note": "game v291–v313",
 "src": "sprites/ver/tulu_v2.webp"
 }
 ],
@@ -766,7 +772,18 @@
 },
 "sprite": "sprites/vor.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v305",
+"src": "sprites/ver/vor_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v306–v313",
+"src": "sprites/ver/vor_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -777,11 +794,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/vor_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_vor_classic.webp"
 },
 {
 "label": "Scribble Original",
@@ -864,7 +876,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v295",
+"note": "game v295–v313",
 "src": "sprites/ver/renku_v2.webp"
 }
 ],
@@ -1302,7 +1314,18 @@
 },
 "sprite": "sprites/anigari.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v305",
+"src": "sprites/ver/anigari_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v306–v313",
+"src": "sprites/ver/anigari_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -1313,11 +1336,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/anigari_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_anigari_classic.webp"
 },
 {
 "label": "Original Drawing",
@@ -1458,7 +1476,18 @@
 },
 "sprite": "sprites/flick.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v306",
+"src": "sprites/ver/flick_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v307–v313",
+"src": "sprites/ver/flick_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -1469,11 +1498,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/flick_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_flick_classic.webp"
 },
 {
 "label": "Deep Flipside",
@@ -1670,7 +1694,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v294–v295",
+"note": "game v294–v313",
 "src": "sprites/ver/serpentine_v2.webp"
 }
 ],
@@ -1746,7 +1770,18 @@
 },
 "sprite": "sprites/felodese.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v309",
+"src": "sprites/ver/felodese_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v310–v313",
+"src": "sprites/ver/felodese_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -1757,11 +1792,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/felodese_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_felodese_classic.webp"
 },
 {
 "label": "Ashen Vow",
@@ -1900,7 +1930,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/devic_v2.webp"
 }
 ],
@@ -2704,7 +2734,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/whorl_v2.webp"
 }
 ],
@@ -3374,7 +3404,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v292–v295",
+"note": "game v292–v313",
 "src": "sprites/ver/weepingangel_v2.webp"
 }
 ],
@@ -3601,7 +3631,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/seam_v2.webp"
 }
 ],
@@ -3685,7 +3715,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/glitch_v2.webp"
 }
 ],
@@ -3832,7 +3862,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v291–v295",
+"note": "game v291–v313",
 "src": "sprites/ver/goodbye_v2.webp"
 }
 ],
@@ -3990,7 +4020,18 @@
 },
 "sprite": "sprites/envival.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v310",
+"src": "sprites/ver/envival_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v311–v313",
+"src": "sprites/ver/envival_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -4001,11 +4042,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/envival_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_envival_classic.webp"
 },
 {
 "label": "Original Drawing",
@@ -4619,7 +4655,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v292–v295",
+"note": "game v292–v313",
 "src": "sprites/ver/creep_v2.webp"
 }
 ],
@@ -4959,7 +4995,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v294–v295",
+"note": "game v294–v313",
 "src": "sprites/ver/walker_v2.webp"
 }
 ],
@@ -5106,7 +5142,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/ronin_v2.webp"
 }
 ],
@@ -5985,7 +6021,18 @@
 },
 "sprite": "sprites/reflux.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v308",
+"src": "sprites/ver/reflux_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v309–v313",
+"src": "sprites/ver/reflux_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -5996,11 +6043,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/reflux_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_reflux_classic.webp"
 },
 {
 "label": "Blood Moon",
@@ -6132,7 +6174,18 @@
 },
 "sprite": "sprites/conquer.webp",
 "origin": "game",
-"versions": [],
+"versions": [
+{
+"label": "V1",
+"note": "game v258–v308",
+"src": "sprites/ver/conquer_v1.webp"
+},
+{
+"label": "V2 (now)",
+"note": "game v309–v313",
+"src": "sprites/ver/conquer_v2.webp"
+}
+],
 "gallery": [
 {
 "label": "Attack pose",
@@ -6143,11 +6196,6 @@
 "label": "Knocked out",
 "kind": "pose",
 "src": "sprites/alt/conquer_ko.webp"
-},
-{
-"label": "Previous Sprite",
-"kind": "skin",
-"src": "sprites/alt/skin_conquer_classic.webp"
 },
 {
 "label": "Pale Conqueror",
@@ -6287,7 +6335,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/stitchheart_v2.webp"
 }
 ],
@@ -6506,7 +6554,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v289–v295",
+"note": "game v289–v313",
 "src": "sprites/ver/uquna_v2.webp"
 }
 ],
@@ -6878,7 +6926,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v293–v295",
+"note": "game v293–v313",
 "src": "sprites/ver/hush_v2.webp"
 }
 ],
@@ -7518,7 +7566,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v293–v295",
+"note": "game v293–v313",
 "src": "sprites/ver/marrowline_v2.webp"
 }
 ],
@@ -7677,7 +7725,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v278–v295",
+"note": "game v278–v313",
 "src": "sprites/ver/caspic_v2.webp"
 }
 ],
@@ -7767,7 +7815,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v278–v295",
+"note": "game v278–v313",
 "src": "sprites/ver/soundemon_v2.webp"
 }
 ],
@@ -8064,7 +8112,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v295",
+"note": "game v268–v313",
 "src": "sprites/ver/ixis_v2.webp"
 }
 ],
@@ -8154,7 +8202,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v295",
+"note": "game v276–v313",
 "src": "sprites/ver/tangler_v2.webp"
 }
 ],
@@ -8249,7 +8297,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v288–v295",
+"note": "game v288–v313",
 "src": "sprites/ver/bearable_v2.webp"
 }
 ],
@@ -8329,7 +8377,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v277–v295",
+"note": "game v277–v313",
 "src": "sprites/ver/blackbird_v2.webp"
 }
 ],
@@ -8424,7 +8472,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v295",
+"note": "game v268–v313",
 "src": "sprites/ver/rainbowripper_v2.webp"
 }
 ],
@@ -8514,7 +8562,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v266–v295",
+"note": "game v266–v313",
 "src": "sprites/ver/hole_v2.webp"
 }
 ],
@@ -8599,7 +8647,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v295",
+"note": "game v276–v313",
 "src": "sprites/ver/tomb_v2.webp"
 }
 ],
@@ -8689,7 +8737,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v295",
+"note": "game v268–v313",
 "src": "sprites/ver/gloom_v2.webp"
 }
 ],
@@ -8779,7 +8827,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v268–v295",
+"note": "game v268–v313",
 "src": "sprites/ver/ano_v2.webp"
 }
 ],
@@ -8869,7 +8917,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v295",
+"note": "game v276–v313",
 "src": "sprites/ver/lycion_v2.webp"
 }
 ],
@@ -8964,7 +9012,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v277–v295",
+"note": "game v277–v313",
 "src": "sprites/ver/parda_v2.webp"
 }
 ],
@@ -9054,7 +9102,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v295",
+"note": "game v276–v313",
 "src": "sprites/ver/xainbow_v2.webp"
 }
 ],
@@ -9144,7 +9192,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v295",
+"note": "game v276–v313",
 "src": "sprites/ver/dollion_v2.webp"
 }
 ],
@@ -9234,7 +9282,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v277–v295",
+"note": "game v277–v313",
 "src": "sprites/ver/veinripper_v2.webp"
 }
 ],
@@ -9324,7 +9372,7 @@
 },
 {
 "label": "V2 (now)",
-"note": "game v276–v295",
+"note": "game v276–v313",
 "src": "sprites/ver/redwalker_v2.webp"
 }
 ],
