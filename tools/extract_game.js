@@ -32,7 +32,13 @@ const worlds = W.map((w, i) => ({ index: i, name: w.name, side: !!w.side, previe
 fs.writeFileSync(path.join(OUT, 'game.json'), JSON.stringify({ version: html.match(/v(\d+)/)[1], chars, worlds }));
 
 const save = (dir, name, data) => {
-  if (typeof data !== 'string' || !data.startsWith('data:image/')) return null;
+  if (typeof data !== 'string') return null;
+  if (!data.startsWith('data:image/')) {
+    /* newer games keep pictures as files next to the html, e.g. img/akuna.webp */
+    const p = path.resolve(GAME, data);
+    if (!p.startsWith(GAME + path.sep) || !/\.(webp|png|jpe?g|gif)$/i.test(p) || !fs.existsSync(p)) return null;
+    fs.copyFileSync(p, path.join(OUT, dir, name + path.extname(p).toLowerCase())); return name;
+  }
   const m = data.match(/^data:image\/(\w+);base64,(.*)$/); if (!m) return null;
   fs.writeFileSync(path.join(OUT, dir, name + '.' + m[1]), Buffer.from(m[2], 'base64')); return name;
 };
