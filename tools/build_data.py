@@ -84,10 +84,10 @@ for c in commits:
         if k in keyset:
             found[k] = m.group(3)
     # since game v296 the sprites are files: EMBED.key="img/key.webp" (the blob id tells if it changed)
-    blobs = None
-    for m in rxp.finditer(text):
+    blobs, pathed = None, set()
+    for m in rxp.finditer(text):   # the game can set EMBED.key more than once; the last one wins
         k = m.group(1) or m.group(2)
-        if k not in keyset or k in found:
+        if k not in keyset or (k in found and k not in pathed):
             continue
         if blobs is None:
             blobs = {}
@@ -96,6 +96,7 @@ for c in commits:
                 blobs[path] = meta.split()[2]
         if m.group(3) in blobs:
             found[k] = 'blob:' + blobs[m.group(3)]
+            pathed.add(k)
     for k, d in found.items():
         if lastraw.get(k) == d:
             hist[k][-1]['last'] = ver
