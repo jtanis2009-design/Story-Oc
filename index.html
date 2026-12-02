@@ -335,6 +335,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
     <form id="loreForm" class="panel" hidden autocomplete="off" style="margin-bottom:18px">
       <div class="grid2">
         <label class="field"><span>Title</span><input type="text" id="lf-title" required></label>
+        <label class="field"><span>Canon</span><select id="lf-canon"><option value="game">Game world</option><option value="main">Main universe</option></select></label>
         <label class="field"><span>Where it goes</span><select id="lf-after"></select></label>
       </div>
       <label class="field" style="margin-top:12px"><span>What happens</span><textarea id="lf-text" rows="5" required></textarea></label>
@@ -410,6 +411,7 @@ hr.sep { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
         <label class="field"><span>Your idea</span><textarea id="cr-idea" rows="9" placeholder="Write it however you like. Short is fine."></textarea></label>
         <div class="grid2">
           <label class="field"><span>Kind of idea</span><select id="cr-kind"><option value="plot">Plot</option><option value="character">Character</option><option value="world">World</option><option value="scene">Scene</option><option value="twist">Twist</option><option value="ending">Ending</option><option value="other">Other</option></select></label>
+          <label class="field"><span>Canon</span><select id="cr-canon"><option value="game">Game world</option><option value="main">Main universe</option></select></label>
           <label class="field"><span>Where it would go</span><select id="cr-where"></select></label>
         </div>
         <label class="check"><input type="checkbox" id="cr-search" checked> <span class="search-lab">Search the web for inspirations</span></label>
@@ -654,7 +656,7 @@ async function shrinkOnce(blob, max) {
 function dataUrlToBlob(u) { const [h, b] = u.split(','); const m = h.match(/data:([^;]+)/); const bin = atob(b); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return new Blob([a], { type: m ? m[1] : 'image/png' }); }
 
 /* ---------- what Claude is told ---------- */
-const SYSTEM = `You are the story editor and lore keeper for FAL-125, an original universe made by one author. Fal-125 is a containment facility (founded by Fuja and Radiant, who ended up contained in it) full of numbered subjects. Each subject has a file: ID, ability, containment level, scent, threat level, type (Angel, Demon, Human, Hybrid or Other) and a battle role (Tank, Damage or Healer). The story is told across worlds in the author's turn-based battle game.
+const SYSTEM = `You are the story editor and lore keeper for FAL-125, an original universe made by one author. Fal-125 is a containment facility (founded by Fuja and Radiant, who ended up contained in it) full of numbered subjects. Each subject has a file: ID, ability, containment level, scent, threat level, type (Angel, Demon, Human, Hybrid or Other) and a battle role (Tank, Damage or Healer). There are two canons: the GAME WORLD (the story told across worlds in the author's turn-based battle game) and the MAIN UNIVERSE, which shares the characters but is a different canon. Never treat game-only story events as facts of the main universe, or the other way round.
 Rules:
 - The author's canon always wins. Never change established facts. When you suggest something new, say it is a suggestion.
 - Give real, honest criticism. Do not flatter. If something does not work, say so plainly, explain why, and say how to fix it.
@@ -687,7 +689,7 @@ function digest() {
   allChars().forEach(c => L.push(charLine(c)));
   L.push('', '=== BACKSTORY ===');
   CANON_NOTES.forEach(n => L.push(`${n.title}: ${n.text}`));
-  L.push('', '=== WORLDS AND STORY, IN ORDER ===');
+  L.push('', '=== THE GAME WORLD: WORLDS AND STORY, IN ORDER (the game\'s own canon, separate from the main universe) ===');
   S.canon.worlds.forEach((w, i) => {
     const tag = w.side ? 'Side quest' : w.preview ? 'Planned world (preview, between World 1 and World 2, not in the story yet)' : 'World ' + (i + 1);
     L.push(`${tag}: ${w.name}. Floors: ${w.floors.join(', ')}. Bosses: ${w.bosses.join(', ')}. ${trim(w.note, 300)}`);
@@ -695,8 +697,7 @@ function digest() {
   });
   if (S.user.lore.length) {
     L.push('', "=== THE AUTHOR'S OWN LORE ENTRIES ===");
-    const lab = Object.fromEntries(ANCHORS().map(a => [a.id, a.label]));
-    loreSorted().forEach(e => L.push(`(${lab[e.after] || e.after}) ${e.title}: ${trim(e.text, 600)}${e.chars ? ' [characters: ' + e.chars + ']' : ''}`));
+    loreSorted().forEach(e => L.push(`(${placeLabel(canonOf(e), e.after)}) ${e.title}: ${trim(e.text, 600)}${e.chars ? ' [characters: ' + e.chars + ']' : ''}`));
   }
   return L.join('\n');
 }
@@ -1092,10 +1093,29 @@ function loreSorted() {
   return S.user.lore.slice().sort((a, b) => (order[a.after] ?? 99) - (order[b.after] ?? 99) || (a.order || 0) - (b.order || 0));
 }
 let loreEditing = null;
+const canonOf = x => (x && x.canon === 'main') ? 'main' : 'game';
+/* where a lore entry sits: a game anchor, 'concept' (game world, no set place) or 'main' (main universe) */
+function loreSlot(e) { return canonOf(e) === 'main' ? 'main' : (e.after || 'concept'); }
+function placeLabel(canon, where) {
+  if (canon === 'main') return 'Main universe (concept, no set place)';
+  if (!where || where === 'concept') return 'Game world, just a concept (no set place yet)';
+  return 'Game world: ' + ((ANCHORS().find(a => a.id === where) || {}).label || where);
+}
+function placeOptions(canon) {
+  const c = '<option value="concept">Just a concept (no set place)</option>';
+  return canon === 'main' ? c : c + ANCHORS().map(a => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join('');
+}
+function entryHtml(e, idx, arr) {
+  return `<div class="tl-item"><div class="tl-mark">+<small>${canonOf(e) === 'main' ? 'Main universe' : 'Your entry'}</small></div><div class="tl-card user">
+      <h3>${esc(e.title)}</h3><p style="margin:6px 0 0;white-space:pre-wrap">${esc(e.text)}</p>
+      ${e.chars ? `<p class="note" style="margin:6px 0 0"><b>Characters:</b> ${esc(e.chars)}</p>` : ''}
+      <div class="row" style="margin-top:10px"><button class="btn small" data-le="${esc(e.id)}">Edit</button>${idx > 0 ? `<button class="btn small" data-lu="${esc(e.id)}">Move up</button>` : ''}${idx < arr.length - 1 ? `<button class="btn small" data-ld="${esc(e.id)}">Move down</button>` : ''}<button class="btn small danger" data-lx="${esc(e.id)}">Delete</button></div>
+    </div></div>`;
+}
 function renderLore() {
   const w = S.canon.worlds; const anchors = ANCHORS();
   const user = loreSorted();
-  const userAt = id => user.filter(e => e.after === id);
+  const userAt = id => user.filter(e => loreSlot(e) === id);
   const groupOf = id => {
     if (id === 'origins') return 'Origins';
     if (id === 'after') return 'After the Climax';
@@ -1123,17 +1143,17 @@ function renderLore() {
         ${scenes ? `<details class="scenes"><summary>Read the story scenes</summary>${scenes}</details>` : ''}
       </div></div>`;
     }
-    html += userAt(a.id).map((e, idx, arr) => `<div class="tl-item"><div class="tl-mark">+<small>Your entry</small></div><div class="tl-card user">
-      <h3>${esc(e.title)}</h3><p style="margin:6px 0 0;white-space:pre-wrap">${esc(e.text)}</p>
-      ${e.chars ? `<p class="note" style="margin:6px 0 0"><b>Characters:</b> ${esc(e.chars)}</p>` : ''}
-      <div class="row" style="margin-top:10px"><button class="btn small" data-le="${esc(e.id)}">Edit</button>${idx > 0 ? `<button class="btn small" data-lu="${esc(e.id)}">Move up</button>` : ''}${idx < arr.length - 1 ? `<button class="btn small" data-ld="${esc(e.id)}">Move down</button>` : ''}<button class="btn small danger" data-lx="${esc(e.id)}">Delete</button></div>
-    </div></div>`).join('');
+    html += userAt(a.id).map(entryHtml).join('');
   }
+  /* entries with no set place: game-world concepts, then the main universe (a different canon from the game) */
+  const concepts = userAt('concept'), mainU = userAt('main');
+  html += `<div class="saga">Game world: concepts (no set place yet)</div>` + (concepts.length ? concepts.map(entryHtml).join('') : '<p class="note" style="margin:0">Ideas for the game\'s story that do not have a place in the timeline yet go here.</p>');
+  html += `<div class="saga">Main universe</div><p class="note" style="margin:0 0 4px">The main universe is its own canon, separate from the game's story. Its lore is kept here as concepts, with no place in the game timeline.</p>` + (mainU.length ? mainU.map(entryHtml).join('') : '<p class="note" style="margin:0">No main-universe lore yet. Use "+ Add lore entry" and pick "Main universe".</p>');
   $('#timeline').innerHTML = html;
   $$('[data-le]').forEach(b => b.onclick = () => openLoreForm(S.user.lore.find(e => e.id === b.dataset.le)));
   $$('[data-lx]').forEach(b => b.onclick = () => confirmBtn(b, async () => { await Store.del('lore', b.dataset.lx); toast('Entry deleted'); renderLore(); }));
   const move = async (id, dir) => {
-    const e = S.user.lore.find(x => x.id === id); const sib = loreSorted().filter(x => x.after === e.after); const i = sib.indexOf(e); const o = sib[i + dir]; if (!o) return;
+    const e = S.user.lore.find(x => x.id === id); const sib = loreSorted().filter(x => loreSlot(x) === loreSlot(e)); const i = sib.indexOf(e); const o = sib[i + dir]; if (!o) return;
     sib.forEach((x, k) => { x.order = k; }); [e.order, o.order] = [o.order, e.order];
     await save('lore', e); await save('lore', o); renderLore();
   };
@@ -1144,7 +1164,9 @@ function openLoreForm(e) {
   loreEditing = e ? e.id : null;
   $('#loreForm').hidden = false;
   $('#lf-title').value = e ? e.title : ''; $('#lf-text').value = e ? e.text : ''; $('#lf-chars').value = e ? (e.chars || '') : '';
-  $('#lf-after').value = e ? e.after : 'after';
+  $('#lf-canon').value = canonOf(e);
+  $('#lf-after').innerHTML = placeOptions(canonOf(e));
+  $('#lf-after').value = e ? (canonOf(e) === 'main' ? 'concept' : (e.after || 'concept')) : 'concept';
   $('#lf-title').focus();
 }
 
@@ -1310,27 +1332,32 @@ function critiqueHtml(c, sources) {
 }
 async function runCritic(ev) {
   ev.preventDefault();
-  const idea = $('#cr-idea').value.trim(), kind = $('#cr-kind').value, where = $('#cr-where').value;
+  const idea = $('#cr-idea').value.trim(), kind = $('#cr-kind').value, canon = $('#cr-canon').value, where = canon === 'main' ? 'concept' : $('#cr-where').value;
   if (idea.length < 15) { toast('Write a bit more about the idea first.'); return; }
   const out = $('#cr-out'); const ctl = new AbortController(); const status = working(out, ctl); $('#cr-go').disabled = true;
-  const whereLabel = (ANCHORS().find(a => a.id === where) || {}).label || 'not decided';
+  const canonRule = canon === 'main'
+    ? `This idea is for the MAIN UNIVERSE, not the game. The game's worlds and story scenes are a separate canon: do NOT count conflicts with game-only story events. Judge it against the character files, the backstory and the author's main-universe lore entries. It is a concept with no set place in a timeline, so do not ask where it goes.`
+    : where === 'concept'
+      ? `This idea is for the GAME WORLD, as a concept with no set place in the timeline yet. Do not complain that it has no place; if it helps, suggest where it could fit.`
+      : `This idea is for the GAME WORLD, at this point in the story: ${placeLabel(canon, where)}.`;
   const prompt = `${digest()}
 
 === TASK ===
 Give honest criticism of a story idea for FAL-125.
-Kind of idea: ${kind}. Where it would go: ${whereLabel}.
+Kind of idea: ${kind}. Canon and place: ${placeLabel(canon, where)}.
+${canonRule}
 The idea:
 """
 ${idea}
 """
-Judge it: Does it work as a story? Is it clear, with real stakes and a reason to care? Does it break any established fact above? Does the author already have a character, world or story beat like it (name them exactly)? Does it fit the tone of the existing story text? If it would not work, say so plainly.
+Judge it: Does it work as a story? Is it clear, with real stakes and a reason to care? Does it break any established fact of its own canon? Does the author already have a character, world or story beat like it (name them exactly)? Does it fit the tone of the existing story text? If it would not work, say so plainly.
 
 Answer with this JSON shape:
 {"verdict":"works|needs_work|wont_work","score":0,"one_line":"one sentence with your judgment","what_works":[""],"problems":[""],"canon_conflicts":[{"problem":"","conflicts_with":""}],"already_have":[{"name":"","how_similar":"","make_it_different":""}],"fixes":[""],"questions":[""],"inspirations":[{"title":"","why":"","url":"","search":""}]}
 The score is a whole number from 1 to 10. Be strict: 5 is average. Empty lists are fine when there is nothing to say.`;
   try {
     const { data, sources } = await AI.run({ prompt, search: $('#cr-search').checked, onStatus: status, signal: ctl.signal });
-    const rec = await save('ideas', { id: uid('i'), created: Date.now(), idea, kind, where, critique: data, sources });
+    const rec = await save('ideas', { id: uid('i'), created: Date.now(), idea, kind, canon, where, critique: data, sources });
     out.innerHTML = critiqueHtml(rec.critique, rec.sources); renderHistories();
   } catch (e) { failed(out, e); }
   finally { $('#cr-go').disabled = false; }
@@ -1346,7 +1373,7 @@ function renderHistories() {
 
   const ideas = S.user.ideas.slice().sort((a, b) => b.created - a.created);
   $('#cr-hist').innerHTML = ideas.length ? ideas.map(r => { const v = (r.critique && r.critique.verdict) || 'needs_work'; return `<div class="hist"><span class="t"><span class="pill ${esc(v)}">${esc(VERDICT[v] || v)}</span> ${esc(trim(r.idea, 90))}</span><span class="row"><button class="btn small" data-cropen="${esc(r.id)}">Open</button><button class="btn small danger" data-crdel="${esc(r.id)}">Delete</button></span></div>`; }).join('') : '<div class="empty">No ideas judged yet.</div>';
-  $$('[data-cropen]').forEach(b => b.onclick = () => { const r = S.user.ideas.find(x => x.id === b.dataset.cropen); $('#cr-idea').value = r.idea; $('#cr-kind').value = r.kind; $('#cr-where').value = r.where; $('#cr-out').innerHTML = critiqueHtml(r.critique, r.sources); $('#cr-out').scrollIntoView({ behavior: 'smooth' }); });
+  $$('[data-cropen]').forEach(b => b.onclick = () => { const r = S.user.ideas.find(x => x.id === b.dataset.cropen); $('#cr-idea').value = r.idea; $('#cr-kind').value = r.kind; $('#cr-canon').value = canonOf(r); $('#cr-canon').onchange(); $('#cr-where').value = r.where || 'concept'; $('#cr-out').innerHTML = critiqueHtml(r.critique, r.sources); $('#cr-out').scrollIntoView({ behavior: 'smooth' }); });
   $$('[data-crdel]').forEach(b => b.onclick = () => confirmBtn(b, async () => { await Store.del('ideas', b.dataset.crdel); renderHistories(); }));
 
   const ab = S.user.abilities.slice().sort((a, b) => b.created - a.created);
@@ -1359,8 +1386,8 @@ function fillSelects() {
   const opts = allChars().slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.key)}">${esc(c.name)}${c.mine ? ' (new)' : ''}</option>`).join('');
   ['#rv-existing', '#ab-char'].forEach(s => { const el = $(s), v = el.value; el.innerHTML = el.options[0].outerHTML + opts; el.value = v; });
   const an = ANCHORS().map(a => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join('');
-  const lf = $('#lf-after'), lv = lf.value; lf.innerHTML = an; lf.value = lv || 'after';
-  const cw = $('#cr-where'), cv = cw.value; cw.innerHTML = '<option value="">Not decided</option>' + an; cw.value = cv;
+  const lf = $('#lf-after'), lv = lf.value; lf.innerHTML = placeOptions($('#lf-canon').value); lf.value = lv || 'concept'; if (!lf.value) lf.value = 'concept';
+  const cw = $('#cr-where'), cv = cw.value; cw.innerHTML = placeOptions($('#cr-canon').value); cw.value = cv || 'concept'; if (!cw.value) cw.value = 'concept';
 }
 
 /* ---------- setup ---------- */
@@ -1427,13 +1454,15 @@ function wire() {
 
   $('#loreAddBtn').onclick = () => openLoreForm(null);
   $('#lf-cancel').onclick = () => { $('#loreForm').hidden = true; loreEditing = null; };
-  $('#lf-critic').onclick = () => { $('#cr-idea').value = ($('#lf-title').value ? $('#lf-title').value + '\n\n' : '') + $('#lf-text').value; $('#cr-where').value = $('#lf-after').value; location.hash = '#critic'; };
+  const canonSwitch = (canonSel, whereSel) => { $(canonSel).onchange = () => { const w = $(whereSel), v = w.value; w.innerHTML = placeOptions($(canonSel).value); w.value = v; if (!w.value) w.value = 'concept'; }; };
+  canonSwitch('#lf-canon', '#lf-after'); canonSwitch('#cr-canon', '#cr-where');
+  $('#lf-critic').onclick = () => { $('#cr-idea').value = ($('#lf-title').value ? $('#lf-title').value + '\n\n' : '') + $('#lf-text').value; $('#cr-canon').value = $('#lf-canon').value; $('#cr-canon').onchange(); $('#cr-where').value = $('#lf-after').value; location.hash = '#critic'; };
   $('#loreForm').onsubmit = async e => {
     e.preventDefault();
     const old = loreEditing ? S.user.lore.find(x => x.id === loreEditing) : null;
-    const after = $('#lf-after').value;
-    const doc = Object.assign({}, old || { id: uid('l'), created: Date.now() }, { title: $('#lf-title').value.trim(), text: $('#lf-text').value.trim(), chars: $('#lf-chars').value.trim(), after });
-    if (!old || old.after !== after) doc.order = S.user.lore.filter(x => x.after === after).length;
+    const canon = $('#lf-canon').value, after = canon === 'main' ? 'concept' : $('#lf-after').value;
+    const doc = Object.assign({}, old || { id: uid('l'), created: Date.now() }, { title: $('#lf-title').value.trim(), text: $('#lf-text').value.trim(), chars: $('#lf-chars').value.trim(), after, canon });
+    if (!old || loreSlot(old) !== loreSlot(doc)) doc.order = S.user.lore.filter(x => x.id !== doc.id && loreSlot(x) === loreSlot(doc)).length;
     await save('lore', doc, 'Entry saved');
     $('#loreForm').hidden = true; loreEditing = null; renderLore();
   };
