@@ -64,6 +64,7 @@ BOOK_FIELDS = [('ability', 'Ability'), ('abilityPlus', 'Ability+'), ('containmen
 keys = [c['key'] for c in G['chars']]
 keyset = set(keys)
 rx = re.compile(r'(?:EMBED\.([a-z0-9_]+)\s*=\s*|"([a-z0-9_]+)":\s*)"(data:image/[a-z]+;base64,[A-Za-z0-9+/=]+)"')
+rxp = re.compile(r'(?:EMBED\.([a-z0-9_]+)\s*=\s*|"([a-z0-9_]+)":\s*)"(img/[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g))"')
 hist, lastraw, seen_ver = {}, {}, set()
 commits = subprocess.check_output(['git', '-C', HIST, 'log', '--reverse', '--format=%h', '--', '*.html']).decode().split()
 for c in commits:
@@ -82,12 +83,26 @@ for c in commits:
         k = m.group(1) or m.group(2)
         if k in keyset:
             found[k] = m.group(3)
+    # since game v296 the sprites are files: EMBED.key="img/key.webp" (the blob id tells if it changed)
+    blobs = None
+    for m in rxp.finditer(text):
+        k = m.group(1) or m.group(2)
+        if k not in keyset or k in found:
+            continue
+        if blobs is None:
+            blobs = {}
+            for line in subprocess.check_output(['git', '-C', HIST, 'ls-tree', '-r', c, 'img/']).decode().splitlines():
+                meta, path = line.split('\t', 1)
+                blobs[path] = meta.split()[2]
+        if m.group(3) in blobs:
+            found[k] = 'blob:' + blobs[m.group(3)]
     for k, d in found.items():
         if lastraw.get(k) == d:
             hist[k][-1]['last'] = ver
             continue
         lastraw[k] = d
-        raw = base64.b64decode(d.split(',', 1)[1])
+        raw = (subprocess.check_output(['git', '-C', HIST, 'cat-file', 'blob', d[5:]]) if d.startswith('blob:')
+               else base64.b64decode(d.split(',', 1)[1]))
         s = sig(Image.open(io.BytesIO(raw)))
         L = hist.setdefault(k, [])
         if L and diff(L[-1]['sig'], s) < 7:      # tiny clean-ups are not a new version
