@@ -1495,9 +1495,10 @@ async function start() {
   wire();
   route();
   try {
-    const r = await fetch('data/universe.json');
+    /* always ask for the newest lists, never a copy the browser kept from an earlier visit */
+    const r = await fetch('data/universe.json', { cache: 'no-cache' });
     S.canon = await r.json();
-    try { S.staticArt = await (await fetch('data/art.json')).json(); } catch (e) { S.staticArt = []; }
+    try { S.staticArt = await (await fetch('data/art.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticArt = []; }
   } catch (e) { $('#cards').innerHTML = '<div class="empty">Could not load the built-in files. Reload the page.</div>'; }
   await Promise.all([Store.init(), AI.init()]);
   S.ready = true;
