@@ -123,6 +123,9 @@ for c in G['chars']:
     b = book.get(int(c['id']))
     seen_ids.add(int(c['id']))
     c['book'] = {k: clean(b.get(src)) for k, src in BOOK_FIELDS} if b else None
+    # The author wants only their own main-universe info: drop Character Book rows that were AI-generated.
+    if c['book'] and c['book']['source'].lower() == 'generated':
+        c['book'] = {k: ('' if k != 'source' else 'Generated') for k in c['book']}
     emb = next((os.path.join(WORK, 'emb', c['key'] + '.' + e) for e in ('webp', 'png', 'jpeg', 'jpg') if os.path.exists(os.path.join(WORK, 'emb', c['key'] + '.' + e))), None)
     c['sprite'] = save_webp(Image.open(emb), 'sprites/%s.webp' % c['key'], 220, 82) if emb else ''
     c['origin'] = 'game'
