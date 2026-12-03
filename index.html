@@ -670,7 +670,10 @@ const WITH_SEARCH = 'Use web search (at most 5 searches) to find real inspiratio
 function allChars() {
   const notes = Object.fromEntries(S.user.notes.map(n => [n.id, n]));
   const canon = S.canon.characters.map(c => Object.assign({}, c, { note: notes['n-' + c.key] ? notes['n-' + c.key].text : '' }));
-  const mine = S.user.chars.map(u => ({
+  /* outside the Claude app, also show the new files made in the app (saved copy in data/chars.json); this browser's own edits win */
+  const own = Store.mode === 'cloud' ? S.user.chars
+    : (S.staticChars || []).filter(s => !S.user.chars.some(u => u.id === s.id)).concat(S.user.chars).filter(u => !u.deleted);
+  const mine = own.map(u => ({
     key: u.id, id: u.cid || '', name: u.name || 'Unnamed', role: u.role || '', type: u.type || '', title: u.title || '', color: u.color || '#888888',
     build: '', stats: null, passive: '', ident: u.desc || '', skills: [], archive: [], recruit: [], sprite: u.image || '', origin: 'mine', mine: true,
     book: { ability: u.ability || '', abilityPlus: u.abilityPlus || '', containment: u.containment || '', scent: u.scent || '', threat: u.threat || '', notes: u.notes || '', source: 'Mine' },
@@ -957,7 +960,7 @@ function renderFile(key) {
   };
   $('#toReview').onclick = () => { $('#rv-existing').value = c.key; location.hash = '#review'; };
   $('#toAbil').onclick = () => { $('#ab-char').value = c.key; location.hash = '#abilities'; };
-  if (c.mine) $('#delChar').onclick = e => confirmBtn(e.currentTarget, async () => { await Store.del('chars', c.key); toast('File deleted'); location.hash = '#files'; });
+  if (c.mine) $('#delChar').onclick = e => confirmBtn(e.currentTarget, async () => { if (Store.mode !== 'cloud' && (S.staticChars || []).some(s => s.id === c.key)) await save('chars', { id: c.key, deleted: true }); else await Store.del('chars', c.key); toast('File deleted'); location.hash = '#files'; });
 }
 async function readSheet(a, c) {
   if (!a) return;
@@ -1075,7 +1078,7 @@ function closeLightbox() { if (LB.el) LB.el.hidden = true; LB.items = []; }
 /* ---------- new / edit character ---------- */
 let editImage = '';
 function openEditor(key) {
-  const u = key ? S.user.chars.find(x => x.id === key) : null;
+  const u = key ? (S.user.chars.find(x => x.id === key) || (S.staticChars || []).find(x => x.id === key)) : null;
   editing = u ? u.id : null;
   $('#editEyebrow').textContent = u ? 'Edit file' : 'New file';
   $('#editTitle').textContent = u ? 'Edit ' + (u.name || 'file') : 'New Character File';
@@ -1453,7 +1456,7 @@ function wire() {
   wireDrop($('#cf-drop'), $('#cf-file'), async files => { if (!files[0]) return; try { editImage = await shrinkToDataUrl(files[0]); drawEditThumb(); } catch (e) { toast('That picture could not be read.'); } });
   $('#charForm').onsubmit = async e => {
     e.preventDefault();
-    const doc = editing ? Object.assign({}, S.user.chars.find(x => x.id === editing)) : { id: uid('c'), created: Date.now() };
+    const doc = editing ? Object.assign({}, S.user.chars.find(x => x.id === editing) || (S.staticChars || []).find(x => x.id === editing)) : { id: uid('c'), created: Date.now() };
     ['name', 'title', 'role', 'type', 'containment', 'threat', 'scent', 'color', 'ability', 'abilityPlus', 'desc', 'notes'].forEach(f => { doc[f] = $('#cf-' + f).value.trim(); });
     doc.cid = $('#cf-cid').value.trim(); doc.image = editImage;
     if (!editing && window.__prefillReview) doc.review = window.__prefillReview;
@@ -1499,6 +1502,7 @@ async function start() {
     const r = await fetch('data/universe.json', { cache: 'no-cache' });
     S.canon = await r.json();
     try { S.staticArt = await (await fetch('data/art.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticArt = []; }
+    try { S.staticChars = await (await fetch('data/chars.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticChars = []; }
   } catch (e) { $('#cards').innerHTML = '<div class="empty">Could not load the built-in files. Reload the page.</div>'; }
   await Promise.all([Store.init(), AI.init()]);
   S.ready = true;
