@@ -1,6 +1,39 @@
 [
 {
 "ar": 1.857,
+"caption": "Akuna (ID 0034)",
+"char": "akuna",
+"created": 1795250001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.372,
+"y": 0.558
+},
+"drawn": "Feb 18, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Thy Devourer",
+"text": ""
+}
+],
+"date": "Feb 18, 2026",
+"focus_x": 0.372,
+"id": "0034",
+"info": [
+"Containment Level: High."
+],
+"name": "Akuna",
+"unclear": []
+},
+"updated": 1795250001000,
+"id": "a-akuna-sheet",
+"src": "drawings/akuna-sheet.webp",
+"thumb": "drawings/thumb/akuna-sheet.webp"
+},
+{
+"ar": 1.857,
 "caption": "Anigari, character sheet (ID 0017)",
 "char": "anigari",
 "created": 1795200005000,
@@ -45,34 +78,6 @@
 "thumb": "drawings/thumb/anigari-sheet.webp"
 },
 {
-"ar": 1.781,
-"caption": "Bearer, old version",
-"char": "bearer",
-"created": 1795220003000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.488,
-"y": 0.573
-},
-"drawn": "2024",
-"main": false,
-"sheet": {
-"abilities": [],
-"date": "Feb 2024",
-"focus_x": 0.488,
-"id": "",
-"info": [],
-"name": "",
-"unclear": [
-"The date is hard to read: \"Feb 2?th, 202?\". I read the year as 2024."
-]
-},
-"updated": 1795230001000,
-"id": "a-bearer-old",
-"src": "drawings/bearer-old.webp",
-"thumb": "drawings/thumb/bearer-old.webp"
-},
-{
 "ar": 1.857,
 "caption": "Bearer, character sheet (ID 0005)",
 "char": "bearer",
@@ -108,6 +113,34 @@
 "id": "a-bearer-sheet",
 "src": "drawings/bearer-sheet.webp",
 "thumb": "drawings/thumb/bearer-sheet.webp"
+},
+{
+"ar": 1.781,
+"caption": "Bearer, old version",
+"char": "bearer",
+"created": 1795220003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.488,
+"y": 0.573
+},
+"drawn": "2024",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "Feb 2024",
+"focus_x": 0.488,
+"id": "",
+"info": [],
+"name": "",
+"unclear": [
+"The date is hard to read: \"Feb 2?th, 202?\". I read the year as 2024."
+]
+},
+"updated": 1795230001000,
+"id": "a-bearer-old",
+"src": "drawings/bearer-old.webp",
+"thumb": "drawings/thumb/bearer-old.webp"
 },
 {
 "ar": 1.85,
@@ -215,6 +248,155 @@
 "thumb": "drawings/thumb/bonesaw-space.webp"
 },
 {
+"ar": 1.857,
+"caption": "ID 0140, first drawing",
+"char": "c0140",
+"created": 1796230003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.22,
+"y": 0.5
+},
+"drawn": "",
+"main": true,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.22,
+"id": "0140",
+"info": [
+"The name and ability lines on the sheet are still empty."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1796230003000,
+"id": "a-new0140-sheet",
+"src": "drawings/new0140-sheet.webp",
+"thumb": "drawings/thumb/new0140-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Caspic, character sheet (ID 0105)",
+"char": "caspic",
+"created": 1796220001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.17,
+"y": 0.5
+},
+"drawn": "Nov 30, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Ability Canceller",
+"text": "Cancels literally any ability used against him."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.17,
+"id": "0105",
+"info": [],
+"name": "Caspic",
+"unclear": []
+},
+"updated": 1796220001000,
+"id": "a-caspic-sheet",
+"src": "drawings/caspic-sheet.webp",
+"thumb": "drawings/thumb/caspic-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Cloak (ID 0021)",
+"char": "cloak",
+"created": 1795240001000,
+"crop": {
+"bg": "#dadce0",
+"x": 0.767,
+"y": 0.487
+},
+"drawn": "Oct 15, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Kinetic Blast",
+"text": "Anything he touches gets charged with kinetic energy, and the longer he touches it the more explosive it becomes."
+}
+],
+"date": "Oct 15, 2026",
+"focus_x": 0.767,
+"id": "0021",
+"info": [],
+"name": "Cloak",
+"unclear": []
+},
+"updated": 1795240001000,
+"id": "a-cloak-sheet",
+"src": "drawings/cloak-sheet.webp",
+"thumb": "drawings/thumb/cloak-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Conquer, character sheet (ID 0085)",
+"char": "conquer",
+"created": 1795340003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.53,
+"y": 0.594
+},
+"drawn": "March 12, 2025",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Claw Swipe",
+"text": ""
+},
+{
+"name": "Chain of Torment",
+"text": ""
+},
+{
+"name": "Touch of Paralysis",
+"text": ""
+}
+],
+"date": "March 12, 2025",
+"focus_x": 0.53,
+"id": "0085",
+"info": [
+"Strengths and weaknesses: brutal fighter, extreme strength. Weakness: slow.",
+"Personality: vengeful and cunning."
+],
+"name": "Conquer",
+"unclear": []
+},
+"updated": 1795340003000,
+"id": "a-conquer-sheet",
+"src": "drawings/conquer-sheet.webp",
+"thumb": "drawings/thumb/conquer-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Conquer, first version (with the mustache mouth)",
+"char": "conquer",
+"created": 1795340004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.536,
+"y": 0.45
+},
+"drawn": "June 16, 2023",
+"main": false,
+"updated": 1795340004000,
+"id": "a-conquer-2023",
+"src": "drawings/conquer-2023.webp",
+"thumb": "drawings/thumb/conquer-2023.webp"
+},
+{
 "ar": 1.85,
 "caption": "C-Ruin, character sheet (April 21, 2025)",
 "char": "cruin",
@@ -312,6 +494,46 @@
 "thumb": "drawings/thumb/cy-sheet.webp"
 },
 {
+"ar": 1.779,
+"caption": "Demure, character sheet (ID 0104)",
+"char": "demure",
+"created": 1796220002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.19,
+"y": 0.55
+},
+"drawn": "Nov 30, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Nature's Call",
+"text": "Adapts his body based on the season. In the winter his body is extremely warm, and his attacks also have effects based on the season: Winter = Freezing, Summer = Incinerate, Autumn = Soaked, Spring = Leeched. It specifically sucks out heat from anything it can, which is why his attacks still give a freezing effect."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.19,
+"id": "0104",
+"info": [
+"Scent: grass.",
+"His hair turns white in the winter.",
+"Fur hood (brownish stuff).",
+"Camo clothes, and a lot of his skin is covered with moss/grass.",
+"Real name: Horea. His name comes from all his life in nature alone; it would make anyone insane.",
+"He's 18-22 (he's sure)."
+],
+"name": "Demure",
+"unclear": [
+"\"He's 18-22 (he's sure)\": the last words are hard to read."
+]
+},
+"updated": 1796220002000,
+"id": "a-demure-sheet",
+"src": "drawings/demure-sheet.webp",
+"thumb": "drawings/thumb/demure-sheet.webp"
+},
+{
 "ar": 1.896,
 "caption": "Abomination Devic, moved to the new universe (Feb 15, 2025)",
 "char": "devic",
@@ -342,40 +564,6 @@
 "id": "a-devic-sheet",
 "src": "drawings/devic-sheet.webp",
 "thumb": "drawings/thumb/devic-sheet.webp"
-},
-{
-"ar": 1.986,
-"caption": "Devourer, first version with the first mask and Mask 2",
-"char": "devourer",
-"created": 1795130003000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.41,
-"y": 0.55
-},
-"drawn": "2022",
-"main": false,
-"updated": 1795130003000,
-"id": "a-devourer-2022",
-"src": "drawings/devourer-2022.webp",
-"thumb": "drawings/thumb/devourer-2022.webp"
-},
-{
-"ar": 1.986,
-"caption": "Devourer, older version with Mask 1 and Mask 2",
-"char": "devourer",
-"created": 1795130002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.42,
-"y": 0.5
-},
-"drawn": "2024",
-"main": false,
-"updated": 1795130002000,
-"id": "a-devourer-2024",
-"src": "drawings/devourer-2024.webp",
-"thumb": "drawings/thumb/devourer-2024.webp"
 },
 {
 "ar": 1.857,
@@ -410,6 +598,40 @@
 "id": "a-devourer-sheet",
 "src": "drawings/devourer-sheet.webp",
 "thumb": "drawings/thumb/devourer-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Devourer, older version with Mask 1 and Mask 2",
+"char": "devourer",
+"created": 1795130002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.42,
+"y": 0.5
+},
+"drawn": "2024",
+"main": false,
+"updated": 1795130002000,
+"id": "a-devourer-2024",
+"src": "drawings/devourer-2024.webp",
+"thumb": "drawings/thumb/devourer-2024.webp"
+},
+{
+"ar": 1.986,
+"caption": "Devourer, first version with the first mask and Mask 2",
+"char": "devourer",
+"created": 1795130003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.41,
+"y": 0.55
+},
+"drawn": "2022",
+"main": false,
+"updated": 1795130003000,
+"id": "a-devourer-2022",
+"src": "drawings/devourer-2022.webp",
+"thumb": "drawings/thumb/devourer-2022.webp"
 },
 {
 "ar": 1.857,
@@ -484,21 +706,101 @@
 "thumb": "drawings/thumb/dragonfire-sheet.webp"
 },
 {
-"ar": 1.779,
-"caption": "Eyianix, 2022 version (the first one)",
-"char": "eyianix",
-"created": 1795230004000,
+"ar": 1.857,
+"caption": "Envival (ID 0054)",
+"char": "envival",
+"created": 1795340002000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.507,
-"y": 0.604
+"x": 0.768,
+"y": 0.542
 },
-"drawn": "2022",
-"main": false,
-"updated": 1795230004000,
-"id": "a-eyianix-2022",
-"src": "drawings/eyianix-2022.webp",
-"thumb": "drawings/thumb/eyianix-2022.webp"
+"drawn": "Oct 24, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Envyous Monstrousity",
+"text": "After having their body destroyed he went on a rampage killing his friends out of envy because they still had their body parts and he didn't. So now he's replaced most of his body with their parts."
+}
+],
+"date": "Oct 24, 2026",
+"focus_x": 0.768,
+"id": "0054",
+"info": [
+"Drawn: a small bloody version (bottom left)."
+],
+"name": "Envival",
+"unclear": [
+"The ability name is hard to read (\"Envyous monstrousity\"?)."
+]
+},
+"updated": 1795340002000,
+"id": "a-envival-sheet",
+"src": "drawings/envival-sheet.webp",
+"thumb": "drawings/thumb/envival-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Eye of Sin (ID 0053)",
+"char": "eyeofsin",
+"created": 1795320002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.237,
+"y": 0.602
+},
+"drawn": "Oct 22, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Sight Seeing",
+"text": "Being able to see the future and past at once, and also being able to use his eyes as explosives that, after exploding, fly back to him and regenerate."
+}
+],
+"date": "Oct 22, 2026",
+"focus_x": 0.237,
+"id": "0053",
+"info": [],
+"name": "Eye of Sin",
+"unclear": []
+},
+"updated": 1795330001000,
+"id": "a-eyeofsin-sheet",
+"src": "drawings/eyeofsin-sheet.webp",
+"thumb": "drawings/thumb/eyeofsin-sheet.webp"
+},
+{
+"ar": 1.779,
+"caption": "Eyianix, character sheet (ID 0008)",
+"char": "eyianix",
+"created": 1795230002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.784,
+"y": 0.548
+},
+"drawn": "Oct 13, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Eye Spy",
+"text": "The eyes that float around 0008 can be used as cameras, which 0008 can see through at all times. He can also deploy them as eye drones and turn them into weapons by infusing energy into the eyes. The eyes can be destroyed, but usually they heal extremely fast and can just revive themselves."
+}
+],
+"date": "Oct 13, 2026",
+"focus_x": 0.784,
+"id": "0008",
+"info": [],
+"name": "Eyianix",
+"unclear": []
+},
+"updated": 1795230002000,
+"id": "a-eyianix-sheet",
+"src": "drawings/eyianix-sheet.webp",
+"thumb": "drawings/thumb/eyianix-sheet.webp"
 },
 {
 "ar": 1.779,
@@ -535,34 +837,86 @@
 },
 {
 "ar": 1.779,
-"caption": "Eyianix, character sheet (ID 0008)",
+"caption": "Eyianix, 2022 version (the first one)",
 "char": "eyianix",
-"created": 1795230002000,
+"created": 1795230004000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.784,
-"y": 0.548
+"x": 0.507,
+"y": 0.604
 },
-"drawn": "Oct 13, 2026",
+"drawn": "2022",
+"main": false,
+"updated": 1795230004000,
+"id": "a-eyianix-2022",
+"src": "drawings/eyianix-2022.webp",
+"thumb": "drawings/thumb/eyianix-2022.webp"
+},
+{
+"ar": 1.781,
+"caption": "Felo de se (ID 0023)",
+"char": "felodese",
+"created": 1795250005000,
+"crop": {
+"bg": "#ffffff",
+"x": 0.62,
+"y": 0.569
+},
+"drawn": "Oct 28, 2025",
 "main": true,
 "sheet": {
 "abilities": [
 {
-"name": "Eye Spy",
-"text": "The eyes that float around 0008 can be used as cameras, which 0008 can see through at all times. He can also deploy them as eye drones and turn them into weapons by infusing energy into the eyes. The eyes can be destroyed, but usually they heal extremely fast and can just revive themselves."
+"name": "Martyrdom",
+"text": "Anyone in a 100 meter range gets the urge to kill themselves by any means possible."
 }
 ],
-"date": "Oct 13, 2026",
-"focus_x": 0.784,
-"id": "0008",
-"info": [],
-"name": "Eyianix",
+"date": "Oct 28, 2025",
+"focus_x": 0.62,
+"id": "0023",
+"info": [
+"Containment Level: Ex High.",
+"The living body of suicide. He's been alive for 2000+ years after committing suicide back then. The Devil stuck him a deal to fix his life: he would become the living body of suicide.",
+"Moved to the new universe."
+],
+"name": "Felo de se",
 "unclear": []
 },
-"updated": 1795230002000,
-"id": "a-eyianix-sheet",
-"src": "drawings/eyianix-sheet.webp",
-"thumb": "drawings/thumb/eyianix-sheet.webp"
+"updated": 1795250005000,
+"id": "a-felodese-sheet",
+"src": "drawings/felodese-sheet.webp",
+"thumb": "drawings/thumb/felodese-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "\"Kicks\" (Suicidal Acipent), old Felo de se",
+"char": "felodese",
+"created": 1795260004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.41,
+"y": 0.45
+},
+"drawn": "2023",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.41,
+"id": "",
+"info": [
+"Name: Kicks (\"Suicidal Acipent\" written in a circle).",
+"User is the Demon of suicide."
+],
+"name": "Kicks",
+"unclear": [
+"\"Acipent\" may be \"Recipient\"."
+]
+},
+"updated": 1795270001000,
+"id": "a-felodese-kicks",
+"src": "drawings/felodese-kicks.webp",
+"thumb": "drawings/thumb/felodese-kicks.webp"
 },
 {
 "ar": 1.85,
@@ -706,6 +1060,139 @@
 "thumb": "drawings/thumb/glitch-sheet.webp"
 },
 {
+"ar": 1.857,
+"caption": "Goodbye, character sheet (ID 0052)",
+"char": "goodbye",
+"created": 1796240000000,
+"crop": {
+"bg": "#000000",
+"x": 0.27,
+"y": 0.5
+},
+"drawn": "Oct 22, 2021",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Say Goodbye",
+"text": ""
+}
+],
+"date": "Oct 22, 2021",
+"focus_x": 0.27,
+"id": "0052",
+"info": [],
+"name": "Goodbye",
+"unclear": []
+},
+"updated": 1796240000000,
+"id": "a-goodbye-sheet",
+"src": "drawings/goodbye-sheet.webp",
+"thumb": "drawings/thumb/goodbye-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Sad\" — Victim 1, drowned",
+"char": "goodbye",
+"created": 1796240000001,
+"crop": {
+"bg": "#000000",
+"x": 0.37,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000001,
+"id": "a-goodbye-victim1",
+"src": "drawings/goodbye-victim1.webp",
+"thumb": "drawings/thumb/goodbye-victim1.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Goodbye fucker\" — drowned victim",
+"char": "goodbye",
+"created": 1796240000002,
+"crop": {
+"bg": "#000000",
+"x": 0.37,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000002,
+"id": "a-goodbye-goodbye-fucker",
+"src": "drawings/goodbye-goodbye-fucker.webp",
+"thumb": "drawings/thumb/goodbye-goodbye-fucker.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"I have found you\" — burned to death",
+"char": "goodbye",
+"created": 1796240000003,
+"crop": {
+"bg": "#000000",
+"x": 0.55,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000003,
+"id": "a-goodbye-found-you",
+"src": "drawings/goodbye-found-you.webp",
+"thumb": "drawings/thumb/goodbye-found-you.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Too easy… distracting you, then pushing you in the flames\" — burned to a crisp",
+"char": "goodbye",
+"created": 1796240000004,
+"crop": {
+"bg": "#000000",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796240000004,
+"id": "a-goodbye-too-easy",
+"src": "drawings/goodbye-too-easy.webp",
+"thumb": "drawings/thumb/goodbye-too-easy.webp"
+},
+{
+"ar": 1.857,
+"caption": "\"Pathetic\" — drowned",
+"char": "goodbye",
+"created": 1796240000005,
+"crop": {
+"bg": "#000000",
+"x": 0.72,
+"y": 0.5
+},
+"drawn": "19 Dec 2023",
+"main": false,
+"updated": 1796240000005,
+"id": "a-goodbye-pathetic",
+"src": "drawings/goodbye-pathetic.webp",
+"thumb": "drawings/thumb/goodbye-pathetic.webp"
+},
+{
+"ar": 1.857,
+"caption": "Goodbye and a victim killed by gunshots",
+"char": "goodbye",
+"created": 1796240000006,
+"crop": {
+"bg": "#000000",
+"x": 0.27,
+"y": 0.5
+},
+"drawn": "Dec 20, 2023",
+"main": false,
+"updated": 1796240000006,
+"id": "a-goodbye-gunshots",
+"src": "drawings/goodbye-gunshots.webp",
+"thumb": "drawings/thumb/goodbye-gunshots.webp"
+},
+{
 "ar": 1.779,
 "caption": "Gutter, character sheet (Nov 15, 2026)",
 "char": "gutter",
@@ -807,6 +1294,80 @@
 "thumb": "drawings/thumb/haz378-sheet.webp"
 },
 {
+"ar": 1.857,
+"caption": "Cavity / Hole, character sheet (ID 0115)",
+"char": "hole",
+"created": 1796230001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.2,
+"y": 0.5
+},
+"drawn": "Nov 30, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Trypophobia (the Hole Devil)",
+"text": "The ability makes him able to create holes, tiny and huge, and to dig through holes in humans or solid matter. He can also revive himself a few times per 10 years by making nerves reconnect to his brain; the catch is it only works through holes. It also amplifies if the opponent gets scared of even 1 of his holes."
+},
+{
+"name": "Devil form",
+"text": "Devil form is usually his last resort, but it amplifies the holes' power by 3x, and he is able to use wormholes to teleport / dig extremely fast."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.2,
+"id": "0115",
+"info": [
+"Containment level: High.",
+"Forms: base form and Devil form.",
+"A 16 year old who was afraid of holes. After being attacked by a devil, he developed the ability to escape through a hole.",
+"The face scar stretches because his mouth gets torn open by each use of Devil form, and it's extremely hard to heal."
+],
+"name": "Cavity",
+"unclear": []
+},
+"updated": 1796230001000,
+"id": "a-hole-sheet",
+"src": "drawings/hole-sheet.webp",
+"thumb": "drawings/thumb/hole-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Hollowpoint, character sheet (ID 0071)",
+"char": "hollowpoint",
+"created": 1795170014000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.421,
+"y": 0.561
+},
+"drawn": "Dec 14, 2025",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Leeching Void",
+"text": ""
+}
+],
+"date": "Dec 14, 2025",
+"focus_x": 0.421,
+"id": "0071",
+"info": [
+"Drawn: his bullets.",
+"The name, containment level and info are still empty on the sheet."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1795170014000,
+"id": "a-hollowpoint-sheet",
+"src": "drawings/hollowpoint-sheet.webp",
+"thumb": "drawings/thumb/hollowpoint-sheet.webp"
+},
+{
 "ar": 1.986,
 "caption": "Hollowpoint, first version",
 "char": "hollowpoint",
@@ -843,40 +1404,6 @@
 "id": "a-hollowpoint-2023",
 "src": "drawings/hollowpoint-2023.webp",
 "thumb": "drawings/thumb/hollowpoint-2023.webp"
-},
-{
-"ar": 1.85,
-"caption": "Hollowpoint, character sheet (ID 0071)",
-"char": "hollowpoint",
-"created": 1795170014000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.421,
-"y": 0.561
-},
-"drawn": "Dec 14, 2025",
-"main": true,
-"sheet": {
-"abilities": [
-{
-"name": "Leeching Void",
-"text": ""
-}
-],
-"date": "Dec 14, 2025",
-"focus_x": 0.421,
-"id": "0071",
-"info": [
-"Drawn: his bullets.",
-"The name, containment level and info are still empty on the sheet."
-],
-"name": "",
-"unclear": []
-},
-"updated": 1795170014000,
-"id": "a-hollowpoint-sheet",
-"src": "drawings/hollowpoint-sheet.webp",
-"thumb": "drawings/thumb/hollowpoint-sheet.webp"
 },
 {
 "ar": 1.986,
@@ -950,21 +1477,39 @@
 "thumb": "drawings/thumb/hounddog-sheet.webp"
 },
 {
-"ar": 1.779,
-"caption": "Intervein, sketch (angry face, long axe, half an arm)",
-"char": "intervein",
-"created": 1795190011000,
+"ar": 1.857,
+"caption": "Inkating (ID 0055)",
+"char": "inkating",
+"created": 1795320004000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.55,
-"y": 0.42
+"x": 0.766,
+"y": 0.55
 },
-"drawn": "2022",
-"main": false,
-"updated": 1795190200000,
-"id": "a-intervein-angry",
-"src": "drawings/intervein-angry.webp",
-"thumb": "drawings/thumb/intervein-angry.webp"
+"drawn": "2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Leeching Ink",
+"text": "Stepping right out of a 1930's cartoon, he can heal anything as long as it's drawn on paper."
+}
+],
+"date": "2026",
+"focus_x": 0.766,
+"id": "0055",
+"info": [
+"Drawn on the left: the old design, \"monster from the ink boot\" (quick sketch)."
+],
+"name": "Inkating",
+"unclear": [
+"\"ink boot\" may be \"ink book\"."
+]
+},
+"updated": 1795330001000,
+"id": "a-inkating-sheet",
+"src": "drawings/inkating-sheet.webp",
+"thumb": "drawings/thumb/inkating-sheet.webp"
 },
 {
 "ar": 1.872,
@@ -1005,6 +1550,23 @@
 },
 {
 "ar": 1.779,
+"caption": "Intervein, sketch (angry face, long axe, half an arm)",
+"char": "intervein",
+"created": 1795190011000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.55,
+"y": 0.42
+},
+"drawn": "2023",
+"main": false,
+"updated": 1795290001000,
+"id": "a-intervein-angry",
+"src": "drawings/intervein-angry.webp",
+"thumb": "drawings/thumb/intervein-angry.webp"
+},
+{
+"ar": 1.779,
 "caption": "Intervein, sketch",
 "char": "intervein",
 "created": 1795190012000,
@@ -1013,29 +1575,72 @@
 "x": 0.58,
 "y": 0.4
 },
-"drawn": "2023",
+"drawn": "2022",
 "main": false,
-"updated": 1795190200000,
+"updated": 1795290001000,
 "id": "a-intervein-sketch",
 "src": "drawings/intervein-sketch.webp",
 "thumb": "drawings/thumb/intervein-sketch.webp"
 },
 {
-"ar": 1.986,
-"caption": "Kaleido, early sketch",
-"char": "kaleido",
-"created": 1795170008000,
+"ar": 1.857,
+"caption": "Iris, character sheet (ID 0027)",
+"char": "iris",
+"created": 1795240002000,
 "crop": {
-"bg": "#ff0401",
-"x": 0.564,
-"y": 0.6
+"bg": "#fafafa",
+"x": 0.522,
+"y": 0.546
 },
-"drawn": "",
+"drawn": "August 10, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Morphophane",
+"text": "Naturally extremely strong. Anything organic, dead or alive, can be consumed into its own body to boost power/energy; if enough is consumed, actual weapons can be made out of it. Semi-immortal: when defeated it goes into a small parasite form that targets anything in sight, which it can use to get to full power; it's almost immortal in this form. If needed it can consume someone in a minute. It can pierce through solid metal and can change forms."
+}
+],
+"date": "August 10, 2026",
+"focus_x": 0.522,
+"id": "0027",
+"info": [
+"Original name was Death Tape.",
+"Iris looks female but is genderless.",
+"Is part of the hunter group with Nene (CSS3?).",
+"They hate clothes.",
+"They smell like blood.",
+"They also eat a full cow's worth of meat every day.",
+"Brown hair is dyed, it's usually red (red hair coming through). The purple dots are just part of their hair.",
+"Drawn: the rough defeated-form sketch (bottom right).",
+"Moved to the new universe."
+],
+"name": "Iris",
+"unclear": [
+"Nene's group name looks like \"CSS3\"."
+]
+},
+"updated": 1795260001000,
+"id": "a-iris-sheet",
+"src": "drawings/iris-sheet.webp",
+"thumb": "drawings/thumb/iris-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Iris, early sketch (long hair, tail, black spiral)",
+"char": "iris",
+"created": 1795240003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.707,
+"y": 0.558
+},
+"drawn": "July 2, 2023",
 "main": false,
-"updated": 1795170008000,
-"id": "a-kaleido-old",
-"src": "drawings/kaleido-old.webp",
-"thumb": "drawings/thumb/kaleido-old.webp"
+"updated": 1795260001000,
+"id": "a-iris-sketch",
+"src": "drawings/iris-sketch.webp",
+"thumb": "drawings/thumb/iris-sketch.webp"
 },
 {
 "ar": 1.965,
@@ -1062,6 +1667,51 @@
 "id": "a-kaleido-sheet",
 "src": "drawings/kaleido-sheet.webp",
 "thumb": "drawings/thumb/kaleido-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Kaleido, early sketch",
+"char": "kaleido",
+"created": 1795170008000,
+"crop": {
+"bg": "#ff0401",
+"x": 0.564,
+"y": 0.6
+},
+"drawn": "",
+"main": false,
+"updated": 1795170008000,
+"id": "a-kaleido-old",
+"src": "drawings/kaleido-old.webp",
+"thumb": "drawings/thumb/kaleido-old.webp"
+},
+{
+"ar": 1.857,
+"caption": "Kano (ID 0035)",
+"char": "kano",
+"created": 1795240005000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.603,
+"y": 0.58
+},
+"drawn": "Jan 28, 2026",
+"main": true,
+"sheet": {
+"abilities": [],
+"date": "Jan 28, 2026",
+"focus_x": 0.603,
+"id": "0035",
+"info": [
+"The ability line is not written on the sheet."
+],
+"name": "Kano",
+"unclear": []
+},
+"updated": 1795240005000,
+"id": "a-kano-sheet",
+"src": "drawings/kano-sheet.webp",
+"thumb": "drawings/thumb/kano-sheet.webp"
 },
 {
 "ar": 1.85,
@@ -1116,21 +1766,41 @@
 "thumb": "drawings/thumb/kasugu-sheet.webp"
 },
 {
-"ar": 1.986,
-"caption": "Lifewire? early sketch",
-"char": "lifewire",
-"created": 1795190018000,
+"ar": 1.85,
+"caption": "Kitsuna (ID 0029)",
+"char": "kitsuna",
+"created": 1795300004000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.472,
-"y": 0.45
+"x": 0.362,
+"y": 0.544
 },
-"drawn": "July 11, 2023",
-"main": false,
-"updated": 1795190018000,
-"id": "a-lifewire-2023",
-"src": "drawings/lifewire-2023.webp",
-"thumb": "drawings/thumb/lifewire-2023.webp"
+"drawn": "Dec 14, 2025",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Cold Hunt",
+"text": ""
+}
+],
+"date": "Dec 14, 2025",
+"focus_x": 0.362,
+"id": "0029",
+"info": [
+"Containment Level: Medium.",
+"Kitsuna, or known as the Fox Demon, is a fast and agile creature who likes hunting for food and also loves snow. In the winter it's fur changes to white, slowly getting its color back in the spring.",
+"Moved to the new universe."
+],
+"name": "Kitsuna",
+"unclear": [
+"The day looks like Dec 14."
+]
+},
+"updated": 1795310001000,
+"id": "a-kitsuna-sheet",
+"src": "drawings/kitsuna-sheet.webp",
+"thumb": "drawings/thumb/kitsuna-sheet.webp"
 },
 {
 "ar": 1.857,
@@ -1168,6 +1838,242 @@
 "id": "a-lifewire-sheet",
 "src": "drawings/lifewire-sheet.webp",
 "thumb": "drawings/thumb/lifewire-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Lifewire? early sketch",
+"char": "lifewire",
+"created": 1795190018000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.472,
+"y": 0.45
+},
+"drawn": "July 11, 2023",
+"main": false,
+"updated": 1795190018000,
+"id": "a-lifewire-2023",
+"src": "drawings/lifewire-2023.webp",
+"thumb": "drawings/thumb/lifewire-2023.webp"
+},
+{
+"ar": 1.857,
+"caption": "Lovesick, character sheet (ID 0012)",
+"char": "lovesick",
+"created": 1795280002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.729,
+"y": 0.519
+},
+"drawn": "Oct 13, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Takeover",
+"text": "The parasite takes over someone's body."
+},
+{
+"name": "Healing Light",
+"text": "Exactly what it says."
+},
+{
+"name": "Lure",
+"text": "Acts as a lure to get entities closer."
+}
+],
+"date": "Oct 13, 2026",
+"focus_x": 0.729,
+"id": "0012",
+"info": [
+"The parasite is a cave parasite, an extremely weak parasite race. How this one took over an angel is a miracle by itself.",
+"Drawn: the parasite, and the dead angel it took over."
+],
+"name": "Lovesick",
+"unclear": []
+},
+"updated": 1795280002000,
+"id": "a-lovesick-sheet",
+"src": "drawings/lovesick-sheet.webp",
+"thumb": "drawings/thumb/lovesick-sheet.webp"
+},
+{
+"ar": 1.965,
+"caption": "Love Parasite (earlier version)",
+"char": "lovesick",
+"created": 1795280003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.458,
+"y": 0.591
+},
+"drawn": "September 18, 2024",
+"main": false,
+"sheet": {
+"abilities": [
+{
+"name": "Takeover / Breakout",
+"text": ""
+},
+{
+"name": "Light Beam / Right Back to Hell",
+"text": ""
+}
+],
+"date": "September 18, 2024",
+"focus_x": 0.458,
+"id": "",
+"info": [
+"Type: Parasite/Zombie.",
+"Lore: The Love Parasite is a dying parasitic race which are fairly weak compared to most parasites, usually only being able to kill small prey. This specific one was desperate and took over a very high level corpse, an angel's corpse. They didn't know they could take over those. But since then the race has been growing in strength and numbers.",
+"(Sometimes they kill newborns because of the scent that attracts predators.)",
+"Lures attract prey/parasites.",
+"Host: dead angel corpse."
+],
+"name": "Love Parasite",
+"unclear": [
+"Part of the lore line is hard to read (\"taking own weak comes\")."
+]
+},
+"updated": 1795280003000,
+"id": "a-lovesick-2024",
+"src": "drawings/lovesick-2024.webp",
+"thumb": "drawings/thumb/lovesick-2024.webp"
+},
+{
+"ar": 1.986,
+"caption": "Lovesick sketch (dead parasite as a taunt)",
+"char": "lovesick",
+"created": 1795280004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.456,
+"y": 0.4
+},
+"drawn": "2023",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.456,
+"id": "",
+"info": [
+"Dead parasite set up as a taunt for other parasites."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1795290001000,
+"id": "a-lovesick-taunt",
+"src": "drawings/lovesick-taunt.webp",
+"thumb": "drawings/thumb/lovesick-taunt.webp"
+},
+{
+"ar": 1.986,
+"caption": "Broken Heart Parasite (angel thing and ring)",
+"char": "lovesick",
+"created": 1795280005000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.529,
+"y": 0.564
+},
+"drawn": "2022",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.529,
+"id": "",
+"info": [
+"Labels: Parasite, Angel thing, Ring."
+],
+"name": "Broken Heart Parasite",
+"unclear": []
+},
+"updated": 1795290001000,
+"id": "a-lovesick-brokenheart",
+"src": "drawings/lovesick-brokenheart.webp",
+"thumb": "drawings/thumb/lovesick-brokenheart.webp"
+},
+{
+"ar": 1.857,
+"caption": "Marrow (ID 0048)",
+"char": "marrow",
+"created": 1795320003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.648,
+"y": 0.576
+},
+"drawn": "Oct 22, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Chippin In",
+"text": "Its book stores the info of all of its victims. He just needs to take a bone piece of them. The amount of fragments he uses to create weapons and armor to stitch to their body."
+}
+],
+"date": "Oct 22, 2026",
+"focus_x": 0.648,
+"id": "0048",
+"info": [
+"Its skin is ripped apart plushies stitched to his skin.",
+"Wings drawn on its back.",
+"The white circles/fragments of bones.",
+"Drawn: a book labelled NOTE and a small yellow angel with a halo (top right)."
+],
+"name": "Marrow",
+"unclear": []
+},
+"updated": 1795320001000,
+"id": "a-marrow-sheet",
+"src": "drawings/marrow-sheet.webp",
+"thumb": "drawings/thumb/marrow-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Marrowline, character sheet (ID 0103)",
+"char": "marrowline",
+"created": 1796230002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.77,
+"y": 0.5
+},
+"drawn": "Nov 22, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "The Canon Devil",
+"text": "The living embodiment of the fear of cannons. At max, its damage can level entire blocks."
+}
+],
+"date": "Nov 22, 2026",
+"focus_x": 0.77,
+"id": "0103",
+"info": [
+"Old universe ID: 5927.",
+"Height: 6.6. Nationality: German.",
+"It formed in hell and is extremely intelligent, almost being able of speech.",
+"It's been said a huge scent of gunpowder appears around where he is, and Fal-125 struggles to even fight against it.",
+"It originally appeared in Germany, but Fal-125 thinks it snuck there from an airplane when first appearing. This would explain the slaughter he committed at Rhein-Main Airport, where he killed 200+ people.",
+"Cannon-like head with fuses; three armors; bone wires; cannons on the arms (another cannon on the other arm).",
+"The orange parts turn red when firing; matches as fingers.",
+"Angered form: its head during it (small drawing)."
+],
+"name": "Marrowline",
+"unclear": [
+"\"Three armors is bone wires\": the arrow labels near the chest are hard to read."
+]
+},
+"updated": 1796230002000,
+"id": "a-marrowline-sheet",
+"src": "drawings/marrowline-sheet.webp",
+"thumb": "drawings/thumb/marrowline-sheet.webp"
 },
 {
 "ar": 1.85,
@@ -1299,35 +2205,6 @@
 "thumb": "drawings/thumb/monstro-sheet.webp"
 },
 {
-"ar": 1.986,
-"caption": "Moon, first sketch with the second moon",
-"char": "moon",
-"created": 1795190014000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.6,
-"y": 0.45
-},
-"drawn": "Feb 2023",
-"main": false,
-"sheet": {
-"abilities": [],
-"date": "Feb 2023",
-"focus_x": 0.6,
-"id": "",
-"info": [
-"\"Second Moon\" drawn on the left (song reference: Two Moons by BoyWithUke).",
-"Wind blowing that way."
-],
-"name": "Moon",
-"unclear": []
-},
-"updated": 1795190014000,
-"id": "a-moon-2023",
-"src": "drawings/moon-2023.webp",
-"thumb": "drawings/thumb/moon-2023.webp"
-},
-{
 "ar": 1.781,
 "caption": "Moon with her helper (ID 0039)",
 "char": "moon",
@@ -1358,78 +2235,33 @@
 "thumb": "drawings/thumb/moon-sheet.webp"
 },
 {
-"ar": 1.857,
-"caption": "Mushroom (ID 0066, written mirrored)",
-"char": "proto_0066",
-"created": 1795190001000,
+"ar": 1.986,
+"caption": "Moon, first sketch with the second moon",
+"char": "moon",
+"created": 1795190014000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.504,
-"y": 0.548
+"x": 0.6,
+"y": 0.45
 },
-"drawn": "2026",
-"main": true,
-"sheet": {
-"abilities": [],
-"date": "2026",
-"focus_x": 0.504,
-"id": "0066",
-"info": [
-"The ID and date are written mirrored.",
-"Drawn with a small nail creature next to it."
-],
-"name": "",
-"unclear": []
-},
-"updated": 1795190001000,
-"id": "a-mushroom-sheet",
-"src": "drawings/mushroom-sheet.webp",
-"thumb": "drawings/thumb/mushroom-sheet.webp"
-},
-{
-"ar": 1.965,
-"caption": "Naginata, older sheet (Battle Ready and Skin Leaver)",
-"char": "naginata",
-"created": 1795140005000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.527,
-"y": 0.547
-},
-"drawn": "March 14, 2024",
+"drawn": "Feb 2023",
 "main": false,
 "sheet": {
-"abilities": [
-{
-"name": "Battle Ready",
-"text": "Increases the size of its blade hands."
-},
-{
-"name": "Paralyzing Spore",
-"text": "Its orange things create spores which, when victims get stabbed, get into their bodies."
-},
-{
-"name": "Skin Leaver",
-"text": "Leaves its skin to make its skeleton chase someone, or make body parts come out of his mouth."
-}
-],
-"date": "March 14, 2024",
-"focus_x": 0.527,
+"abilities": [],
+"date": "Feb 2023",
+"focus_x": 0.6,
 "id": "",
 "info": [
-"Humans are naturally oil.",
-"Kidnaps people 24/7 to prove you can fly in the rain.",
-"Victims: 100+."
+"\"Second Moon\" drawn on the left (song reference: Two Moons by BoyWithUke).",
+"Wind blowing that way."
 ],
-"name": "Naginata",
-"unclear": [
-"The year on this sheet is hard to read (2024?)."
-]
+"name": "Moon",
+"unclear": []
 },
-"updated": 1795140005000,
-"id": "a-naginata-old",
-"src": "drawings/naginata-old.webp",
-"thumb": "drawings/thumb/naginata-old.webp"
+"updated": 1795190014000,
+"id": "a-moon-2023",
+"src": "drawings/moon-2023.webp",
+"thumb": "drawings/thumb/moon-2023.webp"
 },
 {
 "ar": 1.781,
@@ -1479,6 +2311,51 @@
 "thumb": "drawings/thumb/naginata-sheet.webp"
 },
 {
+"ar": 1.965,
+"caption": "Naginata, older sheet (Battle Ready and Skin Leaver)",
+"char": "naginata",
+"created": 1795140005000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.527,
+"y": 0.547
+},
+"drawn": "March 14, 2024",
+"main": false,
+"sheet": {
+"abilities": [
+{
+"name": "Battle Ready",
+"text": "Increases the size of its blade hands."
+},
+{
+"name": "Paralyzing Spore",
+"text": "Its orange things create spores which, when victims get stabbed, get into their bodies."
+},
+{
+"name": "Skin Leaver",
+"text": "Leaves its skin to make its skeleton chase someone, or make body parts come out of his mouth."
+}
+],
+"date": "March 14, 2024",
+"focus_x": 0.527,
+"id": "",
+"info": [
+"Humans are naturally oil.",
+"Kidnaps people 24/7 to prove you can fly in the rain.",
+"Victims: 100+."
+],
+"name": "Naginata",
+"unclear": [
+"The year on this sheet is hard to read (2024?)."
+]
+},
+"updated": 1795140005000,
+"id": "a-naginata-old",
+"src": "drawings/naginata-old.webp",
+"thumb": "drawings/thumb/naginata-old.webp"
+},
+{
 "ar": 1.85,
 "caption": "Nane, character sheet (ID 0082)",
 "char": "nanenane",
@@ -1523,6 +2400,88 @@
 "id": "a-nanenane-sheet",
 "src": "drawings/nanenane-sheet.webp",
 "thumb": "drawings/thumb/nanenane-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Nero, character sheet (ID 0028)",
+"char": "nero",
+"created": 1795250002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.507,
+"y": 0.483
+},
+"drawn": "August 9, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "ChainLink",
+"text": "He can summon the chains at will; he can attack anything he wants, and they can extend up to 5 meters and he can change them at will. (Chain linked explained)"
+}
+],
+"date": "August 9, 2026",
+"focus_x": 0.507,
+"id": "0028",
+"info": [
+"A 16 year old hunter born into an abusive household. Despite that, he tries to be the best he can with his friends fighting entities.",
+"The scar on his face is from his dad violently attacking him before Nero killed him by stabbing him through the heart.",
+"His favorite food is pizza pepperoni. Even though he doesn't eat a lot, it's the only thing he eats usually.",
+"Drawn: how his torso actually looks, because of an accident this covered 90% of the time; and his usual clothes. He likes comfy clothes, he just prefers the suit for combat situations.",
+"Moved to the new universe."
+],
+"name": "Nero",
+"unclear": []
+},
+"updated": 1795250002000,
+"id": "a-nero-sheet",
+"src": "drawings/nero-sheet.webp",
+"thumb": "drawings/thumb/nero-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Nero, 2023 sketch (chains and red heart)",
+"char": "nero",
+"created": 1795250003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.534,
+"y": 0.585
+},
+"drawn": "March 14, 2023",
+"main": false,
+"updated": 1795250003000,
+"id": "a-nero-2023",
+"src": "drawings/nero-2023.webp",
+"thumb": "drawings/thumb/nero-2023.webp"
+},
+{
+"ar": 1.986,
+"caption": "Nero, first version",
+"char": "nero",
+"created": 1795250004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.492,
+"y": 0.572
+},
+"drawn": "August-November 2022",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "August-November 2022",
+"focus_x": 0.492,
+"id": "",
+"info": [
+"Date written: \"August - November 2022 somewhere\"."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1795250004000,
+"id": "a-nero-2022",
+"src": "drawings/nero-2022.webp",
+"thumb": "drawings/thumb/nero-2022.webp"
 },
 {
 "ar": 1.857,
@@ -1647,6 +2606,82 @@
 "thumb": "drawings/thumb/ox-sheet.webp"
 },
 {
+"ar": 1.857,
+"caption": "Umbra (ID 0065, old ID 5558)",
+"char": "proto_0065",
+"created": 1795180006000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.692,
+"y": 0.507
+},
+"drawn": "Sep 19, 2026",
+"main": true,
+"sheet": {
+"abilities": [],
+"date": "Sep 19, 2026",
+"focus_x": 0.692,
+"id": "0065",
+"info": [
+"Old ID: 5558."
+],
+"name": "",
+"unclear": [
+"The date is cut off at the edge (Sep 19th, 2026?)."
+]
+},
+"updated": 1795180006000,
+"id": "a-umbra-sheet",
+"src": "drawings/umbra-sheet.webp",
+"thumb": "drawings/thumb/umbra-sheet.webp"
+},
+{
+"ar": 1.781,
+"caption": "Umbra, older version with the yellow eye",
+"char": "proto_0065",
+"created": 1795180007000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.541,
+"y": 0.5
+},
+"drawn": "Dec 17, 2024",
+"main": false,
+"updated": 1795180007000,
+"id": "a-umbra-2024",
+"src": "drawings/umbra-2024.webp",
+"thumb": "drawings/thumb/umbra-2024.webp"
+},
+{
+"ar": 1.857,
+"caption": "Mushroom (ID 0066, written mirrored)",
+"char": "proto_0066",
+"created": 1795190001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.504,
+"y": 0.548
+},
+"drawn": "2026",
+"main": true,
+"sheet": {
+"abilities": [],
+"date": "2026",
+"focus_x": 0.504,
+"id": "0066",
+"info": [
+"The ID and date are written mirrored.",
+"Drawn with a small nail creature next to it."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1795190001000,
+"id": "a-mushroom-sheet",
+"src": "drawings/mushroom-sheet.webp",
+"thumb": "drawings/thumb/mushroom-sheet.webp"
+},
+{
 "ar": 1.965,
 "caption": "Pyrelash (ID 0077)",
 "char": "pyrelash",
@@ -1756,6 +2791,54 @@
 "thumb": "drawings/thumb/reflux-sheet.webp"
 },
 {
+"ar": 1.779,
+"caption": "Renku (ID 0011)",
+"char": "renku",
+"created": 1795260005000,
+"crop": {
+"bg": "#606369",
+"x": 0.372,
+"y": 0.525
+},
+"drawn": "Oct 13, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Void Slash",
+"text": "Can slice through air with its blades, being able to slice through people like they're nothing more than butter."
+}
+],
+"date": "Oct 13, 2026",
+"focus_x": 0.372,
+"id": "0011",
+"info": [],
+"name": "Renku",
+"unclear": []
+},
+"updated": 1795260005000,
+"id": "a-renku-sheet",
+"src": "drawings/renku-sheet.webp",
+"thumb": "drawings/thumb/renku-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Renku, sketch",
+"char": "renku",
+"created": 1795260006000,
+"crop": {
+"bg": "#a0a0a0",
+"x": 0.524,
+"y": 0.575
+},
+"drawn": "2024",
+"main": false,
+"updated": 1795270001000,
+"id": "a-renku-sketch",
+"src": "drawings/renku-sketch.webp",
+"thumb": "drawings/thumb/renku-sketch.webp"
+},
+{
 "ar": 1.857,
 "caption": "Ronin (ID 0070)",
 "char": "ronin",
@@ -1784,6 +2867,118 @@
 "id": "a-ronin-sheet",
 "src": "drawings/ronin-sheet.webp",
 "thumb": "drawings/thumb/ronin-sheet.webp"
+},
+{
+"ar": 1.857,
+"caption": "Ruckus (ID 0056)",
+"char": "ruckus",
+"created": 1795330003000,
+"crop": {
+"bg": "#f1f3f4",
+"x": 0.234,
+"y": 0.561
+},
+"drawn": "Oct 25, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Stampede",
+"text": ""
+}
+],
+"date": "Oct 25, 2026",
+"focus_x": 0.234,
+"id": "0056",
+"info": [],
+"name": "Ruckus",
+"unclear": [
+"The day looks like Oct 25."
+]
+},
+"updated": 1795330003000,
+"id": "a-ruckus-sheet",
+"src": "drawings/ruckus-sheet.webp",
+"thumb": "drawings/thumb/ruckus-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Rue (ID 0047)",
+"char": "rue",
+"created": 1795330002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.527,
+"y": 0.51
+},
+"drawn": "Dec 27, 2024",
+"main": true,
+"sheet": {
+"abilities": [],
+"date": "Dec 27, 2024",
+"focus_x": 0.527,
+"id": "0047",
+"info": [
+"The sheet has no ability notes."
+],
+"name": "Rue",
+"unclear": []
+},
+"updated": 1795340001000,
+"id": "a-rue-sheet",
+"src": "drawings/rue-sheet.webp",
+"thumb": "drawings/thumb/rue-sheet.webp"
+},
+{
+"ar": 1.779,
+"caption": "Seno, Rue's oldest version (Star God)",
+"char": "rue",
+"created": 1795330005000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.55,
+"y": 0.6
+},
+"drawn": "",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.55,
+"id": "",
+"info": [
+"Name written: Seno (\"Chaning of Xenophanes\", circled). This is the oldest version of Rue.",
+"Ability: Star God. A defensive ability. It is strong, but the user can also change age and recover/replenish from everything when changing ages.",
+"Stats: Power A, Speed infinity, Range ISIM, Durability A, Precision C, Potential A.",
+"Seno was made while listening to Defeat V1.4 and Caramel Dansen.",
+"Seno is a remake of old Seno."
+],
+"name": "Seno",
+"unclear": [
+"The stats line says \"Range ISIM\"."
+]
+},
+"updated": 1795350001000,
+"id": "a-seno-sheet",
+"src": "drawings/seno-sheet.webp",
+"thumb": "drawings/thumb/seno-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Seno, sketch with the mask (Rue's oldest version)",
+"char": "rue",
+"created": 1795330006000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.554,
+"y": 0.6
+},
+"drawn": "",
+"main": false,
+"updated": 1795350001000,
+"id": "a-seno-mask",
+"src": "drawings/seno-mask.webp",
+"thumb": "drawings/thumb/seno-mask.webp"
 },
 {
 "ar": 1.857,
@@ -1852,6 +3047,77 @@
 "id": "a-seam-sheet",
 "src": "drawings/seam-sheet.webp",
 "thumb": "drawings/thumb/seam-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Serpentine, character sheet (ID 0022)",
+"char": "serpentine",
+"created": 1795300001000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.75,
+"y": 0.519
+},
+"drawn": "Oct 27, 2025",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Drop of Sand",
+"text": "Every time it goes to sleep, the snake's tongue grows extra slither. This allows Serpentine to travel to these pocket dimensions. Once upon waking up each, it's a new, usually peaceful but very dreamcore-ish dimension. But sometimes in nightmares the people that go through these dimensions are mostly doomed (this is done once a week because he only sleeps once a week, so basically he's always wildcard)."
+}
+],
+"date": "Oct 27, 2025",
+"focus_x": 0.75,
+"id": "0022",
+"info": [
+"Containment Level: High.",
+"Signature weapon: a golden trident.",
+"Moved to the new universe."
+],
+"name": "Serpentine",
+"unclear": [
+"Parts of the ability text are hard to read (\"slither\", \"wildcard\")."
+]
+},
+"updated": 1795300001000,
+"id": "a-serpentine-sheet",
+"src": "drawings/serpentine-sheet.webp",
+"thumb": "drawings/thumb/serpentine-sheet.webp"
+},
+{
+"ar": 1.779,
+"caption": "Serpentine, sketch (stitched, open stomach)",
+"char": "serpentine",
+"created": 1795300002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.556,
+"y": 0.45
+},
+"drawn": "2025",
+"main": false,
+"updated": 1795310001000,
+"id": "a-serpentine-sketch1",
+"src": "drawings/serpentine-sketch1.webp",
+"thumb": "drawings/thumb/serpentine-sketch1.webp"
+},
+{
+"ar": 1.986,
+"caption": "Serpentine, sketch (black arm)",
+"char": "serpentine",
+"created": 1795300003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.45,
+"y": 0.5
+},
+"drawn": "2023",
+"main": false,
+"updated": 1795310001000,
+"id": "a-serpentine-sketch2",
+"src": "drawings/serpentine-sketch2.webp",
+"thumb": "drawings/thumb/serpentine-sketch2.webp"
 },
 {
 "ar": 1.857,
@@ -2000,6 +3266,125 @@
 "thumb": "drawings/thumb/shatter-sketch.webp"
 },
 {
+"ar": 1.781,
+"caption": "Sinkhole, character sheet (ID 0040)",
+"char": "sinkhole",
+"created": 1795310002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.263,
+"y": 0.542
+},
+"drawn": "Nov 30, 2025",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "4 Drug System",
+"text": "It has 4 differently colored syringes in its body. When he decides he clicks on it, every syringe needs that drug; he injects before needing refills. Has 50 injects."
+},
+{
+"name": "Purple",
+"text": "Powers include night vision and enhanced senses. Weakness: hallucinations."
+},
+{
+"name": "Yellow",
+"text": "Powers: regeneration, enhanced strength, damage reinforcements. Weakness: after use, paralysis."
+},
+{
+"name": "Blue",
+"text": "Powers: hyper speed, freezing aura. Weakness: violent shaking after use."
+},
+{
+"name": "Red",
+"text": "Powers: feral mode, enhanced body, enlarged bites, hyper speed, regeneration. Weakness: shortens life span, destroys sanity."
+}
+],
+"date": "Nov 30, 2025",
+"focus_x": 0.263,
+"id": "0040",
+"info": [
+"Containment Level: Medium.",
+"It needs the drugs to survive; without them he would die in 2-3 days. He wants to quit drugs but he literally can't. He also has a daughter who he misses.",
+"The drugs are mixed with its blood.",
+"Drawn: unmasked face (small, right)."
+],
+"name": "Sinkhole",
+"unclear": []
+},
+"updated": 1795320001000,
+"id": "a-sinkhole-sheet",
+"src": "drawings/sinkhole-sheet.webp",
+"thumb": "drawings/thumb/sinkhole-sheet.webp"
+},
+{
+"ar": 2.181,
+"caption": "Sinkhole, 2023 sketch",
+"char": "sinkhole",
+"created": 1795310003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.55,
+"y": 0.45
+},
+"drawn": "May 30, 2023",
+"main": false,
+"updated": 1795310003000,
+"id": "a-sinkhole-2023",
+"src": "drawings/sinkhole-2023.webp",
+"thumb": "drawings/thumb/sinkhole-2023.webp"
+},
+{
+"ar": 1.779,
+"caption": "Sinkhole, sketch (shoulder panels and a small creature)",
+"char": "sinkhole",
+"created": 1795310004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.533,
+"y": 0.45
+},
+"drawn": "2022",
+"main": false,
+"updated": 1795320001000,
+"id": "a-sinkhole-sketch",
+"src": "drawings/sinkhole-sketch.webp",
+"thumb": "drawings/thumb/sinkhole-sketch.webp"
+},
+{
+"ar": 1.896,
+"caption": "Sleepy (ID 0036)",
+"char": "sleepy",
+"created": 1795240004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.573,
+"y": 0.567
+},
+"drawn": "May 3, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Sleep Powder",
+"text": ""
+}
+],
+"date": "May 3, 2026",
+"focus_x": 0.573,
+"id": "0036",
+"info": [
+"Drawn: the person in the hoodie and the moth form (top right)."
+],
+"name": "Sleepy",
+"unclear": []
+},
+"updated": 1795240004000,
+"id": "a-sleepy-sheet",
+"src": "drawings/sleepy-sheet.webp",
+"thumb": "drawings/thumb/sleepy-sheet.webp"
+},
+{
 "ar": 1.779,
 "caption": "Smiley, moved to the new universe (May 18, 2026)",
 "char": "smiley",
@@ -2032,42 +3417,6 @@
 "id": "a-smiley-sheet",
 "src": "drawings/smiley-sheet.webp",
 "thumb": "drawings/thumb/smiley-sheet.webp"
-},
-{
-"ar": 1.986,
-"caption": "The original Smiley (\"Smiley / System Crash\")",
-"char": "smileywires",
-"created": 1795180002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.62,
-"y": 0.5
-},
-"drawn": "2023",
-"main": false,
-"sheet": {
-"abilities": [
-{
-"name": "0%",
-"text": ""
-}
-],
-"date": "",
-"focus_x": 0.62,
-"id": "",
-"info": [
-"Original Smiley.",
-"Commands unresponsive. 2005 ERROR.",
-"Smiley was created for a scam in 2005.",
-"Creator: Rune Blomqvist (Swedish). Status: dead. Body found in 2017."
-],
-"name": "Smiley / System Crash",
-"unclear": []
-},
-"updated": 1795180100000,
-"id": "a-smileywires-original",
-"src": "drawings/smileywires-original.webp",
-"thumb": "drawings/thumb/smileywires-original.webp"
 },
 {
 "ar": 1.85,
@@ -2109,6 +3458,73 @@
 "thumb": "drawings/thumb/smileywires-sheet.webp"
 },
 {
+"ar": 1.986,
+"caption": "The original Smiley (\"Smiley / System Crash\")",
+"char": "smileywires",
+"created": 1795180002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.62,
+"y": 0.5
+},
+"drawn": "2023",
+"main": false,
+"sheet": {
+"abilities": [
+{
+"name": "0%",
+"text": ""
+}
+],
+"date": "",
+"focus_x": 0.62,
+"id": "",
+"info": [
+"Original Smiley.",
+"Commands unresponsive. 2005 ERROR.",
+"Smiley was created for a scam in 2005.",
+"Creator: Rune Blomqvist (Swedish). Status: dead. Body found in 2017."
+],
+"name": "Smiley / System Crash",
+"unclear": []
+},
+"updated": 1795180100000,
+"id": "a-smileywires-original",
+"src": "drawings/smileywires-original.webp",
+"thumb": "drawings/thumb/smileywires-original.webp"
+},
+{
+"ar": 1.779,
+"caption": "Sna, character sheet (ID 0004)",
+"char": "sna",
+"created": 1795210004000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.279,
+"y": 0.577
+},
+"drawn": "Sep 30, 2026",
+"main": true,
+"sheet": {
+"abilities": [
+{
+"name": "Snake Symbiote",
+"text": ""
+}
+],
+"date": "Sep 30, 2026",
+"focus_x": 0.279,
+"id": "0004",
+"info": [],
+"name": "Sna",
+"unclear": []
+},
+"updated": 1795210004000,
+"id": "a-sna-sheet",
+"src": "drawings/sna-sheet.webp",
+"thumb": "drawings/thumb/sna-sheet.webp"
+},
+{
 "ar": 1.779,
 "caption": "Sna, older version (named \"Snake\", old ID 5521)",
 "char": "sna",
@@ -2143,71 +3559,6 @@
 },
 {
 "ar": 1.779,
-"caption": "Sna, character sheet (ID 0004)",
-"char": "sna",
-"created": 1795210004000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.279,
-"y": 0.577
-},
-"drawn": "Sep 30, 2026",
-"main": true,
-"sheet": {
-"abilities": [
-{
-"name": "Snake Symbiote",
-"text": ""
-}
-],
-"date": "Sep 30, 2026",
-"focus_x": 0.279,
-"id": "0004",
-"info": [],
-"name": "Sna",
-"unclear": []
-},
-"updated": 1795210004000,
-"id": "a-sna-sheet",
-"src": "drawings/sna-sheet.webp",
-"thumb": "drawings/thumb/sna-sheet.webp"
-},
-{
-"ar": 1.986,
-"caption": "Snavo, first sketch",
-"char": "snavo",
-"created": 1795210003000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.525,
-"y": 0.487
-},
-"drawn": "Nov 30, 2022",
-"main": false,
-"updated": 1795210003000,
-"id": "a-snavo-2022",
-"src": "drawings/snavo-2022.webp",
-"thumb": "drawings/thumb/snavo-2022.webp"
-},
-{
-"ar": 1.85,
-"caption": "Snavo, version with claw arms",
-"char": "snavo",
-"created": 1795210002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.477,
-"y": 0.531
-},
-"drawn": "2024",
-"main": false,
-"updated": 1795220001000,
-"id": "a-snavo-claws",
-"src": "drawings/snavo-claws.webp",
-"thumb": "drawings/thumb/snavo-claws.webp"
-},
-{
-"ar": 1.779,
 "caption": "Snavo, character sheet (ID 0003)",
 "char": "snavo",
 "created": 1795210001000,
@@ -2238,6 +3589,40 @@
 "id": "a-snavo-sheet",
 "src": "drawings/snavo-sheet.webp",
 "thumb": "drawings/thumb/snavo-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Snavo, version with claw arms",
+"char": "snavo",
+"created": 1795210002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.477,
+"y": 0.531
+},
+"drawn": "2024",
+"main": false,
+"updated": 1795220001000,
+"id": "a-snavo-claws",
+"src": "drawings/snavo-claws.webp",
+"thumb": "drawings/thumb/snavo-claws.webp"
+},
+{
+"ar": 1.986,
+"caption": "Snavo, first sketch",
+"char": "snavo",
+"created": 1795210003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.525,
+"y": 0.487
+},
+"drawn": "Nov 30, 2022",
+"main": false,
+"updated": 1795210003000,
+"id": "a-snavo-2022",
+"src": "drawings/snavo-2022.webp",
+"thumb": "drawings/thumb/snavo-2022.webp"
 },
 {
 "ar": 1.857,
@@ -2278,24 +3663,6 @@
 },
 {
 "ar": 1.781,
-"caption": "Stitchheart, dark red version",
-"char": "stitchheart",
-"created": 1795140002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.531,
-"y": 0.464,
-"zoom": 1.6
-},
-"drawn": "March 18, 2025",
-"main": false,
-"updated": 1795140002000,
-"id": "a-stitchheart-2025",
-"src": "drawings/stitchheart-2025.webp",
-"thumb": "drawings/thumb/stitchheart-2025.webp"
-},
-{
-"ar": 1.781,
 "caption": "Stitchheart (ID 0087)",
 "char": "stitchheart",
 "created": 1795140001000,
@@ -2319,6 +3686,24 @@
 "id": "a-stitchheart-sheet",
 "src": "drawings/stitchheart-sheet.webp",
 "thumb": "drawings/thumb/stitchheart-sheet.webp"
+},
+{
+"ar": 1.781,
+"caption": "Stitchheart, dark red version",
+"char": "stitchheart",
+"created": 1795140002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.531,
+"y": 0.464,
+"zoom": 1.6
+},
+"drawn": "March 18, 2025",
+"main": false,
+"updated": 1795140002000,
+"id": "a-stitchheart-2025",
+"src": "drawings/stitchheart-2025.webp",
+"thumb": "drawings/thumb/stitchheart-2025.webp"
 },
 {
 "ar": 1.85,
@@ -2422,34 +3807,6 @@
 "thumb": "drawings/thumb/sunshine-sheet.webp"
 },
 {
-"ar": 1.965,
-"caption": "Tearwing, older version (with the face without the mask)",
-"char": "tearwing",
-"created": 1795160002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.501,
-"y": 0.595
-},
-"drawn": "March 7, 2024",
-"main": false,
-"sheet": {
-"abilities": [],
-"date": "March 7, 2024",
-"focus_x": 0.501,
-"id": "",
-"info": [
-"Top right: the face without the mask."
-],
-"name": "",
-"unclear": []
-},
-"updated": 1795160002000,
-"id": "a-tearwing-2024",
-"src": "drawings/tearwing-2024.webp",
-"thumb": "drawings/thumb/tearwing-2024.webp"
-},
-{
 "ar": 1.85,
 "caption": "Tearwing (ID 0086)",
 "char": "tearwing",
@@ -2477,6 +3834,34 @@
 "id": "a-tearwing-sheet",
 "src": "drawings/tearwing-sheet.webp",
 "thumb": "drawings/thumb/tearwing-sheet.webp"
+},
+{
+"ar": 1.965,
+"caption": "Tearwing, older version (with the face without the mask)",
+"char": "tearwing",
+"created": 1795160002000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.501,
+"y": 0.595
+},
+"drawn": "March 7, 2024",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "March 7, 2024",
+"focus_x": 0.501,
+"id": "",
+"info": [
+"Top right: the face without the mask."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1795160002000,
+"id": "a-tearwing-2024",
+"src": "drawings/tearwing-2024.webp",
+"thumb": "drawings/thumb/tearwing-2024.webp"
 },
 {
 "ar": 1.85,
@@ -2525,23 +3910,6 @@
 },
 {
 "ar": 1.85,
-"caption": "Triggerfinger, dark red version",
-"char": "triggerfinger",
-"created": 1795170004000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.55,
-"y": 0.541
-},
-"drawn": "April 9, 2025",
-"main": false,
-"updated": 1795170004000,
-"id": "a-triggerfinger-red",
-"src": "drawings/triggerfinger-red.webp",
-"thumb": "drawings/thumb/triggerfinger-red.webp"
-},
-{
-"ar": 1.85,
 "caption": "Triggerfinger, with the crow (ID 0081)",
 "char": "triggerfinger",
 "created": 1795170003000,
@@ -2580,51 +3948,100 @@
 "thumb": "drawings/thumb/triggerfinger-sheet.webp"
 },
 {
-"ar": 1.781,
-"caption": "Umbra, older version with the yellow eye",
-"char": "proto_0065",
-"created": 1795180007000,
+"ar": 1.85,
+"caption": "Triggerfinger, dark red version",
+"char": "triggerfinger",
+"created": 1795170004000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.541,
-"y": 0.5
+"x": 0.55,
+"y": 0.541
 },
-"drawn": "Dec 17, 2024",
+"drawn": "April 9, 2025",
 "main": false,
-"updated": 1795180007000,
-"id": "a-umbra-2024",
-"src": "drawings/umbra-2024.webp",
-"thumb": "drawings/thumb/umbra-2024.webp"
+"updated": 1795170004000,
+"id": "a-triggerfinger-red",
+"src": "drawings/triggerfinger-red.webp",
+"thumb": "drawings/thumb/triggerfinger-red.webp"
 },
 {
 "ar": 1.857,
-"caption": "Umbra (ID 0065, old ID 5558)",
-"char": "proto_0065",
-"created": 1795180006000,
+"caption": "Tulu, character sheet (ID 0009)",
+"char": "tulu",
+"created": 1795270004000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.692,
-"y": 0.507
+"x": 0.797,
+"y": 0.612
 },
-"drawn": "Sep 19, 2026",
+"drawn": "Oct 13, 2026",
 "main": true,
 "sheet": {
-"abilities": [],
-"date": "Sep 19, 2026",
-"focus_x": 0.692,
-"id": "0065",
+"abilities": [
+{
+"name": "Power Cord",
+"text": "Allows 0009 to go through electricity and basically teleport to another device and step out of it, as long as something that powers it is connected to it (for example a phone charger). This coupled with 0009's insane strength is a fatal combo. The power cord around his neck acts as a stabilizer, keeping him connected to the human world so he can't get trapped in a power cord."
+}
+],
+"date": "Oct 13, 2026",
+"focus_x": 0.797,
+"id": "0009",
 "info": [
-"Old ID: 5558."
+"The chain/cord drawing says: holding his jaw together.",
+"A small power-cord device with a red eye is drawn at the bottom."
+],
+"name": "Tulu",
+"unclear": []
+},
+"updated": 1795270004000,
+"id": "a-tulu-sheet",
+"src": "drawings/tulu-sheet.webp",
+"thumb": "drawings/thumb/tulu-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Tulu, sketch (\"Holding the face together\")",
+"char": "tulu",
+"created": 1795270005000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "2024",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.5,
+"id": "",
+"info": [
+"Written: \"Holding the face together\"."
 ],
 "name": "",
-"unclear": [
-"The date is cut off at the edge (Sep 19th, 2026?)."
-]
+"unclear": []
 },
-"updated": 1795180006000,
-"id": "a-umbra-sheet",
-"src": "drawings/umbra-sheet.webp",
-"thumb": "drawings/thumb/umbra-sheet.webp"
+"updated": 1795290001000,
+"id": "a-tulu-sketch1",
+"src": "drawings/tulu-sketch1.webp",
+"thumb": "drawings/thumb/tulu-sketch1.webp"
+},
+{
+"ar": 1.986,
+"caption": "Tulu, sketch with chains and power cord",
+"char": "tulu",
+"created": 1795270006000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.558,
+"y": 0.5
+},
+"drawn": "2022",
+"main": false,
+"updated": 1795290001000,
+"id": "a-tulu-sketch2",
+"src": "drawings/tulu-sketch2.webp",
+"thumb": "drawings/thumb/tulu-sketch2.webp"
 },
 {
 "ar": 1.781,
@@ -2666,6 +4083,42 @@
 },
 {
 "ar": 1.986,
+"caption": "\"Ugoonu\", early version",
+"char": "uquna",
+"created": 1795140009000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.515,
+"y": 0.451
+},
+"drawn": "July 19, 2023",
+"main": false,
+"sheet": {
+"abilities": [
+{
+"name": "Guts and Glory",
+"text": ""
+}
+],
+"date": "19/7 2023",
+"focus_x": 0.515,
+"id": "",
+"info": [
+"Drawn next to it: the entity using the ability Guts and Glory.",
+"Inspiration: Half-Life zombie, Overdrive."
+],
+"name": "Ugoonu",
+"unclear": [
+"The date looks like \"19/7 2023\"."
+]
+},
+"updated": 1795140009000,
+"id": "a-uquna-ugoonu-2023",
+"src": "drawings/uquna-ugoonu-2023.webp",
+"thumb": "drawings/thumb/uquna-ugoonu-2023.webp"
+},
+{
+"ar": 1.986,
 "caption": "\"Ugomo\", first version",
 "char": "uquna",
 "created": 1795140010000,
@@ -2702,40 +4155,65 @@
 "thumb": "drawings/thumb/uquna-ugomo-2023.webp"
 },
 {
-"ar": 1.986,
-"caption": "\"Ugoonu\", early version",
-"char": "uquna",
-"created": 1795140009000,
+"ar": 1.779,
+"caption": "Void, character sheet (ID 0013)",
+"char": "void",
+"created": 1795270002000,
 "crop": {
-"bg": "#fafafa",
-"x": 0.515,
-"y": 0.451
+"bg": "#000000",
+"x": 0.603,
+"y": 0.601
 },
-"drawn": "July 19, 2023",
-"main": false,
+"drawn": "Oct 14, 2026",
+"main": true,
 "sheet": {
 "abilities": [
 {
-"name": "Guts and Glory",
+"name": "Void",
 "text": ""
 }
 ],
-"date": "19/7 2023",
-"focus_x": 0.515,
+"date": "Oct 14, 2026",
+"focus_x": 0.603,
+"id": "0013",
+"info": [
+"She was Fal-125's third employee, interacting with Fuja, and fused her entire body with a black hole, part of his black hole."
+],
+"name": "Void",
+"unclear": []
+},
+"updated": 1795280001000,
+"id": "a-void-sheet",
+"src": "drawings/void-sheet.webp",
+"thumb": "drawings/thumb/void-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Void, older version (named \"Voidcast\")",
+"char": "void",
+"created": 1795270003000,
+"crop": {
+"bg": "#3c4043",
+"x": 0.537,
+"y": 0.572
+},
+"drawn": "Oct 15, 2025",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "Oct 15, 2025",
+"focus_x": 0.537,
 "id": "",
 "info": [
-"Drawn next to it: the entity using the ability Guts and Glory.",
-"Inspiration: Half-Life zombie, Overdrive."
+"Original name: Voidcast."
 ],
-"name": "Ugoonu",
-"unclear": [
-"The date looks like \"19/7 2023\"."
-]
+"name": "Voidcast",
+"unclear": []
 },
-"updated": 1795140009000,
-"id": "a-uquna-ugoonu-2023",
-"src": "drawings/uquna-ugoonu-2023.webp",
-"thumb": "drawings/thumb/uquna-ugoonu-2023.webp"
+"updated": 1795270003000,
+"id": "a-void-voidcast",
+"src": "drawings/void-voidcast.webp",
+"thumb": "drawings/thumb/void-voidcast.webp"
 },
 {
 "ar": 1.85,
@@ -2772,32 +4250,52 @@
 "thumb": "drawings/thumb/voltage77-sheet.webp"
 },
 {
-"ar": 1.986,
-"caption": "Walker sketch with the tailor's own axe",
-"char": "walker",
-"created": 1795180005000,
+"ar": 1.857,
+"caption": "Vor (ID 0010)",
+"char": "vor",
+"created": 1795260002000,
 "crop": {
 "bg": "#fafafa",
-"x": 0.493,
-"y": 0.427
+"x": 0.536,
+"y": 0.58
 },
-"drawn": "2024",
-"main": false,
+"drawn": "Oct 13, 2026",
+"main": true,
 "sheet": {
-"abilities": [],
-"date": "",
-"focus_x": 0.493,
-"id": "",
-"info": [
-"Holds the tailor's own axe."
+"abilities": [
+{
+"name": "Blood Meter",
+"text": "The more blood he drinks, the more powerful he becomes: faster speed, strength and bulk. (Any blood works.)"
+}
 ],
-"name": "",
+"date": "Oct 13, 2026",
+"focus_x": 0.536,
+"id": "0010",
+"info": [],
+"name": "Vor",
 "unclear": []
 },
-"updated": 1795180200000,
-"id": "a-walker-axe",
-"src": "drawings/walker-axe.webp",
-"thumb": "drawings/thumb/walker-axe.webp"
+"updated": 1795270001000,
+"id": "a-vor-sheet",
+"src": "drawings/vor-sheet.webp",
+"thumb": "drawings/thumb/vor-sheet.webp"
+},
+{
+"ar": 1.965,
+"caption": "Vor, first version",
+"char": "vor",
+"created": 1795260003000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.492,
+"y": 0.566
+},
+"drawn": "May 16, 2024",
+"main": false,
+"updated": 1795260003000,
+"id": "a-vor-2024",
+"src": "drawings/vor-2024.webp",
+"thumb": "drawings/thumb/vor-2024.webp"
 },
 {
 "ar": 1.85,
@@ -2845,6 +4343,34 @@
 "thumb": "drawings/thumb/walker-sketch.webp"
 },
 {
+"ar": 1.986,
+"caption": "Walker sketch with the tailor's own axe",
+"char": "walker",
+"created": 1795180005000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.493,
+"y": 0.427
+},
+"drawn": "2024",
+"main": false,
+"sheet": {
+"abilities": [],
+"date": "",
+"focus_x": 0.493,
+"id": "",
+"info": [
+"Holds the tailor's own axe."
+],
+"name": "",
+"unclear": []
+},
+"updated": 1795180200000,
+"id": "a-walker-axe",
+"src": "drawings/walker-axe.webp",
+"thumb": "drawings/thumb/walker-axe.webp"
+},
+{
 "ar": 1.85,
 "caption": "The Watcher (Oct 9, 2023)",
 "char": "watcher",
@@ -2875,6 +4401,32 @@
 "thumb": "drawings/thumb/watcher-sheet.webp"
 },
 {
+"ar": 1.85,
+"caption": "Weeping Angel (ID 0046)",
+"char": "weepingangel",
+"created": 1795190006000,
+"crop": {
+"bg": "#606369",
+"x": 0.519,
+"y": 0.548
+},
+"drawn": "March 17, 2025",
+"main": true,
+"sheet": {
+"abilities": [],
+"date": "March 17, 2025",
+"focus_x": 0.519,
+"id": "0046",
+"info": [],
+"name": "Weeping Angel",
+"unclear": []
+},
+"updated": 1795190006000,
+"id": "a-weepingangel-sheet",
+"src": "drawings/weepingangel-sheet.webp",
+"thumb": "drawings/thumb/weepingangel-sheet.webp"
+},
+{
 "ar": 1.779,
 "caption": "Weeping Angel, early sketch (\"Black out / Hallowed\")",
 "char": "weepingangel",
@@ -2901,32 +4453,6 @@
 "id": "a-weepingangel-hallowed",
 "src": "drawings/weepingangel-hallowed.webp",
 "thumb": "drawings/thumb/weepingangel-hallowed.webp"
-},
-{
-"ar": 1.85,
-"caption": "Weeping Angel (ID 0046)",
-"char": "weepingangel",
-"created": 1795190006000,
-"crop": {
-"bg": "#606369",
-"x": 0.519,
-"y": 0.548
-},
-"drawn": "March 17, 2025",
-"main": true,
-"sheet": {
-"abilities": [],
-"date": "March 17, 2025",
-"focus_x": 0.519,
-"id": "0046",
-"info": [],
-"name": "Weeping Angel",
-"unclear": []
-},
-"updated": 1795190006000,
-"id": "a-weepingangel-sheet",
-"src": "drawings/weepingangel-sheet.webp",
-"thumb": "drawings/thumb/weepingangel-sheet.webp"
 },
 {
 "ar": 1.857,
@@ -3025,319 +4551,5 @@
 "id": "a-xekna-sheet",
 "src": "drawings/xekna-sheet.webp",
 "thumb": "drawings/thumb/xekna-sheet.webp"
-},
-{
-"ar": 1.857,
-"caption": "Caspic, character sheet (ID 0105)",
-"char": "caspic",
-"created": 1796220001000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.17,
-"y": 0.5
-},
-"drawn": "Nov 30, 2026",
-"main": true,
-"sheet": {
-"abilities": [
-{
-"name": "Ability Canceller",
-"text": "Cancels literally any ability used against him."
-}
-],
-"date": "Nov 30, 2026",
-"focus_x": 0.17,
-"id": "0105",
-"info": [],
-"name": "Caspic",
-"unclear": []
-},
-"updated": 1796220001000,
-"id": "a-caspic-sheet",
-"src": "drawings/caspic-sheet.webp",
-"thumb": "drawings/thumb/caspic-sheet.webp"
-},
-{
-"ar": 1.779,
-"caption": "Demure, character sheet (ID 0104)",
-"char": "demure",
-"created": 1796220002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.19,
-"y": 0.55
-},
-"drawn": "Nov 30, 2026",
-"main": true,
-"sheet": {
-"abilities": [
-{
-"name": "Nature's Call",
-"text": "Adapts his body based on the season. In the winter his body is extremely warm, and his attacks also have effects based on the season: Winter = Freezing, Summer = Incinerate, Autumn = Soaked, Spring = Leeched. It specifically sucks out heat from anything it can, which is why his attacks still give a freezing effect."
-}
-],
-"date": "Nov 30, 2026",
-"focus_x": 0.19,
-"id": "0104",
-"name": "Demure",
-"info": [
-"Scent: grass.",
-"His hair turns white in the winter.",
-"Fur hood (brownish stuff).",
-"Camo clothes, and a lot of his skin is covered with moss/grass.",
-"Real name: Horea. His name comes from all his life in nature alone; it would make anyone insane.",
-"He's 18-22 (he's sure)."
-],
-"unclear": [
-"\"He's 18-22 (he's sure)\": the last words are hard to read."
-]
-},
-"updated": 1796220002000,
-"id": "a-demure-sheet",
-"src": "drawings/demure-sheet.webp",
-"thumb": "drawings/thumb/demure-sheet.webp"
-},
-{
-"ar": 1.857,
-"caption": "Cavity / Hole, character sheet (ID 0115)",
-"char": "hole",
-"created": 1796230001000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.2,
-"y": 0.5
-},
-"drawn": "Nov 30, 2026",
-"main": true,
-"sheet": {
-"name": "Cavity",
-"id": "0115",
-"date": "Nov 30, 2026",
-"focus_x": 0.2,
-"abilities": [
-{
-"name": "Trypophobia (the Hole Devil)",
-"text": "The ability makes him able to create holes, tiny and huge, and to dig through holes in humans or solid matter. He can also revive himself a few times per 10 years by making nerves reconnect to his brain; the catch is it only works through holes. It also amplifies if the opponent gets scared of even 1 of his holes."
-},
-{
-"name": "Devil form",
-"text": "Devil form is usually his last resort, but it amplifies the holes' power by 3x, and he is able to use wormholes to teleport / dig extremely fast."
-}
-],
-"info": [
-"Containment level: High.",
-"Forms: base form and Devil form.",
-"A 16 year old who was afraid of holes. After being attacked by a devil, he developed the ability to escape through a hole.",
-"The face scar stretches because his mouth gets torn open by each use of Devil form, and it's extremely hard to heal."
-],
-"unclear": []
-},
-"updated": 1796230001000,
-"id": "a-hole-sheet",
-"src": "drawings/hole-sheet.webp",
-"thumb": "drawings/thumb/hole-sheet.webp"
-},
-{
-"ar": 1.857,
-"caption": "Marrowline, character sheet (ID 0103)",
-"char": "marrowline",
-"created": 1796230002000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.77,
-"y": 0.5
-},
-"drawn": "Nov 22, 2026",
-"main": true,
-"sheet": {
-"name": "Marrowline",
-"id": "0103",
-"date": "Nov 22, 2026",
-"focus_x": 0.77,
-"abilities": [
-{
-"name": "The Canon Devil",
-"text": "The living embodiment of the fear of cannons. At max, its damage can level entire blocks."
-}
-],
-"info": [
-"Old universe ID: 5927.",
-"Height: 6.6. Nationality: German.",
-"It formed in hell and is extremely intelligent, almost being able of speech.",
-"It's been said a huge scent of gunpowder appears around where he is, and Fal-125 struggles to even fight against it.",
-"It originally appeared in Germany, but Fal-125 thinks it snuck there from an airplane when first appearing. This would explain the slaughter he committed at Rhein-Main Airport, where he killed 200+ people.",
-"Cannon-like head with fuses; three armors; bone wires; cannons on the arms (another cannon on the other arm).",
-"The orange parts turn red when firing; matches as fingers.",
-"Angered form: its head during it (small drawing)."
-],
-"unclear": [
-"\"Three armors is bone wires\": the arrow labels near the chest are hard to read."
-]
-},
-"updated": 1796230002000,
-"id": "a-marrowline-sheet",
-"src": "drawings/marrowline-sheet.webp",
-"thumb": "drawings/thumb/marrowline-sheet.webp"
-},
-{
-"ar": 1.857,
-"caption": "ID 0140, first drawing",
-"char": "c0140",
-"created": 1796230003000,
-"crop": {
-"bg": "#fafafa",
-"x": 0.22,
-"y": 0.5
-},
-"drawn": "",
-"main": true,
-"sheet": {
-"name": "",
-"id": "0140",
-"date": "",
-"focus_x": 0.22,
-"abilities": [],
-"info": [
-"The name and ability lines on the sheet are still empty."
-],
-"unclear": []
-},
-"updated": 1796230003000,
-"id": "a-new0140-sheet",
-"src": "drawings/new0140-sheet.webp",
-"thumb": "drawings/thumb/new0140-sheet.webp"
-},
-{
-"ar": 1.857,
-"caption": "Goodbye, character sheet (ID 0052)",
-"char": "goodbye",
-"created": 1796240000000,
-"crop": {
-"bg": "#000000",
-"x": 0.27,
-"y": 0.5
-},
-"drawn": "Oct 22, 2021",
-"main": true,
-"updated": 1796240000000,
-"sheet": {
-"name": "Goodbye",
-"id": "0052",
-"date": "Oct 22, 2021",
-"focus_x": 0.27,
-"abilities": [
-{
-"name": "Say Goodbye",
-"text": ""
-}
-],
-"info": [],
-"unclear": []
-},
-"id": "a-goodbye-sheet",
-"src": "drawings/goodbye-sheet.webp",
-"thumb": "drawings/thumb/goodbye-sheet.webp"
-},
-{
-"ar": 1.857,
-"caption": "\"Sad\" — Victim 1, drowned",
-"char": "goodbye",
-"created": 1796240000001,
-"crop": {
-"bg": "#000000",
-"x": 0.37,
-"y": 0.5
-},
-"drawn": "",
-"main": false,
-"updated": 1796240000001,
-"id": "a-goodbye-victim1",
-"src": "drawings/goodbye-victim1.webp",
-"thumb": "drawings/thumb/goodbye-victim1.webp"
-},
-{
-"ar": 1.857,
-"caption": "\"Goodbye fucker\" — drowned victim",
-"char": "goodbye",
-"created": 1796240000002,
-"crop": {
-"bg": "#000000",
-"x": 0.37,
-"y": 0.5
-},
-"drawn": "",
-"main": false,
-"updated": 1796240000002,
-"id": "a-goodbye-goodbye-fucker",
-"src": "drawings/goodbye-goodbye-fucker.webp",
-"thumb": "drawings/thumb/goodbye-goodbye-fucker.webp"
-},
-{
-"ar": 1.857,
-"caption": "\"I have found you\" — burned to death",
-"char": "goodbye",
-"created": 1796240000003,
-"crop": {
-"bg": "#000000",
-"x": 0.55,
-"y": 0.5
-},
-"drawn": "",
-"main": false,
-"updated": 1796240000003,
-"id": "a-goodbye-found-you",
-"src": "drawings/goodbye-found-you.webp",
-"thumb": "drawings/thumb/goodbye-found-you.webp"
-},
-{
-"ar": 1.857,
-"caption": "\"Too easy… distracting you, then pushing you in the flames\" — burned to a crisp",
-"char": "goodbye",
-"created": 1796240000004,
-"crop": {
-"bg": "#000000",
-"x": 0.5,
-"y": 0.5
-},
-"drawn": "",
-"main": false,
-"updated": 1796240000004,
-"id": "a-goodbye-too-easy",
-"src": "drawings/goodbye-too-easy.webp",
-"thumb": "drawings/thumb/goodbye-too-easy.webp"
-},
-{
-"ar": 1.857,
-"caption": "\"Pathetic\" — drowned",
-"char": "goodbye",
-"created": 1796240000005,
-"crop": {
-"bg": "#000000",
-"x": 0.72,
-"y": 0.5
-},
-"drawn": "19 Dec 2023",
-"main": false,
-"updated": 1796240000005,
-"id": "a-goodbye-pathetic",
-"src": "drawings/goodbye-pathetic.webp",
-"thumb": "drawings/thumb/goodbye-pathetic.webp"
-},
-{
-"ar": 1.857,
-"caption": "Goodbye and a victim killed by gunshots",
-"char": "goodbye",
-"created": 1796240000006,
-"crop": {
-"bg": "#000000",
-"x": 0.27,
-"y": 0.5
-},
-"drawn": "Dec 20, 2023",
-"main": false,
-"updated": 1796240000006,
-"id": "a-goodbye-gunshots",
-"src": "drawings/goodbye-gunshots.webp",
-"thumb": "drawings/thumb/goodbye-gunshots.webp"
 }
 ]
