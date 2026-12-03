@@ -1,477 +1,522 @@
 {
- "gutter": {
-  "sheet": {
-   "date": "Nov 15, 2026",
-   "id": "0102",
-   "focus_x": 0.22,
-   "abilities": [
-    {
-     "name": "Human Storage",
-     "text": "The user creates a pocket dimension where they can store anything they want. In there, there's infinite space. They spit out what the user needs on demand. A limitation is he can't enter it physically himself."
-    }
-   ],
-   "info": [
-    "He likes to create weapons from things/people he's defeated.",
-    "He's a contracted merc for Fal-125.",
-    "The red on his eye is a tumor.",
-    "He's 19."
-   ],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.779,
-  "crop": {
-   "x": 0.231,
-   "y": 0.523,
-   "bg": "#fafafa"
-  }
- },
- "shamoon": {
-  "sheet": {
-   "date": "April 21, 2025",
-   "id": "",
-   "focus_x": 0.56,
-   "abilities": [
-    {
-     "name": "Absorbing Light",
-     "text": ""
-    },
-    {
-     "name": "Shadow Puppeteering",
-     "text": ""
-    },
-    {
-     "name": "Shadow Sword",
-     "text": "Shadow Slash"
-    },
-    {
-     "name": "Umbra Claw",
-     "text": ""
-    },
-    {
-     "name": "Shadow Armour",
-     "text": ""
-    }
-   ],
-   "info": [
-    "Sinister 7 (1/7)"
-   ],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.85,
-  "crop": {
-   "x": 0.553,
-   "y": 0.558,
-   "bg": "#fafafa"
-  }
- },
- "watcher": {
-  "sheet": {
-   "date": "Oct 9, 2023",
-   "id": "0043",
-   "focus_x": 0.54,
-   "abilities": [
-    {
-     "name": "Screech",
-     "text": ""
-    }
-   ],
-   "info": [],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.85,
-  "crop": {
-   "x": 0.538,
-   "y": 0.552,
-   "bg": "#606369"
-  }
- },
- "seam": {
-  "sheet": {
-   "date": "Jan 4, 2026",
-   "id": "0049",
-   "focus_x": 0.25,
-   "abilities": [],
-   "info": [],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.781,
-  "crop": {
-   "x": 0.267,
-   "y": 0.523,
-   "bg": "#fafafa"
-  }
- },
- "nukasaurus": {
-  "sheet": {
-   "date": "March 24, 2026",
-   "id": "0038",
-   "focus_x": 0.64,
-   "abilities": [
-    {
-     "name": "Poison Nuke",
-     "text": "+ Domain Expansion: the Nuke Field gives a 100% hit success and no way to escape."
-    }
-   ],
-   "info": [
-    "Fal-125's attempt to create new life with old dinosaur DNA mixed with living entities, to create a new weapon. It sort of worked, leading to this."
-   ],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.857,
-  "crop": {
-   "x": 0.725,
-   "y": 0.395,
-   "bg": "#606369"
-  }
- },
- "whorl": {
-  "sheet": {
-   "date": "Sep 27, 2026",
-   "id": "0037",
-   "focus_x": 0.75,
-   "abilities": [],
-   "info": [],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.857,
-  "crop": {
-   "x": 0.733,
-   "y": 0.469,
-   "bg": "#660200"
-  }
- },
- "glitch": {
-  "sheet": {
-   "date": "Nov 27, 2023",
-   "id": "0050",
-   "focus_x": 0.55,
-   "abilities": [
-    {
-     "name": "Chaos Pulse",
-     "text": ""
-    },
-    {
-     "name": "Digital Death",
-     "text": ""
-    }
-   ],
-   "info": [
-    "Drawn in three sizes, growing from small to huge."
-   ],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.781,
-  "crop": {
-   "x": 0.607,
-   "y": 0.607,
-   "bg": "#000000"
-  }
- },
- "voltage77": {
-  "sheet": {
-   "date": "Oct 22, 2025",
-   "id": "0073",
-   "focus_x": 0.21,
-   "abilities": [
-    {
-     "name": "Adrenaline Spike",
-     "text": "When hit with something, adrenaline immediately kicks in, increasing speed and damage massively."
-    },
-    {
-     "name": "Sound Spikes",
-     "text": "It can launch huge shock waves from its body, and can increase its power by using an (easily replaceable) spike. It can also use the spikes as melee weapons."
-    }
-   ],
-   "info": [],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.85,
-  "crop": {
-   "x": 0.234,
-   "y": 0.585,
-   "bg": "#fafafa"
-  }
- },
- "cruin": {
-  "sheet": {
-   "date": "April 21, 2025",
-   "id": "0079",
-   "focus_x": 0.45,
-   "abilities": [
-    {
-     "name": "Gravitational Manipulation",
-     "text": ""
-    },
-    {
-     "name": "Side Swap",
-     "text": ""
-    },
-    {
-     "name": "Slowing Time",
-     "text": ""
-    }
-   ],
-   "info": [],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.85,
-  "crop": {
-   "x": 0.493,
-   "y": 0.494,
-   "bg": "#fafafa"
-  }
- },
- "smiley": {
-  "sheet": {
-   "date": "May 18, 2026",
-   "id": "0026",
-   "focus_x": 0.2,
-   "abilities": [
-    {
-     "name": "Smiling Glitch",
-     "text": "Once you are targeted by it, your vision will blur till you pass out. Usually he grabs you, then drowns you or slits your throat. A smiley appears randomly close to the area of the murder."
-    }
-   ],
-   "info": [
-    "Moved to the new universe."
-   ],
-   "unclear": [
-    "The ability name looks like \"Smiling Glitch\"; the Character Book has \"Smiling Blight\"."
-   ],
-   "name": ""
-  },
-  "ar": 1.779,
-  "crop": {
-   "x": 0.211,
-   "y": 0.551,
-   "bg": "#fafafa"
-  }
- },
- "devic": {
-  "sheet": {
-   "date": "Feb 15, 2025",
-   "id": "0025",
-   "focus_x": 0.33,
-   "abilities": [
-    {
-     "name": "Forced Fusion",
-     "text": "Forces things together to make something new."
-    }
-   ],
-   "info": [
-    "Moved to the new universe."
-   ],
-   "unclear": [],
-   "name": ""
-  },
-  "ar": 1.896,
-  "crop": {
-   "x": 0.348,
-   "y": 0.602,
-   "bg": "#fafafa"
-  }
- },
- "devourer": {
-  "sheet": {
-   "date": "Nov 9, 2026",
-   "id": "",
-   "focus_x": 0.198,
-   "abilities": [
-    {
-     "name": "Meal to Heal",
-     "text": "(flesh)"
-    }
-   ],
-   "info": [
-    "Mask 1 (drawn top right).",
-    "Mouth open (drawn bottom middle)."
-   ],
-   "unclear": [],
-   "name": "Devourer"
-  },
-  "ar": 1.857,
-  "crop": {
-   "x": 0.198,
-   "y": 0.573,
-   "bg": "#fafafa"
-  },
-  "drawn": "Nov 9, 2026",
-  "file": "devourer-sheet.webp",
-  "main": true
- },
- "devourer-2024": {
-  "char": "devourer",
-  "ar": 1.986,
-  "crop": {
-   "x": 0.42,
-   "y": 0.5,
-   "bg": "#fafafa"
-  },
-  "drawn": "2024",
-  "file": "devourer-2024.webp",
-  "caption": "Devourer, older version with Mask 1 and Mask 2"
- },
- "devourer-2022": {
-  "char": "devourer",
-  "ar": 1.986,
-  "crop": {
-   "x": 0.41,
-   "y": 0.55,
-   "bg": "#fafafa"
-  },
-  "drawn": "2022",
-  "file": "devourer-2022.webp",
-  "caption": "Devourer, first version with the first mask and Mask 2"
- },
- "_more": {
-  "stitchheart": [
-   "stitchheart-sheet.webp (main, ID 0087, undated)",
-   "stitchheart-2025.webp (March 18, 2025)",
-   "stitchheart-sketch.webp (undated sketch)"
-  ],
-  "naginata": [
-   "naginata-sheet.webp (main, ID 0089: Paralyzing Spore, Slicing Blade, Soul Eater)",
-   "naginata-old.webp (March 14, 2024?: Battle Ready, Paralyzing Spore, Skin Leaver)"
-  ],
-  "bloodspike": [
-   "bloodspike-sheet.webp (main, ID 0088, March 26, 2025)",
-   "bloodspike-sketch.webp (undated sketch)"
-  ],
-  "uquna": [
-   "uquna-sheet.webp (main, ID 0090, Nov 24, 2025: Monochrome Hell, Containment Extreme)",
-   "uquna-ugoonu-2023.webp (\"Ugoonu\", 19/7 2023?, Guts and Glory)",
-   "uquna-ugomo-2023.webp (\"Ugomo\", 7 July 2023?, Guts and Glory)"
-  ]
- },
- "caspic": {
-  "sheet": {
-   "abilities": [
-    {
-     "name": "Ability Canceller",
-     "text": "Cancels literally any ability used against him."
-    }
-   ],
-   "date": "Nov 30, 2026",
-   "focus_x": 0.17,
-   "id": "0105",
-   "info": [],
-   "name": "Caspic",
-   "unclear": []
-  }
- },
- "demure": {
-  "sheet": {
-   "abilities": [
-    {
-     "name": "Nature's Call",
-     "text": "Adapts his body based on the season. In the winter his body is extremely warm, and his attacks also have effects based on the season: Winter = Freezing, Summer = Incinerate, Autumn = Soaked, Spring = Leeched. It specifically sucks out heat from anything it can, which is why his attacks still give a freezing effect."
-    }
-   ],
-   "date": "Nov 30, 2026",
-   "focus_x": 0.19,
-   "id": "0104",
-   "name": "Demure",
-   "info": [
-    "Scent: grass.",
-    "His hair turns white in the winter.",
-    "Fur hood (brownish stuff).",
-    "Camo clothes, and a lot of his skin is covered with moss/grass.",
-    "Real name: Horea. His name comes from all his life in nature alone; it would make anyone insane.",
-    "He's 18-22 (he's sure)."
-   ],
-   "unclear": [
-    "\"He's 18-22 (he's sure)\": the last words are hard to read."
-   ]
-  }
- },
- "hole": {
-  "sheet": {
-   "name": "Cavity",
-   "id": "0115",
-   "date": "Nov 30, 2026",
-   "focus_x": 0.2,
-   "abilities": [
-    {
-     "name": "Trypophobia (the Hole Devil)",
-     "text": "The ability makes him able to create holes, tiny and huge, and to dig through holes in humans or solid matter. He can also revive himself a few times per 10 years by making nerves reconnect to his brain; the catch is it only works through holes. It also amplifies if the opponent gets scared of even 1 of his holes."
-    },
-    {
-     "name": "Devil form",
-     "text": "Devil form is usually his last resort, but it amplifies the holes' power by 3x, and he is able to use wormholes to teleport / dig extremely fast."
-    }
-   ],
-   "info": [
-    "Containment level: High.",
-    "Forms: base form and Devil form.",
-    "A 16 year old who was afraid of holes. After being attacked by a devil, he developed the ability to escape through a hole.",
-    "The face scar stretches because his mouth gets torn open by each use of Devil form, and it's extremely hard to heal."
-   ],
-   "unclear": []
-  }
- },
- "marrowline": {
-  "sheet": {
-   "name": "Marrowline",
-   "id": "0103",
-   "date": "Nov 22, 2026",
-   "focus_x": 0.77,
-   "abilities": [
-    {
-     "name": "The Canon Devil",
-     "text": "The living embodiment of the fear of cannons. At max, its damage can level entire blocks."
-    }
-   ],
-   "info": [
-    "Old universe ID: 5927.",
-    "Height: 6.6. Nationality: German.",
-    "It formed in hell and is extremely intelligent, almost being able of speech.",
-    "It's been said a huge scent of gunpowder appears around where he is, and Fal-125 struggles to even fight against it.",
-    "It originally appeared in Germany, but Fal-125 thinks it snuck there from an airplane when first appearing. This would explain the slaughter he committed at Rhein-Main Airport, where he killed 200+ people.",
-    "Cannon-like head with fuses; three armors; bone wires; cannons on the arms (another cannon on the other arm).",
-    "The orange parts turn red when firing; matches as fingers.",
-    "Angered form: its head during it (small drawing)."
-   ],
-   "unclear": [
-    "\"Three armors is bone wires\": the arrow labels near the chest are hard to read."
-   ]
-  }
- },
- "c0140": {
-  "sheet": {
-   "name": "",
-   "id": "0140",
-   "date": "",
-   "focus_x": 0.22,
-   "abilities": [],
-   "info": [
-    "The name and ability lines on the sheet are still empty."
-   ],
-   "unclear": []
-  }
- },
- "goodbye": {
-  "sheet": {
-   "name": "Goodbye",
-   "id": "0052",
-   "date": "Oct 22, 2021",
-   "focus_x": 0.27,
-   "abilities": [
-    {
-     "name": "Say Goodbye",
-     "text": ""
-    }
-   ],
-   "info": [],
-   "unclear": []
-  }
- }
+"gutter": {
+"sheet": {
+"date": "Nov 15, 2026",
+"id": "0102",
+"focus_x": 0.22,
+"abilities": [
+{
+"name": "Human Storage",
+"text": "The user creates a pocket dimension where they can store anything they want. In there, there's infinite space. They spit out what the user needs on demand. A limitation is he can't enter it physically himself."
+}
+],
+"info": [
+"He likes to create weapons from things/people he's defeated.",
+"He's a contracted merc for Fal-125.",
+"The red on his eye is a tumor.",
+"He's 19."
+],
+"unclear": [],
+"name": ""
+},
+"ar": 1.779,
+"crop": {
+"x": 0.231,
+"y": 0.523,
+"bg": "#fafafa"
+}
+},
+"shamoon": {
+"sheet": {
+"date": "April 21, 2025",
+"id": "",
+"focus_x": 0.56,
+"abilities": [
+{
+"name": "Absorbing Light",
+"text": ""
+},
+{
+"name": "Shadow Puppeteering",
+"text": ""
+},
+{
+"name": "Shadow Sword",
+"text": "Shadow Slash"
+},
+{
+"name": "Umbra Claw",
+"text": ""
+},
+{
+"name": "Shadow Armour",
+"text": ""
+}
+],
+"info": [
+"Sinister 7 (1/7)"
+],
+"unclear": [],
+"name": ""
+},
+"ar": 1.85,
+"crop": {
+"x": 0.553,
+"y": 0.558,
+"bg": "#fafafa"
+}
+},
+"watcher": {
+"sheet": {
+"date": "Oct 9, 2023",
+"id": "0043",
+"focus_x": 0.54,
+"abilities": [
+{
+"name": "Screech",
+"text": ""
+}
+],
+"info": [],
+"unclear": [],
+"name": ""
+},
+"ar": 1.85,
+"crop": {
+"x": 0.538,
+"y": 0.552,
+"bg": "#606369"
+}
+},
+"seam": {
+"sheet": {
+"date": "Jan 4, 2026",
+"id": "0049",
+"focus_x": 0.25,
+"abilities": [],
+"info": [],
+"unclear": [],
+"name": ""
+},
+"ar": 1.781,
+"crop": {
+"x": 0.267,
+"y": 0.523,
+"bg": "#fafafa"
+}
+},
+"nukasaurus": {
+"sheet": {
+"date": "March 24, 2026",
+"id": "0038",
+"focus_x": 0.64,
+"abilities": [
+{
+"name": "Poison Nuke",
+"text": "+ Domain Expansion: the Nuke Field gives a 100% hit success and no way to escape."
+}
+],
+"info": [
+"Fal-125's attempt to create new life with old dinosaur DNA mixed with living entities, to create a new weapon. It sort of worked, leading to this."
+],
+"unclear": [],
+"name": ""
+},
+"ar": 1.857,
+"crop": {
+"x": 0.725,
+"y": 0.395,
+"bg": "#606369"
+}
+},
+"whorl": {
+"sheet": {
+"date": "Sep 27, 2026",
+"id": "0037",
+"focus_x": 0.75,
+"abilities": [],
+"info": [],
+"unclear": [],
+"name": ""
+},
+"ar": 1.857,
+"crop": {
+"x": 0.733,
+"y": 0.469,
+"bg": "#660200"
+}
+},
+"glitch": {
+"sheet": {
+"date": "Nov 27, 2023",
+"id": "0050",
+"focus_x": 0.55,
+"abilities": [
+{
+"name": "Chaos Pulse",
+"text": ""
+},
+{
+"name": "Digital Death",
+"text": ""
+}
+],
+"info": [
+"Drawn in three sizes, growing from small to huge."
+],
+"unclear": [],
+"name": ""
+},
+"ar": 1.781,
+"crop": {
+"x": 0.607,
+"y": 0.607,
+"bg": "#000000"
+}
+},
+"voltage77": {
+"sheet": {
+"date": "Oct 22, 2025",
+"id": "0073",
+"focus_x": 0.21,
+"abilities": [
+{
+"name": "Adrenaline Spike",
+"text": "When hit with something, adrenaline immediately kicks in, increasing speed and damage massively."
+},
+{
+"name": "Sound Spikes",
+"text": "It can launch huge shock waves from its body, and can increase its power by using an (easily replaceable) spike. It can also use the spikes as melee weapons."
+}
+],
+"info": [],
+"unclear": [],
+"name": ""
+},
+"ar": 1.85,
+"crop": {
+"x": 0.234,
+"y": 0.585,
+"bg": "#fafafa"
+}
+},
+"cruin": {
+"sheet": {
+"date": "April 21, 2025",
+"id": "0079",
+"focus_x": 0.45,
+"abilities": [
+{
+"name": "Gravitational Manipulation",
+"text": ""
+},
+{
+"name": "Side Swap",
+"text": ""
+},
+{
+"name": "Slowing Time",
+"text": ""
+}
+],
+"info": [],
+"unclear": [],
+"name": ""
+},
+"ar": 1.85,
+"crop": {
+"x": 0.493,
+"y": 0.494,
+"bg": "#fafafa"
+}
+},
+"smiley": {
+"sheet": {
+"date": "May 18, 2026",
+"id": "0026",
+"focus_x": 0.2,
+"abilities": [
+{
+"name": "Smiling Glitch",
+"text": "Once you are targeted by it, your vision will blur till you pass out. Usually he grabs you, then drowns you or slits your throat. A smiley appears randomly close to the area of the murder."
+}
+],
+"info": [
+"Moved to the new universe."
+],
+"unclear": [
+"The ability name looks like \"Smiling Glitch\"; the Character Book has \"Smiling Blight\"."
+],
+"name": ""
+},
+"ar": 1.779,
+"crop": {
+"x": 0.211,
+"y": 0.551,
+"bg": "#fafafa"
+}
+},
+"devic": {
+"sheet": {
+"date": "Feb 15, 2025",
+"id": "0025",
+"focus_x": 0.33,
+"abilities": [
+{
+"name": "Forced Fusion",
+"text": "Forces things together to make something new."
+}
+],
+"info": [
+"Moved to the new universe."
+],
+"unclear": [],
+"name": ""
+},
+"ar": 1.896,
+"crop": {
+"x": 0.348,
+"y": 0.602,
+"bg": "#fafafa"
+}
+},
+"devourer": {
+"sheet": {
+"date": "Nov 9, 2026",
+"id": "",
+"focus_x": 0.198,
+"abilities": [
+{
+"name": "Meal to Heal",
+"text": "(flesh)"
+}
+],
+"info": [
+"Mask 1 (drawn top right).",
+"Mouth open (drawn bottom middle)."
+],
+"unclear": [],
+"name": "Devourer"
+},
+"ar": 1.857,
+"crop": {
+"x": 0.198,
+"y": 0.573,
+"bg": "#fafafa"
+},
+"drawn": "Nov 9, 2026",
+"file": "devourer-sheet.webp",
+"main": true
+},
+"devourer-2024": {
+"char": "devourer",
+"ar": 1.986,
+"crop": {
+"x": 0.42,
+"y": 0.5,
+"bg": "#fafafa"
+},
+"drawn": "2024",
+"file": "devourer-2024.webp",
+"caption": "Devourer, older version with Mask 1 and Mask 2"
+},
+"devourer-2022": {
+"char": "devourer",
+"ar": 1.986,
+"crop": {
+"x": 0.41,
+"y": 0.55,
+"bg": "#fafafa"
+},
+"drawn": "2022",
+"file": "devourer-2022.webp",
+"caption": "Devourer, first version with the first mask and Mask 2"
+},
+"_more": {
+"stitchheart": [
+"stitchheart-sheet.webp (main, ID 0087, undated)",
+"stitchheart-2025.webp (March 18, 2025)",
+"stitchheart-sketch.webp (undated sketch)"
+],
+"naginata": [
+"naginata-sheet.webp (main, ID 0089: Paralyzing Spore, Slicing Blade, Soul Eater)",
+"naginata-old.webp (March 14, 2024?: Battle Ready, Paralyzing Spore, Skin Leaver)"
+],
+"bloodspike": [
+"bloodspike-sheet.webp (main, ID 0088, March 26, 2025)",
+"bloodspike-sketch.webp (undated sketch)"
+],
+"uquna": [
+"uquna-sheet.webp (main, ID 0090, Nov 24, 2025: Monochrome Hell, Containment Extreme)",
+"uquna-ugoonu-2023.webp (\"Ugoonu\", 19/7 2023?, Guts and Glory)",
+"uquna-ugomo-2023.webp (\"Ugomo\", 7 July 2023?, Guts and Glory)"
+]
+},
+"caspic": {
+"sheet": {
+"abilities": [
+{
+"name": "Ability Canceller",
+"text": "Cancels literally any ability used against him."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.17,
+"id": "0105",
+"info": [],
+"name": "Caspic",
+"unclear": []
+}
+},
+"demure": {
+"sheet": {
+"abilities": [
+{
+"name": "Nature's Call",
+"text": "Adapts his body based on the season. In the winter his body is extremely warm, and his attacks also have effects based on the season: Winter = Freezing, Summer = Incinerate, Autumn = Soaked, Spring = Leeched. It specifically sucks out heat from anything it can, which is why his attacks still give a freezing effect."
+}
+],
+"date": "Nov 30, 2026",
+"focus_x": 0.19,
+"id": "0104",
+"name": "Demure",
+"info": [
+"Scent: grass.",
+"His hair turns white in the winter.",
+"Fur hood (brownish stuff).",
+"Camo clothes, and a lot of his skin is covered with moss/grass.",
+"Real name: Horea. His name comes from all his life in nature alone; it would make anyone insane.",
+"He's 18-22 (he's sure)."
+],
+"unclear": [
+"\"He's 18-22 (he's sure)\": the last words are hard to read."
+]
+}
+},
+"hole": {
+"sheet": {
+"name": "Cavity",
+"id": "0115",
+"date": "Nov 30, 2026",
+"focus_x": 0.2,
+"abilities": [
+{
+"name": "Trypophobia (the Hole Devil)",
+"text": "The ability makes him able to create holes, tiny and huge, and to dig through holes in humans or solid matter. He can also revive himself a few times per 10 years by making nerves reconnect to his brain; the catch is it only works through holes. It also amplifies if the opponent gets scared of even 1 of his holes."
+},
+{
+"name": "Devil form",
+"text": "Devil form is usually his last resort, but it amplifies the holes' power by 3x, and he is able to use wormholes to teleport / dig extremely fast."
+}
+],
+"info": [
+"Containment level: High.",
+"Forms: base form and Devil form.",
+"A 16 year old who was afraid of holes. After being attacked by a devil, he developed the ability to escape through a hole.",
+"The face scar stretches because his mouth gets torn open by each use of Devil form, and it's extremely hard to heal."
+],
+"unclear": []
+}
+},
+"marrowline": {
+"sheet": {
+"name": "Marrowline",
+"id": "0103",
+"date": "Nov 22, 2026",
+"focus_x": 0.77,
+"abilities": [
+{
+"name": "The Canon Devil",
+"text": "The living embodiment of the fear of cannons. At max, its damage can level entire blocks."
+}
+],
+"info": [
+"Old universe ID: 5927.",
+"Height: 6.6. Nationality: German.",
+"It formed in hell and is extremely intelligent, almost being able of speech.",
+"It's been said a huge scent of gunpowder appears around where he is, and Fal-125 struggles to even fight against it.",
+"It originally appeared in Germany, but Fal-125 thinks it snuck there from an airplane when first appearing. This would explain the slaughter he committed at Rhein-Main Airport, where he killed 200+ people.",
+"Cannon-like head with fuses; three armors; bone wires; cannons on the arms (another cannon on the other arm).",
+"The orange parts turn red when firing; matches as fingers.",
+"Angered form: its head during it (small drawing)."
+],
+"unclear": [
+"\"Three armors is bone wires\": the arrow labels near the chest are hard to read."
+]
+}
+},
+"c0140": {
+"sheet": {
+"name": "",
+"id": "0140",
+"date": "",
+"focus_x": 0.22,
+"abilities": [],
+"info": [
+"The name and ability lines on the sheet are still empty."
+],
+"unclear": []
+}
+},
+"goodbye": {
+"sheet": {
+"name": "Goodbye",
+"id": "0052",
+"date": "Oct 22, 2021",
+"focus_x": 0.27,
+"abilities": [
+{
+"name": "Say Goodbye",
+"text": ""
+}
+],
+"info": [],
+"unclear": []
+}
+},
+"veinripper": {
+"sheet": {
+"name": "Vein Ripper",
+"id": "5961",
+"date": "June 20, 2025",
+"focus_x": 0.47,
+"abilities": [
+{
+"name": "The Vein Ripper",
+"text": "Vein Infusion: it can use its own veins or ones of different people. Vein Web: shoots out a web of veins with the properties of a spider. Vein Ripper: with a touch of someone else's veins it can rip them out completely. Vein Control: can control the veins in its body or in someone else. If missing veins, he simply snatches them from others for its own body."
+}
+],
+"info": [
+"Origin: ?",
+"It's just obsessed with veins. Animals, humans, it doesn't matter. He's insane in the head but extremely smart (173 IQ).",
+"Its fingers constantly twitch.",
+"Weaknesses: fire / cold.",
+"FAL-125 info logs.",
+"Original (concept) design, originally named Claw (non-canon)."
+],
+"unclear": [
+"Sheet ID 5961; the game uses ID 0123."
+]
+}
+},
+"hemo": {
+"sheet": {
+"name": "Hemo (Phobia)",
+"id": "5964",
+"date": "June 16, 2025",
+"focus_x": 0.4,
+"abilities": [
+{
+"name": "Blood Flow",
+"text": "A flow of deadly blood comes out of its body (a beam), and its power is increased by the amount of taps: 20 taps means 100% power, 1 tap = 5%. This only happens when he touches any part of its body."
+}
+],
+"info": [
+"Phobia: fear of blood."
+],
+"unclear": [
+"Sheet ID 5964; the game uses ID 0125."
+]
+}
+}
 }

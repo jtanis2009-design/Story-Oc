@@ -4551,5 +4551,148 @@
 "id": "a-xekna-sheet",
 "src": "drawings/xekna-sheet.webp",
 "thumb": "drawings/thumb/xekna-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Vein Ripper, character sheet (ID 5961)",
+"char": "veinripper",
+"created": 1796300000000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.47,
+"y": 0.5
+},
+"drawn": "June 20, 2025",
+"main": true,
+"updated": 1796300000000,
+"sheet": {
+"name": "Vein Ripper",
+"id": "5961",
+"date": "June 20, 2025",
+"focus_x": 0.47,
+"abilities": [
+{
+"name": "The Vein Ripper",
+"text": "Vein Infusion: it can use its own veins or ones of different people. Vein Web: shoots out a web of veins with the properties of a spider. Vein Ripper: with a touch of someone else's veins it can rip them out completely. Vein Control: can control the veins in its body or in someone else. If missing veins, he simply snatches them from others for its own body."
+}
+],
+"info": [
+"Origin: ?",
+"It's just obsessed with veins. Animals, humans, it doesn't matter. He's insane in the head but extremely smart (173 IQ).",
+"Its fingers constantly twitch.",
+"Weaknesses: fire / cold.",
+"FAL-125 info logs.",
+"Original (concept) design, originally named Claw (non-canon)."
+],
+"unclear": [
+"Sheet ID 5961; the game uses ID 0123."
+]
+},
+"id": "a-veinripper-sheet",
+"src": "drawings/veinripper-sheet.webp",
+"thumb": "drawings/thumb/veinripper-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Hemo (Phobia), character sheet (ID 5964)",
+"char": "hemo",
+"created": 1796300000001,
+"crop": {
+"bg": "#fafafa",
+"x": 0.4,
+"y": 0.5
+},
+"drawn": "June 16, 2025",
+"main": true,
+"updated": 1796300000001,
+"sheet": {
+"name": "Hemo (Phobia)",
+"id": "5964",
+"date": "June 16, 2025",
+"focus_x": 0.4,
+"abilities": [
+{
+"name": "Blood Flow",
+"text": "A flow of deadly blood comes out of its body (a beam), and its power is increased by the amount of taps: 20 taps means 100% power, 1 tap = 5%. This only happens when he touches any part of its body."
+}
+],
+"info": [
+"Phobia: fear of blood."
+],
+"unclear": [
+"Sheet ID 5964; the game uses ID 0125."
+]
+},
+"id": "a-hemo-sheet",
+"src": "drawings/hemo-sheet.webp",
+"thumb": "drawings/thumb/hemo-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Games Unnamed, players (version 1): his first idea is in here. He was a winner of an earlier game.",
+"char": "veinripper",
+"created": 1796300000002,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "June 2025",
+"main": false,
+"updated": 1796300000002,
+"id": "a-veinripper-unnamed-v1",
+"src": "drawings/unnamed-games-v1.webp",
+"thumb": "drawings/thumb/unnamed-games-v1.webp"
+},
+{
+"ar": 2.165,
+"caption": "Games Unnamed, players (version 2): his first idea is in here. He was a winner of an earlier game.",
+"char": "veinripper",
+"created": 1796300000003,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796300000003,
+"id": "a-veinripper-unnamed-v2",
+"src": "drawings/unnamed-games-v2.webp",
+"thumb": "drawings/thumb/unnamed-games-v2.webp"
+},
+{
+"ar": 2.165,
+"caption": "Games Unnamed, players (version 1): the first idea is in here. A winner of an earlier game.",
+"char": "hemo",
+"created": 1796300000004,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "June 2025",
+"main": false,
+"updated": 1796300000004,
+"id": "a-hemo-unnamed-v1",
+"src": "drawings/unnamed-games-v1.webp",
+"thumb": "drawings/thumb/unnamed-games-v1.webp"
+},
+{
+"ar": 2.165,
+"caption": "Games Unnamed, players (version 2): the first idea is in here. A winner of an earlier game.",
+"char": "hemo",
+"created": 1796300000005,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796300000005,
+"id": "a-hemo-unnamed-v2",
+"src": "drawings/unnamed-games-v2.webp",
+"thumb": "drawings/thumb/unnamed-games-v2.webp"
 }
 ]
