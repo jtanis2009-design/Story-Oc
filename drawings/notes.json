@@ -487,6 +487,7 @@
 }
 ],
 "info": [
+"Old ID 5961 is from before the universe reset; his ID now is 0123.",
 "Origin: ?",
 "It's just obsessed with veins. Animals, humans, it doesn't matter. He's insane in the head but extremely smart (173 IQ).",
 "Its fingers constantly twitch.",
@@ -494,9 +495,7 @@
 "FAL-125 info logs.",
 "Original (concept) design, originally named Claw (non-canon)."
 ],
-"unclear": [
-"Sheet ID 5961; the game uses ID 0123."
-]
+"unclear": []
 }
 },
 "hemo": {
@@ -512,11 +511,10 @@
 }
 ],
 "info": [
+"Old ID 5964 is from before the universe reset; his ID now is 0125.",
 "Phobia: fear of blood."
 ],
-"unclear": [
-"Sheet ID 5964; the game uses ID 0125."
-]
+"unclear": []
 }
 }
 }
