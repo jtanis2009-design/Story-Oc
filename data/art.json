@@ -4091,7 +4091,7 @@
 "x": 0.515,
 "y": 0.451
 },
-"drawn": "July 19, 2023",
+"drawn": "Jan 7, 2023",
 "main": false,
 "sheet": {
 "abilities": [
@@ -4100,7 +4100,7 @@
 "text": ""
 }
 ],
-"date": "19/7 2023",
+"date": "Jan 7, 2023",
 "focus_x": 0.515,
 "id": "",
 "info": [
@@ -4108,9 +4108,7 @@
 "Inspiration: Half-Life zombie, Overdrive."
 ],
 "name": "Ugoonu",
-"unclear": [
-"The date looks like \"19/7 2023\"."
-]
+"unclear": []
 },
 "updated": 1795140009000,
 "id": "a-uquna-ugoonu-2023",
@@ -4127,7 +4125,7 @@
 "x": 0.464,
 "y": 0.397
 },
-"drawn": "July 7, 2023",
+"drawn": "Jan 7, 2023",
 "main": false,
 "sheet": {
 "abilities": [
@@ -4136,7 +4134,7 @@
 "text": ""
 }
 ],
-"date": "7 July 2023",
+"date": "Jan 7, 2023",
 "focus_x": 0.464,
 "id": "",
 "info": [
@@ -4145,9 +4143,7 @@
 "Inspiration: Half-Life zombies, Overdrive, a sonic.exe thing."
 ],
 "name": "Ugomo",
-"unclear": [
-"The date looks like \"7 July 2023\" (it could be \"7 Jan 2023\")."
-]
+"unclear": []
 },
 "updated": 1795140010000,
 "id": "a-uquna-ugomo-2023",
@@ -5416,7 +5412,7 @@
 },
 {
 "ar": 1.779,
-"caption": "Crushdeath, oldest design. Ability: Shock Wave: every slash, a wave of shock appeared",
+"caption": "Crushdeath, oldest design (2021). Ability: Shock Wave: every slash, a wave of shock appeared",
 "char": "crushdeath",
 "created": 1796600000003,
 "crop": {
@@ -5424,7 +5420,7 @@
 "x": 0.5,
 "y": 0.5
 },
-"drawn": "",
+"drawn": "2021",
 "main": false,
 "updated": 1796600000003,
 "id": "a-crushdeath-shockwave",
