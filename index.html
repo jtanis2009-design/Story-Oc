@@ -349,6 +349,13 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
 .toast { background: var(--ink); color: var(--band); border-radius: 0; }
 .lightbox { background: rgba(2, 6, 4, .94); }
 .lightbox img { background: #fff; }
+/* game sprites have see-through backgrounds: show them on the terminal screen, not on white */
+.hero-img:has(img[src*="sprites/"]), .card .pic:has(img[src*="sprites/"]), .gal .g .im:has(img[src*="sprites/"]), .ib-pic:has(img[src*="sprites/"]), .dossier .portrait .pic:has(img[src*="sprites/"]) {
+  background-color: var(--band) !important;
+  background-image: linear-gradient(rgba(110,255,160,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(110,255,160,.06) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important; }
+.ib-pic:has(img[src*="sprites/"]) { color: var(--link); }
+.lightbox img[src*="sprites/"] { background: transparent; }
 </style>
 </head>
 <body>
