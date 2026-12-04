@@ -5346,5 +5346,124 @@
 "id": "a-new0141-sheet",
 "src": "drawings/new0141-sheet.webp",
 "thumb": "drawings/thumb/new0141-sheet.webp"
+},
+{
+"ar": 1.85,
+"caption": "Crushdeath, character sheet (ID 0100, old ID 5519)",
+"char": "crushdeath",
+"created": 1796600000000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.33,
+"y": 0.5
+},
+"drawn": "Jan 8, 2025",
+"main": true,
+"updated": 1796600000000,
+"sheet": {
+"name": "Crushdeath",
+"id": "0100",
+"date": "Jan 8, 2025",
+"focus_x": 0.33,
+"abilities": [
+{
+"name": "Trasher",
+"text": ""
+}
+],
+"info": [
+"Old ID 5519, from before the universe reset; the new one is 0100."
+],
+"unclear": []
+},
+"id": "a-crushdeath-sheet",
+"src": "drawings/crushdeath-sheet.webp",
+"thumb": "drawings/thumb/crushdeath-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Crushdeath, old design. Ability: Trasher",
+"char": "crushdeath",
+"created": 1796600000001,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Nov 30 – Dec 2, 2022",
+"main": false,
+"updated": 1796600000001,
+"id": "a-crushdeath-2022a",
+"src": "drawings/crushdeath-2022a.webp",
+"thumb": "drawings/thumb/crushdeath-2022a.webp"
+},
+{
+"ar": 1.986,
+"caption": "Crushdeath, old design sketch. Ability: Trasher",
+"char": "crushdeath",
+"created": 1796600000002,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "2022",
+"main": false,
+"updated": 1796600000002,
+"id": "a-crushdeath-2022b",
+"src": "drawings/crushdeath-2022b.webp",
+"thumb": "drawings/thumb/crushdeath-2022b.webp"
+},
+{
+"ar": 1.779,
+"caption": "Crushdeath, oldest design. Ability: Shock Wave: every slash, a wave of shock appeared",
+"char": "crushdeath",
+"created": 1796600000003,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796600000003,
+"id": "a-crushdeath-shockwave",
+"src": "drawings/crushdeath-shockwave.webp",
+"thumb": "drawings/thumb/crushdeath-shockwave.webp"
+},
+{
+"ar": 1.85,
+"caption": "Whiplash, character sheet (ID 0099)",
+"char": "whiplash",
+"created": 1796600000004,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "April 25, 2025",
+"main": true,
+"updated": 1796600000004,
+"sheet": {
+"name": "Whiplash",
+"id": "0099",
+"date": "April 25, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Whiplash",
+"text": "Can send out wires from its arms. Can also go into a state of rage when dead, killing everything in sight."
+}
+],
+"info": [
+"Death: stabbed 10 times through the heart trying to protect some kids. It went into a death state, killing the attackers, then dropping…"
+],
+"unclear": [
+"The end of the death note is cut off."
+]
+},
+"id": "a-whiplash-sheet",
+"src": "drawings/whiplash-sheet.webp",
+"thumb": "drawings/thumb/whiplash-sheet.webp"
 }
 ]

@@ -838,5 +838,43 @@
 "info": [],
 "unclear": []
 }
+},
+"crushdeath": {
+"sheet": {
+"name": "Crushdeath",
+"id": "0100",
+"date": "Jan 8, 2025",
+"focus_x": 0.33,
+"abilities": [
+{
+"name": "Trasher",
+"text": ""
+}
+],
+"info": [
+"Old ID 5519, from before the universe reset; the new one is 0100."
+],
+"unclear": []
+}
+},
+"whiplash": {
+"sheet": {
+"name": "Whiplash",
+"id": "0099",
+"date": "April 25, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Whiplash",
+"text": "Can send out wires from its arms. Can also go into a state of rage when dead, killing everything in sight."
+}
+],
+"info": [
+"Death: stabbed 10 times through the heart trying to protect some kids. It went into a death state, killing the attackers, then dropping…"
+],
+"unclear": [
+"The end of the death note is cut off."
+]
+}
 }
 }
