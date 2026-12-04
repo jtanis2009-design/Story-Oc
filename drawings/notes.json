@@ -477,25 +477,49 @@
 "veinripper": {
 "sheet": {
 "name": "Vein Ripper",
-"id": "5961",
-"date": "June 20, 2025",
-"focus_x": 0.47,
+"id": "0123",
+"date": "Dec 4, 2026",
+"focus_x": 0.72,
 "abilities": [
 {
 "name": "The Vein Ripper",
-"text": "Vein Infusion: it can use its own veins or ones of different people. Vein Web: shoots out a web of veins with the properties of a spider. Vein Ripper: with a touch of someone else's veins it can rip them out completely. Vein Control: can control the veins in its body or in someone else. If missing veins, he simply snatches them from others for its own body."
+"text": "Scent: blood."
+},
+{
+"name": "Ripcord",
+"text": "Can tear beings' veins off without tearing flesh off."
+},
+{
+"name": "Spider Vein",
+"text": "Can make spider-like webs with the veins, pulling things towards him."
+},
+{
+"name": "Rupture",
+"text": "On direct contact, can send a small shockwave through the victim's veins."
+},
+{
+"name": "Veiny Puppeteer",
+"text": "If the veins pierce into enemies' limbs, he can take control of their body against their will."
+},
+{
+"name": "Vein Network",
+"text": "Injecting veins into the ground so they spread like tree roots that can bind enemies to the floor. Can also make it go through cables and walls too. Can also detect lifeforms through this and lets it track them."
+},
+{
+"name": "Dead Pulse",
+"text": "Can stop their own pulse temporarily, at max 5 minutes, faking their death."
+},
+{
+"name": "Overdrive",
+"text": "Forces everything in the body to pump tons of extra blood, increasing strength and speed (for a max sm…)."
 }
 ],
 "info": [
-"Old ID 5961 is from before the universe reset; his ID now is 0123.",
-"Origin: ?",
-"It's just obsessed with veins. Animals, humans, it doesn't matter. He's insane in the head but extremely smart (173 IQ).",
-"Its fingers constantly twitch.",
-"Weaknesses: fire / cold.",
-"FAL-125 info logs.",
-"Original (concept) design, originally named Claw (non-canon)."
+"His obsession with veins drove him insane. Now literally clawing it out of beings to use for its own, attaching them to its own body or using it for its ability."
 ],
-"unclear": []
+"unclear": [
+"The name at the top is cut off (\"Vein Ri…\"), and the end of Overdrive is cut off."
+]
 }
 },
 "hemo": {
@@ -788,6 +812,30 @@
 "Height 6'1 (185 cm). Nationality: British. Age 17.",
 "Abused for years, he gained massive scars on his body. When he was 12 he gained an obsession with gasoline, and that led to him developing black gasoline and burning his family alive till it was just bone."
 ],
+"unclear": []
+}
+},
+"flokelore": {
+"sheet": {
+"name": "Folklore",
+"id": "0101",
+"date": "Sept 13, 2024",
+"focus_x": 0.5,
+"abilities": [],
+"info": [
+"Small sketch: how it looks in folklore."
+],
+"unclear": []
+}
+},
+"c0141": {
+"sheet": {
+"name": "Unnamed (0141)",
+"id": "0141",
+"date": "Dec 14, 2024",
+"focus_x": 0.5,
+"abilities": [],
+"info": [],
 "unclear": []
 }
 }

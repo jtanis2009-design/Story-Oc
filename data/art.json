@@ -4554,7 +4554,7 @@
 },
 {
 "ar": 2.165,
-"caption": "Vein Ripper, character sheet (old ID 5961, before the reset)",
+"caption": "Vein Ripper, first character sheet (old ID 5961, before the reset)",
 "char": "veinripper",
 "created": 1796300000000,
 "crop": {
@@ -4563,7 +4563,7 @@
 "y": 0.5
 },
 "drawn": "June 20, 2025",
-"main": true,
+"main": false,
 "updated": 1796300000000,
 "sheet": {
 "name": "Vein Ripper",
@@ -5212,5 +5212,139 @@
 "id": "a-tomb-game-players",
 "src": "drawings/tomb-game-players.webp",
 "thumb": "drawings/thumb/tomb-game-players.webp"
+},
+{
+"ar": 1.857,
+"caption": "Vein Ripper, new character sheet (ID 0123)",
+"char": "veinripper",
+"created": 1796500000000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.72,
+"y": 0.5
+},
+"drawn": "Dec 4, 2026",
+"main": true,
+"updated": 1796500000000,
+"sheet": {
+"name": "Vein Ripper",
+"id": "0123",
+"date": "Dec 4, 2026",
+"focus_x": 0.72,
+"abilities": [
+{
+"name": "The Vein Ripper",
+"text": "Scent: blood."
+},
+{
+"name": "Ripcord",
+"text": "Can tear beings' veins off without tearing flesh off."
+},
+{
+"name": "Spider Vein",
+"text": "Can make spider-like webs with the veins, pulling things towards him."
+},
+{
+"name": "Rupture",
+"text": "On direct contact, can send a small shockwave through the victim's veins."
+},
+{
+"name": "Veiny Puppeteer",
+"text": "If the veins pierce into enemies' limbs, he can take control of their body against their will."
+},
+{
+"name": "Vein Network",
+"text": "Injecting veins into the ground so they spread like tree roots that can bind enemies to the floor. Can also make it go through cables and walls too. Can also detect lifeforms through this and lets it track them."
+},
+{
+"name": "Dead Pulse",
+"text": "Can stop their own pulse temporarily, at max 5 minutes, faking their death."
+},
+{
+"name": "Overdrive",
+"text": "Forces everything in the body to pump tons of extra blood, increasing strength and speed (for a max sm…)."
+}
+],
+"info": [
+"His obsession with veins drove him insane. Now literally clawing it out of beings to use for its own, attaching them to its own body or using it for its ability."
+],
+"unclear": [
+"The name at the top is cut off (\"Vein Ri…\"), and the end of Overdrive is cut off."
+]
+},
+"id": "a-veinripper-sheet-2026",
+"src": "drawings/veinripper-sheet-2026.webp",
+"thumb": "drawings/thumb/veinripper-sheet-2026.webp"
+},
+{
+"ar": 1.781,
+"caption": "Folklore (ID 0101), with how it looks in folklore",
+"char": "flokelore",
+"created": 1796500000001,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Sept 13, 2024",
+"main": true,
+"updated": 1796500000001,
+"sheet": {
+"name": "Folklore",
+"id": "0101",
+"date": "Sept 13, 2024",
+"focus_x": 0.5,
+"abilities": [],
+"info": [
+"Small sketch: how it looks in folklore."
+],
+"unclear": []
+},
+"id": "a-flokelore-sheet",
+"src": "drawings/flokelore-sheet.webp",
+"thumb": "drawings/thumb/flokelore-sheet.webp"
+},
+{
+"ar": 1.986,
+"caption": "Folklore, concept and final",
+"char": "flokelore",
+"created": 1796500000002,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796500000002,
+"id": "a-flokelore-concept",
+"src": "drawings/flokelore-concept.webp",
+"thumb": "drawings/thumb/flokelore-concept.webp"
+},
+{
+"ar": 1.965,
+"caption": "Unnamed (ID 0141)",
+"char": "c0141",
+"created": 1796500000003,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Dec 14, 2024",
+"main": true,
+"updated": 1796500000003,
+"sheet": {
+"name": "Unnamed (0141)",
+"id": "0141",
+"date": "Dec 14, 2024",
+"focus_x": 0.5,
+"abilities": [],
+"info": [],
+"unclear": []
+},
+"id": "a-new0141-sheet",
+"src": "drawings/new0141-sheet.webp",
+"thumb": "drawings/thumb/new0141-sheet.webp"
 }
 ]
