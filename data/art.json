@@ -4804,5 +4804,413 @@
 "id": "a-blackbird-garden-rules",
 "src": "drawings/garden-of-sadness-rules.webp",
 "thumb": "drawings/thumb/garden-of-sadness-rules.webp"
+},
+{
+"ar": 2.165,
+"caption": "Burnace, character sheet (old ID 5963, before the reset)",
+"char": "furnace",
+"created": 1796400000000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.45,
+"y": 0.5
+},
+"drawn": "June 16, 2025",
+"main": true,
+"updated": 1796400000000,
+"sheet": {
+"name": "Burnace",
+"id": "5963",
+"date": "June 16, 2025",
+"focus_x": 0.45,
+"abilities": [
+{
+"name": "Blast Furnace",
+"text": "Can, from its chest, create a huge burst of fire that can blast through everything (in front of it). Skin: it does rip off flesh / skin."
+}
+],
+"info": [
+"Old ID 5963 is from before the universe reset; the ID now is 0132.",
+"After a fierce breakup it developed its powers. At first, being unable to control it, it killed 1278 people in the first week of having it. This did rip off all its skin.",
+"Old design (slightly changed) in the corner."
+],
+"unclear": [
+"The sheet spells the name Burnace; the game calls him Furnace."
+]
+},
+"id": "a-furnace-sheet",
+"src": "drawings/furnace-sheet.webp",
+"thumb": "drawings/thumb/furnace-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Rainbow Ripper, character sheet (old ID 5959, before the reset)",
+"char": "rainbowripper",
+"created": 1796400000001,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "June 25, 2025",
+"main": true,
+"updated": 1796400000001,
+"sheet": {
+"name": "Rainbow Ripper",
+"id": "5959",
+"date": "June 25, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Rainbow Machine",
+"text": "Gives the user the ability to steal colour out of people. Also gives them depression, which can't be cured and gets worse by the day. But it can also give people more colour, making them crazy, vibrant monsters."
+}
+],
+"info": [
+"Old ID 5959 is from before the universe reset; the ID now is 0114.",
+"Original ability: The Flaming Core.",
+"Uses a machine to fuel its lifespan while making monsters.",
+"Old 2022-ish design in the corner."
+],
+"unclear": []
+},
+"id": "a-rainbowripper-sheet",
+"src": "drawings/rainbowripper-sheet.webp",
+"thumb": "drawings/thumb/rainbowripper-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Xainbow, character sheet (old ID 5958, before the reset)",
+"char": "xainbow",
+"created": 1796400000002,
+"crop": {
+"bg": "#fafafa",
+"x": 0.3,
+"y": 0.5
+},
+"drawn": "June 29, 2025",
+"main": true,
+"updated": 1796400000002,
+"sheet": {
+"name": "Xainbow",
+"id": "5958",
+"date": "June 29, 2025",
+"focus_x": 0.3,
+"abilities": [],
+"info": [
+"Old ID 5958 is from before the universe reset; the ID now is 0121.",
+"The ID was first written as 5968, then changed to 5958.",
+"Old 2022-ish design in the corner."
+],
+"unclear": [
+"The abilities box on the sheet is empty."
+]
+},
+"id": "a-xainbow-sheet",
+"src": "drawings/xainbow-sheet.webp",
+"thumb": "drawings/thumb/xainbow-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Dollion, character sheet (old ID 5957, before the reset), with the Entity and the Doll",
+"char": "dollion",
+"created": 1796400000003,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "June 29, 2025",
+"main": true,
+"updated": 1796400000003,
+"sheet": {
+"name": "Dollion",
+"id": "5957",
+"date": "June 29, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Doll",
+"text": "Can create dolls from seeing someone, making it a voodoo doll. And if they die before the voodoo doll, the doll will (stop) existing. (He keeps all the dolls.)"
+}
+],
+"info": [
+"Old ID 5957 is from before the universe reset; the ID now is 0122.",
+"Has a rivalry with 5964 for killing 5965 (his brother).",
+"Sketches: the Entity (old ID 5956) and the Doll (old ID 5955).",
+"Old design in the corner."
+],
+"unclear": [
+"The name line on the sheet is blank; I matched it to Dollion. The rivalry IDs are hard to read."
+]
+},
+"id": "a-dollion-sheet",
+"src": "drawings/dollion-sheet.webp",
+"thumb": "drawings/thumb/dollion-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Kwikya, character sheet (old ID 5954, before the reset)",
+"char": "kuikya",
+"created": 1796400000004,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "June 30, 2025",
+"main": true,
+"updated": 1796400000004,
+"sheet": {
+"name": "Kwikya",
+"id": "5954",
+"date": "June 30, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Headslam",
+"text": "Sends shockwaves when its head hits anything."
+}
+],
+"info": [
+"Old ID 5954 is from before the universe reset; the ID now is 0136.",
+"Old design (2021) in the corner."
+],
+"unclear": [
+"The sheet spells it Kwikya; the game spells it Kuiyka."
+]
+},
+"id": "a-kuikya-sheet",
+"src": "drawings/kuikya-sheet.webp",
+"thumb": "drawings/thumb/kuikya-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Dog Hunter, sketch (old ID 5953, before the reset)",
+"char": "doghunter",
+"created": 1796400000005,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "July 2025",
+"main": true,
+"updated": 1796400000005,
+"sheet": {
+"name": "Dog Hunter",
+"id": "5953",
+"date": "July 2025",
+"focus_x": 0.5,
+"abilities": [],
+"info": [
+"Old ID 5953 is from before the universe reset; the ID now is 0135.",
+"The ID was first written as 5965, then changed to 5953."
+],
+"unclear": [
+"The date is hard to read."
+]
+},
+"id": "a-doghunter-sheet",
+"src": "drawings/doghunter-sheet.webp",
+"thumb": "drawings/thumb/doghunter-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Parda, character sheet (old ID 5951, before the reset)",
+"char": "parda",
+"created": 1796400000006,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "July 8, 2025",
+"main": true,
+"updated": 1796400000006,
+"sheet": {
+"name": "Parda",
+"id": "5951",
+"date": "July 8, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Parry",
+"text": "Can literally parry anything. Bullets / trucks, everything can be parried."
+}
+],
+"info": [
+"Old ID 5951 is from before the universe reset; the ID now is 0120.",
+"Info: ???",
+"Sketch: parrying a rock.",
+"Old design 2021/2022 in the corner."
+],
+"unclear": [
+"I read the name as Parda; it could be Panda."
+]
+},
+"id": "a-parda-sheet",
+"src": "drawings/parda-sheet.webp",
+"thumb": "drawings/thumb/parda-sheet.webp"
+},
+{
+"ar": 0.462,
+"caption": "Hush, sketch",
+"char": "hush",
+"created": 1796400000007,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": true,
+"updated": 1796400000007,
+"id": "a-hush-sketch",
+"src": "drawings/hush-sketch.webp",
+"thumb": "drawings/thumb/hush-sketch.webp"
+},
+{
+"ar": 2.165,
+"caption": "Luckster, character sheet (old ID 5934, before the reset)",
+"char": "luckster",
+"created": 1796400000008,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Jan 16, 2025",
+"main": true,
+"updated": 1796400000008,
+"sheet": {
+"name": "Luckster",
+"id": "5934",
+"date": "Jan 16, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Rabbit's Luck",
+"text": "Somehow always gets the way / stuff the user wants in a way: very random, yet effective."
+}
+],
+"info": [
+"Old ID 5934 is from before the universe reset; the ID now is 0108.",
+"Age 27. Height 6'3.",
+"Game won: Frostbite. Lost part of his cheek during Frostbite.",
+"Old design in the corner."
+],
+"unclear": []
+},
+"id": "a-luckster-sheet",
+"src": "drawings/luckster-sheet.webp",
+"thumb": "drawings/thumb/luckster-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Slinder, character sheet (old ID 5935, before the reset)",
+"char": "slinder",
+"created": 1796400000009,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Jan 15, 2025",
+"main": true,
+"updated": 1796400000009,
+"sheet": {
+"name": "Slinder",
+"id": "5935",
+"date": "Jan 15, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Bloodmaker",
+"text": "Create weapons / items from blood at will. Its own is the most powerful, but other people's blood can be used too."
+}
+],
+"info": [
+"Old ID 5935 is from before the universe reset; the ID now is 0107.",
+"Age 19. Height 5'7.",
+"Game won: Mimic Ball. 17 dead, 1 winner.",
+"Old design (2022) in the corner; weapon examples drawn."
+],
+"unclear": [
+"Nationality is not filled in."
+]
+},
+"id": "a-slinder-sheet",
+"src": "drawings/slinder-sheet.webp",
+"thumb": "drawings/thumb/slinder-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Iris, character sheet (old ID 5936, before the reset). Ability: Abs. Height 8'2, weight 202 kg, age ???. First world-like game with FAL-125 characters.",
+"char": "iris",
+"created": 1796400000010,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Jan 3, 2026",
+"main": false,
+"updated": 1796400000010,
+"id": "a-iris-5936-sheet",
+"src": "drawings/iris-5936-sheet.webp",
+"thumb": "drawings/thumb/iris-5936-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Tomb, character sheet (old ID 5937, before the reset)",
+"char": "tomb",
+"created": 1796400000011,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Dec 28, 2025",
+"main": true,
+"updated": 1796400000011,
+"sheet": {
+"name": "Tomb",
+"id": "5937",
+"date": "Dec 28, 2025",
+"focus_x": 0.5,
+"abilities": [
+{
+"name": "Black Gasoline",
+"text": "Causes the area to become slippery; causes tension to people in the area; a fire burns it all; causes 5937 to be immune to fire; if it takes longer than 100 seconds (in fights) it ignites automatically."
+}
+],
+"info": [
+"Old ID 5937 is from before the universe reset; the ID now is 0116.",
+"Height 6'1 (185 cm). Nationality: British. Age 17.",
+"Abused for years, he gained massive scars on his body. When he was 12 he gained an obsession with gasoline, and that led to him developing black gasoline and burning his family alive till it was just bone."
+],
+"unclear": []
+},
+"id": "a-tomb-sheet",
+"src": "drawings/tomb-sheet.webp",
+"thumb": "drawings/thumb/tomb-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Players of the game Tomb was in (Dec 2025)",
+"char": "tomb",
+"created": 1796400000012,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "Dec 2025",
+"main": false,
+"updated": 1796400000012,
+"id": "a-tomb-game-players",
+"src": "drawings/tomb-game-players.webp",
+"thumb": "drawings/thumb/tomb-game-players.webp"
 }
 ]
