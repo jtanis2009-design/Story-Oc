@@ -4644,40 +4644,6 @@
 },
 {
 "ar": 2.165,
-"caption": "Games Unnamed, players (version 2): his first idea is in here. He was a winner of an earlier game.",
-"char": "veinripper",
-"created": 1796300000003,
-"crop": {
-"bg": "#fafafa",
-"x": 0.5,
-"y": 0.5
-},
-"drawn": "",
-"main": false,
-"updated": 1796300000003,
-"id": "a-veinripper-unnamed-v2",
-"src": "drawings/unnamed-games-v2.webp",
-"thumb": "drawings/thumb/unnamed-games-v2.webp"
-},
-{
-"ar": 2.165,
-"caption": "Games Unnamed, players (version 1): the first idea is in here. A winner of an earlier game.",
-"char": "hemo",
-"created": 1796300000004,
-"crop": {
-"bg": "#fafafa",
-"x": 0.5,
-"y": 0.5
-},
-"drawn": "June 2025",
-"main": false,
-"updated": 1796300000004,
-"id": "a-hemo-unnamed-v1",
-"src": "drawings/unnamed-games-v1.webp",
-"thumb": "drawings/thumb/unnamed-games-v1.webp"
-},
-{
-"ar": 2.165,
 "caption": "Games Unnamed, players (version 2): the first idea is in here. A winner of an earlier game.",
 "char": "hemo",
 "created": 1796300000005,
@@ -4692,5 +4658,151 @@
 "id": "a-hemo-unnamed-v2",
 "src": "drawings/unnamed-games-v2.webp",
 "thumb": "drawings/thumb/unnamed-games-v2.webp"
+},
+{
+"ar": 2.165,
+"caption": "Blackbird, character sheet (old ID 5960, before the reset)",
+"char": "blackbird",
+"created": 1796310000000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.55,
+"y": 0.5
+},
+"drawn": "June 23, 2025",
+"main": true,
+"updated": 1796310000000,
+"sheet": {
+"name": "Blackbird",
+"id": "5960",
+"date": "June 23, 2025",
+"focus_x": 0.55,
+"abilities": [
+{
+"name": "Moss",
+"text": "Can control moss at will and create it out of thin air. Special moves: Moss Whip, Moss Infection, Moss Spray."
+}
+],
+"info": [
+"Old ID 5960 is from before the universe reset; its ID now is 0113.",
+"Not much is known about Blackbird. One thing that is known is that it grieves the lives of its alternate versions after seeing them. They were the closest thing it ever had to a friend. It's a friendly creature, but it desires friends like it.",
+"Made of the Garden of Sadness players: Player 5's eye, Player 10's bloodshot eye, Player 7's horns, Player 2 and 4's arm, Player 1's other arm, Player 8's fur and Player 9's fur (the dead alternate versions).",
+"Fun facts: it is 5.5 tall, it's 15 years old, it's depressed, and its favourite artist is Beabadoobee.",
+"\"I hate to see you again.\""
+],
+"unclear": [
+"The beak should be smaller (the sheet says it was accidentally made wide)."
+]
+},
+"id": "a-blackbird-sheet",
+"src": "drawings/blackbird-sheet.webp",
+"thumb": "drawings/thumb/blackbird-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Chaser, character sheet (old ID 5965, before the reset)",
+"char": "chaser",
+"created": 1796310000001,
+"crop": {
+"bg": "#fafafa",
+"x": 0.38,
+"y": 0.5
+},
+"drawn": "June 1, 2025",
+"main": true,
+"updated": 1796310000001,
+"sheet": {
+"name": "Chaser",
+"id": "5965",
+"date": "June 1, 2025",
+"focus_x": 0.38,
+"abilities": [
+{
+"name": "Speedrun",
+"text": "Can run at 150k mph. Can run through humans easily. Not being able to stop once running at 50k mph."
+}
+],
+"info": [
+"Old ID 5965 is from before the universe reset; his ID now is 0131.",
+"Age 27.",
+"It gets pissed off when challenged to a race.",
+"It got its powers from birth. As a child he went too fast, burning part of his face permanently and making him bald too.",
+"Signature item: Chaser's Slash."
+],
+"unclear": []
+},
+"id": "a-chaser-sheet",
+"src": "drawings/chaser-sheet.webp",
+"thumb": "drawings/thumb/chaser-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Unbreakable, character sheet (old ID 5966, before the reset)",
+"char": "unbreakable",
+"created": 1796310000002,
+"crop": {
+"bg": "#fafafa",
+"x": 0.45,
+"y": 0.5
+},
+"drawn": "May 30, 2025",
+"main": true,
+"updated": 1796310000002,
+"sheet": {
+"name": "Unbreakable",
+"id": "5966",
+"date": "May 30, 2025",
+"focus_x": 0.45,
+"abilities": [
+{
+"name": "Near Immortality",
+"text": "Can take bullets, rifles and rockets. Can only be killed by a nuke."
+}
+],
+"info": [
+"Old ID 5966 is from before the universe reset; the ID now is 0130.",
+"Status: confined. Age 41.",
+"FAL-125 logs 1. FAL-125 comments: \"If he turned evil and started killing, we have mostly no chance against it.\"",
+"Signature item: Black Star."
+],
+"unclear": []
+},
+"id": "a-unbreakable-sheet",
+"src": "drawings/unbreakable-sheet.webp",
+"thumb": "drawings/thumb/unbreakable-sheet.webp"
+},
+{
+"ar": 2.165,
+"caption": "Garden of Sadness: the 10 players, its alternate versions",
+"char": "blackbird",
+"created": 1796310000003,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "June 23, 2025",
+"main": false,
+"updated": 1796310000003,
+"id": "a-blackbird-garden-players",
+"src": "drawings/garden-of-sadness-players.webp",
+"thumb": "drawings/thumb/garden-of-sadness-players.webp"
+},
+{
+"ar": 2.165,
+"caption": "Garden of Sadness: the rules and what happened each hour",
+"char": "blackbird",
+"created": 1796310000004,
+"crop": {
+"bg": "#fafafa",
+"x": 0.5,
+"y": 0.5
+},
+"drawn": "",
+"main": false,
+"updated": 1796310000004,
+"id": "a-blackbird-garden-rules",
+"src": "drawings/garden-of-sadness-rules.webp",
+"thumb": "drawings/thumb/garden-of-sadness-rules.webp"
 }
 ]
