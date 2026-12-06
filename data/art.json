@@ -4589,7 +4589,7 @@
 },
 {
 "ar": 2.165,
-"caption": "Hemo (Phobia), character sheet (old ID 5964, before the reset)",
+"caption": "Hemo (Phobia), first character sheet (old ID 5964, before the reset)",
 "char": "hemo",
 "created": 1796300000001,
 "crop": {
@@ -4598,7 +4598,7 @@
 "y": 0.5
 },
 "drawn": "June 16, 2025",
-"main": true,
+"main": false,
 "updated": 1796300000001,
 "sheet": {
 "name": "Hemo (Phobia)",
@@ -5461,5 +5461,47 @@
 "id": "a-whiplash-sheet",
 "src": "drawings/whiplash-sheet.webp",
 "thumb": "drawings/thumb/whiplash-sheet.webp"
+},
+{
+"ar": 1.781,
+"caption": "Hemo (Phobia), new character sheet (ID 0125)",
+"char": "hemo",
+"created": 1796700000000,
+"crop": {
+"bg": "#ffffff",
+"x": 0.18,
+"y": 0.5
+},
+"drawn": "Dec 6, 2026",
+"main": true,
+"updated": 1796700000000,
+"sheet": {
+"name": "Hemo (Phobia)",
+"id": "0125",
+"date": "Dec 6, 2026",
+"focus_x": 0.18,
+"abilities": [
+{
+"name": "Blood Flow",
+"text": "He's able to control the blood in his body, for example shooting it out of himself, boosting strength in a part of his body, stuff like that."
+},
+{
+"name": "Tapping",
+"text": "He can control the blood of others, with the limit of having to touch them and needing multiple taps for full control. 1 tap = 10% control."
+}
+],
+"info": [
+"Phobia: fear of blood.",
+"Scent: blood / hospital.",
+"Raised as a butcher. Age ???",
+"Flies into a rage without his mask on. The middle of the mask is lined with actual demon teeth.",
+"His face is mangled.",
+"His weapon: a heavily modified sledgehammer he has on his back 24/7."
+],
+"unclear": []
+},
+"id": "a-hemo-sheet-2026",
+"src": "drawings/hemo-sheet-2026.webp",
+"thumb": "drawings/thumb/hemo-sheet-2026.webp"
 }
 ]

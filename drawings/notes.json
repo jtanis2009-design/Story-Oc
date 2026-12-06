@@ -525,18 +525,26 @@
 "hemo": {
 "sheet": {
 "name": "Hemo (Phobia)",
-"id": "5964",
-"date": "June 16, 2025",
-"focus_x": 0.4,
+"id": "0125",
+"date": "Dec 6, 2026",
+"focus_x": 0.18,
 "abilities": [
 {
 "name": "Blood Flow",
-"text": "A flow of deadly blood comes out of its body (a beam), and its power is increased by the amount of taps: 20 taps means 100% power, 1 tap = 5%. This only happens when he touches any part of its body."
+"text": "He's able to control the blood in his body, for example shooting it out of himself, boosting strength in a part of his body, stuff like that."
+},
+{
+"name": "Tapping",
+"text": "He can control the blood of others, with the limit of having to touch them and needing multiple taps for full control. 1 tap = 10% control."
 }
 ],
 "info": [
-"Old ID 5964 is from before the universe reset; his ID now is 0125.",
-"Phobia: fear of blood."
+"Phobia: fear of blood.",
+"Scent: blood / hospital.",
+"Raised as a butcher. Age ???",
+"Flies into a rage without his mask on. The middle of the mask is lined with actual demon teeth.",
+"His face is mangled.",
+"His weapon: a heavily modified sledgehammer he has on his back 24/7."
 ],
 "unclear": []
 }
