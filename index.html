@@ -788,7 +788,24 @@ function allChars() {
     book: { ability: u.ability || '', abilityPlus: u.abilityPlus || '', containment: u.containment || '', scent: u.scent || '', threat: u.threat || '', notes: u.notes || '', source: 'Mine' },
     created: u.created || u.updated || 0, raw: u
   }));
-  return canon.concat(mine);
+  return applyExtraSprites(canon.concat(mine));
+}
+/* sprites added by hand (data/sprites_extra.json): kept apart so game updates never overwrite them */
+function applyExtraSprites(list) {
+  const X = S.extraSprites || {};
+  return list.map(c => {
+    const x = X[c.key]; if (!x) return c;
+    const o = Object.assign({}, c);
+    if (x.sprite) {
+      if (x.version) {
+        const v = (o.versions && o.versions.length ? o.versions : (o.sprite ? [{ label: 'V1', note: 'before', src: o.sprite }] : [])).map(e => Object.assign({}, e, { label: e.label.replace(' (now)', '') }));
+        o.versions = v.concat([{ label: x.version.label + ' (now)', note: x.version.note, src: x.sprite }]);
+      }
+      o.sprite = x.sprite;
+    }
+    if (x.gallery && x.gallery.length) o.gallery = (o.gallery || []).filter(g => !x.gallery.some(n => n.label === g.label && g.kind === 'pose')).concat(x.gallery);
+    return o;
+  });
 }
 function nextFreeId() { let m = 0; for (const c of allChars()) { const n = parseInt(c.id, 10); if (n > m) m = n; } return String(m + 1).padStart(4, '0'); }
 function charLine(c) {
@@ -1612,6 +1629,7 @@ async function start() {
     S.canon = await r.json();
     try { S.staticArt = await (await fetch('data/art.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticArt = []; }
     try { S.staticChars = await (await fetch('data/chars.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticChars = []; }
+    try { S.extraSprites = await (await fetch('data/sprites_extra.json', { cache: 'no-cache' })).json(); } catch (e) { S.extraSprites = {}; }
   } catch (e) { $('#cards').innerHTML = '<div class="empty">Could not load the built-in files. Reload the page.</div>'; }
   await Promise.all([Store.init(), AI.init()]);
   S.ready = true;

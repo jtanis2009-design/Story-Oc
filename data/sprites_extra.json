@@ -1,0 +1,13 @@
+{
+"c0140": {"sprite": "sprites/extra/c0140.webp", "gallery": [
+ {"label": "Attack pose", "kind": "pose", "src": "sprites/extra/c0140_atk.webp"},
+ {"label": "Knocked out", "kind": "pose", "src": "sprites/extra/c0140_ko.webp"}]},
+"c0141": {"sprite": "sprites/extra/c0141.webp", "gallery": []},
+"hole": {"sprite": "sprites/extra/hole_v3.webp", "version": {"label": "V3", "note": "new main sprite (Dec 2026)"}, "gallery": [
+ {"label": "Attack pose", "kind": "pose", "src": "sprites/extra/hole_atk.webp"},
+ {"label": "Knocked out", "kind": "pose", "src": "sprites/extra/hole_ko.webp"},
+ {"label": "Devil Form: attack", "kind": "pose", "src": "sprites/extra/hole_devil_atk.webp"},
+ {"label": "Devil Form: knocked out", "kind": "pose", "src": "sprites/extra/hole_devil_ko.webp"},
+ {"label": "Devil Form: attack (2)", "kind": "pose", "src": "sprites/extra/hole_devil_atk2.webp"},
+ {"label": "Devil Form: knocked out (2)", "kind": "pose", "src": "sprites/extra/hole_devil_ko2.webp"}]}
+}
