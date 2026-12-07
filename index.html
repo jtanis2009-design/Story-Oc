@@ -803,7 +803,7 @@ function applyExtraSprites(list) {
       }
       o.sprite = x.sprite;
     }
-    if (x.gallery && x.gallery.length) o.gallery = (o.gallery || []).filter(g => !x.gallery.some(n => n.label === g.label && g.kind === 'pose')).concat(x.gallery);
+    if (x.gallery && x.gallery.length) o.gallery = (o.gallery || []).filter(g => !x.gallery.some(n => n.label === g.label && n.kind === g.kind)).concat(x.gallery);
     return o;
   });
 }
