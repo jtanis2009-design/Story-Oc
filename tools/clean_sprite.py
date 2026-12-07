@@ -43,9 +43,9 @@ def clean(im, pockets=False):
         for i,s in enumerate(sz,1):
             if s>=25: bg|=(lab==i)
     # light fringe left by JPEG next to the background
-    for _ in range(3):
+    for _ in range(5):
         nb=np.zeros_like(bg); nb[1:]|=bg[:-1]; nb[:-1]|=bg[1:]; nb[:,1:]|=bg[:,:-1]; nb[:,:-1]|=bg[:,1:]
-        bg|=nb&bgmask(a,175,45)
+        bg|=nb&bgmask(a,105,45)
     a[bg]=(0,0,0,0)
     # drop tiny light specks floating in the background
     op=a[...,3]>0; lab,sz=comps(op)

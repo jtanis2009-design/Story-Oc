@@ -249,7 +249,7 @@
 },
 {
 "ar": 1.857,
-"caption": "ID 0140, first drawing",
+"caption": "Mother Mushroom (ID 0140), first drawing",
 "char": "c0140",
 "created": 1796230003000,
 "crop": {
@@ -265,9 +265,9 @@
 "focus_x": 0.22,
 "id": "0140",
 "info": [
-"The name and ability lines on the sheet are still empty."
+"The ability lines on the sheet are still empty."
 ],
-"name": "",
+"name": "Mother Mushroom",
 "unclear": []
 },
 "updated": 1796230003000,
@@ -5319,7 +5319,7 @@
 },
 {
 "ar": 1.965,
-"caption": "Unnamed (ID 0141)",
+"caption": "Notoner (ID 0141)",
 "char": "c0141",
 "created": 1796500000003,
 "crop": {
@@ -5331,7 +5331,7 @@
 "main": true,
 "updated": 1796500000003,
 "sheet": {
-"name": "Unnamed (0141)",
+"name": "Notoner",
 "id": "0141",
 "date": "Dec 14, 2024",
 "focus_x": 0.5,

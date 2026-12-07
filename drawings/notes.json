@@ -447,13 +447,13 @@
 },
 "c0140": {
 "sheet": {
-"name": "",
+"name": "Mother Mushroom",
 "id": "0140",
 "date": "",
 "focus_x": 0.22,
 "abilities": [],
 "info": [
-"The name and ability lines on the sheet are still empty."
+"The ability lines on the sheet are still empty."
 ],
 "unclear": []
 }
@@ -838,7 +838,7 @@
 },
 "c0141": {
 "sheet": {
-"name": "Unnamed (0141)",
+"name": "Notoner",
 "id": "0141",
 "date": "Dec 14, 2024",
 "focus_x": 0.5,
