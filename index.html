@@ -1587,132 +1587,164 @@ Scores are whole numbers from 1 to 10. Be strict: 5 is average.${kind === 'main'
   try {
     const { data, sources } = await AI.run({ prompt, images: imgs, search: $('#rv-search').checked, onStatus: status, signal: ctl.signal });
     if (data && typeof data === 'object') data.kind = kind;
-    const rec = await save('reviews', { id: uid('r'), created: Date.now(), name: data.name || name || (ex && ex.name) || 'Unnamed', review: data, sources, existing: exKey || '', kind });
+    let image = '';
+    if (rvImages[0]) { try { image = await shrinkToDataUrl(rvImages[0].file); } catch (e) {} }
+    const rec = await save('reviews', { id: uid('r'), created: Date.now(), name: data.name || name || (ex && ex.name) || 'Unnamed', review: data, sources, existing: exKey || '', kind, notes, image });
     showReview(rec); renderHistories();
   } catch (e) { failed(out, e); }
   finally { $('#rv-go').disabled = false; }
 }
 function showReview(rec) {
   const out = $('#rv-out');
-  rec.expansions = rec.expansions || [];
   const ex = rec.existing ? allChars().find(c => c.key === rec.existing) : null;
-  out.innerHTML = reviewHtml(rec.review, rec.sources) + `<div class="row">${ex && !ex.mine ? '' : `<button class="btn primary" type="button" id="rvSave">${ex ? 'Attach to ' + esc(ex.name) + "'s file" : 'Save as a new character file'}</button>`}<button class="btn" type="button" id="rvAbil">Ability ideas for this character</button></div>` + expandPanelHtml(rec);
-  wireExpand(rec);
-  const sv = $('#rvSave');
-  if (sv) sv.onclick = async () => {
-    const r = rec.review, f = r.file || {};
-    const kept = keptExpansionText(rec);
-    if (ex && ex.mine) { await save('chars', Object.assign({}, ex.raw, { review: r }, kept ? { notes: (ex.raw.notes ? ex.raw.notes + '\n\n' : '') + kept } : {}), 'Review attached'); location.hash = '#file-' + ex.key; return; }
-    let image = '';
-    if (rvImages[0]) { try { image = await shrinkToDataUrl(rvImages[0].file); } catch (e) {} }
-    window.__prefill = { name: r.name || $('#rv-name').value, role: f.role, type: f.type, title: f.title, ability: f.ability, abilityPlus: f.ability_plus, containment: f.containment, threat: f.threat, scent: f.scent, desc: $('#rv-notes').value + (r.place && r.place.story_role ? (Array.isArray(r.place.slow_links) ? '\n\nTheir story: ' : '\n\nWhere they fit: ') + r.place.where + '. ' + r.place.story_role : ''), image, review: r, notes: kept };
-    location.hash = '#new';
-  };
+  if (!rec.draft) rec.draft = newDraft(rec, ex);
+  out.innerHTML = reviewHtml(rec.review, rec.sources) + `<div class="row"><button class="btn" type="button" id="rvAbil">Ability ideas for this character</button></div>` + draftPanelHtml(rec, ex);
+  wireDraft(rec, ex);
   $('#rvAbil').onclick = () => { $('#ab-theme').value = (rec.review.name || '') + ': ' + (rec.review.first_impression || ''); if (ex) $('#ab-char').value = ex.key; location.hash = '#abilities'; };
 }
 
-/* ---------- expand a reviewed concept ---------- */
-let exImages = [];
+/* ---------- working file: change and expand a reviewed concept, then add it to the record ---------- */
+const DRAFT_FIELDS = [['name', 'Name'], ['cid', 'File number'], ['title', 'Title'], ['role', 'Role'], ['type', 'Type'], ['containment', 'Containment'], ['threat', 'Threat'], ['scent', 'Scent'], ['ability', 'Ability'], ['abilityPlus', 'Ability+'], ['desc', 'Description and lore'], ['notes', 'Notes']];
+const DRAFT_LONG = { ability: 3, abilityPlus: 2, desc: 10, notes: 4 };
 const EXPAND_FOCUS = ['Backstory and origin', 'Personality and behaviour', 'Ability in detail', 'Appearance and design', 'Encounters and Fal-125 records', 'Rivals and relationships', 'Weaknesses and limits', 'Their world or setting'];
-function expansionHtml(x) {
-  const d = x.data || {};
-  return `<div class="panel report exp" data-exp="${esc(x.id)}">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h3>Expanded: ${esc((x.focus || []).join(', ') || 'whole concept')}</h3><span class="note">${when(x.created)}</span></div>
-    ${x.ask ? `<p class="note">You asked: ${esc(x.ask)}</p>` : ''}
-    ${x.pics && x.pics.length ? `<div class="thumbs" style="justify-content:flex-start;margin:6px 0 10px">${x.pics.map((u, i) => `<figure><img src="${esc(u)}" alt="Picture ${i + 1} used for this expansion"></figure>`).join('')}</div>` : ''}
-    ${d.summary ? `<p>${esc(d.summary)}</p>` : ''}
-    ${(d.sections || []).map((sec, i) => `<div class="exp-sec"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:10px 0 4px">${esc(sec.title)} <span class="guess">Suggestion</span></h3><label class="check" style="margin:0"><input type="checkbox" data-keep="${esc(x.id)}:${i}" ${(x.kept || []).includes(i) ? 'checked' : ''}> <span>Keep</span></label></div><p class="pre">${esc(sec.text)}</p></div>`).join('')}
-    ${d.questions && d.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>${list(d.questions)}` : ''}
-    ${d.next && d.next.length ? `<h3 style="margin-top:10px">Could expand next</h3>${list(d.next)}` : ''}
-    <div class="row"><button class="btn small danger" type="button" data-expdel="${esc(x.id)}">Delete this expansion</button></div>
-  </div>`;
+let exImages = [];
+function newDraft(rec, ex) {
+  const r = rec.review || {}, f = r.file || {}, p = r.place || {};
+  if (ex && ex.mine) { const u = ex.raw; return { name: u.name || '', cid: u.cid || '', title: u.title || '', role: u.role || '', type: u.type || '', containment: u.containment || '', threat: u.threat || '', scent: u.scent || '', ability: u.ability || '', abilityPlus: u.abilityPlus || '', desc: u.desc || '', notes: u.notes || '', image: u.image || '' }; }
+  const story = [rec.notes || '', p.story_role ? (r.kind === 'known' ? 'Where they are: ' : Array.isArray(p.slow_links) ? 'Their story: ' : 'Where they fit: ') + [p.where, p.why, p.story_role].filter(Boolean).join('. ') : ''].filter(Boolean).join('\n\n');
+  const kept = [];
+  (rec.expansions || []).forEach(x => (x.kept || []).forEach(i => { const s = x.data && x.data.sections && x.data.sections[i]; if (s) kept.push(s.title + ':\n' + s.text); }));
+  return { name: r.name || rec.name || '', cid: nextFreeId(), title: f.title || '', role: f.role || '', type: f.type || '', containment: f.containment || '', threat: f.threat || '', scent: f.scent || '', ability: f.ability || '', abilityPlus: f.ability_plus || '', desc: story + (kept.length ? '\n\n' + kept.join('\n\n') : ''), notes: '', image: rec.image || '' };
 }
-function expandPanelHtml(rec) {
-  return `<div class="panel report" id="rvExpand" style="margin-top:18px">
-    <div class="eyebrow">Next step</div><h2>Expand on this concept</h2>
-    <p class="note">Pick what to build out, or write what you want. Claude builds on your notes and this review. Everything it adds is a suggestion: tick "Keep" on the parts you like, and only those go into the file when you save it.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0">${EXPAND_FOCUS.map(f => `<label class="check" style="margin:0"><input type="checkbox" data-focus="${esc(f)}"> <span>${esc(f)}</span></label>`).join('')}</div>
+function draftFieldsHtml(d) {
+  return DRAFT_FIELDS.map(([k, l]) => DRAFT_LONG[k]
+    ? `<label class="field" style="grid-column:1/-1"><span>${l}</span><textarea data-df="${k}" rows="${DRAFT_LONG[k]}">${esc(d[k] || '')}</textarea></label>`
+    : `<label class="field"><span>${l}</span><input type="text" data-df="${k}" value="${esc(d[k] || '')}"></label>`).join('');
+}
+function draftPanelHtml(rec, ex) {
+  const d = rec.draft;
+  const canSave = !(ex && !ex.mine);
+  const saved = rec.savedAs && allChars().some(c => c.key === rec.savedAs);
+  return `<div class="panel report" id="rvDraft" style="margin-top:18px">
+    <div class="eyebrow">Next step</div><h2>Work on the file</h2>
+    <p class="note">This is the character's file as it stands now. Change anything by typing in the boxes, or tell Claude what to change or add and it rewrites the file for you. Nothing goes into the record until you press the button at the bottom.</p>
+    <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div style="flex:0 0 auto"><div class="thumbs" id="df-pic" style="justify-content:flex-start;margin:0">${d.image ? `<figure><img src="${esc(d.image)}" alt="File picture" style="width:120px;height:120px"></figure>` : '<span class="note">No picture yet.</span>'}</div>
+        <button class="btn small" type="button" id="df-picbtn" style="margin-top:6px">${d.image ? 'Change picture' : 'Add picture'}</button><input type="file" id="df-picfile" accept="image/*" hidden></div>
+      <div class="grid2" id="df-fields" style="flex:1 1 420px;min-width:0">${draftFieldsHtml(d)}</div>
+    </div>
+    <h3 style="margin-top:18px">Tell Claude what to change or add</h3>
+    <label class="field"><span>Your instructions</span><textarea id="ex-ask" rows="3" placeholder="e.g. Change the ability: it does not copy shadows, it eats them. Make the threat Extreme. Write the first failed capture into the lore."></textarea></label>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 10px"><span class="note" style="width:100%">Or pick parts to expand:</span>${EXPAND_FOCUS.map(f => `<label class="check" style="margin:0"><input type="checkbox" data-focus="${esc(f)}"> <span>${esc(f)}</span></label>`).join('')}</div>
     <div class="field"><span>Pictures (optional, up to 4)</span>
       <div class="drop" id="ex-drop" tabindex="0">Drop new drawings, sketch pages or references here, or click to choose<input type="file" id="ex-file" accept="image/*" multiple hidden></div>
       <div class="thumbs" id="ex-thumbs"></div>
     </div>
-    <label class="field"><span>What do you want to expand? (optional)</span><textarea id="ex-ask" rows="3" placeholder="e.g. How did Fal-125 first find out about them? What happened at the failed capture?"></textarea></label>
-    <label class="field"><span>Your own ideas to keep (optional)</span><textarea id="ex-mine" rows="2" placeholder="Anything you already decided that Claude must follow."></textarea></label>
-    <div class="row"><button class="btn primary" type="button" id="ex-go">Expand</button></div>
+    <div class="row"><button class="btn primary" type="button" id="ex-go">Make the changes</button><button class="btn" type="button" id="df-undo" ${rec.draftHistory && rec.draftHistory.length ? '' : 'disabled'}>Undo last change</button></div>
     <div id="ex-out"></div>
-    <div id="ex-list" class="stack" style="margin-top:12px">${rec.expansions.slice().reverse().map(expansionHtml).join('')}</div>
+    <div id="df-log"></div>
+    <div class="panel" style="margin-top:18px;border-color:var(--stamp)">
+      ${canSave ? `<p class="note" style="margin-top:0">${saved ? 'This file is in the record. Press again to write your latest changes into it.' : 'Happy with it? This adds the file to the archive for good, with the review attached.'}</p>
+      <button class="btn primary" type="button" id="df-save">${ex && ex.mine ? 'Update ' + esc(ex.name) + "'s file in the record" : saved ? 'Update the file in the record' : 'Add this file to the record'}</button>`
+      : `<p class="note" style="margin:0">${esc(ex.name)} is a file from your game, so it cannot be overwritten from here. Copy what you want from the boxes above.</p>`}
+    </div>
   </div>`;
 }
-function keptExpansionText(rec) {
-  const parts = [];
-  (rec.expansions || []).forEach(x => (x.kept || []).forEach(i => { const sec = x.data && x.data.sections && x.data.sections[i]; if (sec) parts.push(sec.title + ':\n' + sec.text); }));
-  return parts.length ? 'Expanded concept (kept from Claude suggestions):\n\n' + parts.join('\n\n') : '';
+function draftLogHtml(rec) {
+  const L = rec.draftLog || [];
+  if (!L.length) return '';
+  const x = L[L.length - 1];
+  return `<div class="panel report" style="margin-top:12px"><h3>Last change</h3>${x.ask ? `<p class="note">You asked: ${esc(x.ask)}</p>` : ''}
+    ${x.pics && x.pics.length ? `<div class="thumbs" style="justify-content:flex-start;margin:6px 0 10px">${x.pics.map((u, i) => `<figure><img src="${esc(u)}" alt="Picture ${i + 1} used for this change"></figure>`).join('')}</div>` : ''}
+    ${list(x.changes)}${x.questions && x.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>${list(x.questions)}` : ''}</div>`;
 }
-function wireExpand(rec) {
-  const box = $('#rvExpand'); if (!box) return;
+function wireDraft(rec, ex) {
+  const box = $('#rvDraft'); if (!box) return;
+  const store = () => save('reviews', rec).catch(() => {});
+  const readFields = () => { $$('[data-df]', box).forEach(i => { rec.draft[i.dataset.df] = i.value; }); };
+  const redrawFields = () => { $('#df-fields').innerHTML = draftFieldsHtml(rec.draft); wireFields(); $('#df-undo').disabled = !(rec.draftHistory && rec.draftHistory.length); $('#df-log').innerHTML = draftLogHtml(rec); };
+  function wireFields() { $$('[data-df]', box).forEach(i => { i.onchange = () => { rec.draft[i.dataset.df] = i.value; store(); }; }); }
+  wireFields(); $('#df-log').innerHTML = draftLogHtml(rec);
+  const drawPic = () => { $('#df-pic').innerHTML = rec.draft.image ? `<figure><img src="${esc(rec.draft.image)}" alt="File picture" style="width:120px;height:120px"></figure>` : '<span class="note">No picture yet.</span>'; $('#df-picbtn').textContent = rec.draft.image ? 'Change picture' : 'Add picture'; };
+  $('#df-picbtn').onclick = () => $('#df-picfile').click();
+  $('#df-picfile').onchange = async () => { const f = $('#df-picfile').files[0]; $('#df-picfile').value = ''; if (!f) return; try { rec.draft.image = await shrinkToDataUrl(f); drawPic(); store(); } catch (e) { toast('That picture could not be read.'); } };
+
   exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = [];
   const drawThumbs = () => {
     $('#ex-thumbs').innerHTML = exImages.map((f, i) => `<figure><img src="${esc(f.url)}" alt="Picture ${i + 1}"><button type="button" data-exrm="${i}" aria-label="Remove picture">×</button></figure>`).join('');
     $$('#ex-thumbs [data-exrm]').forEach(b => b.onclick = () => { URL.revokeObjectURL(exImages[+b.dataset.exrm].url); exImages.splice(+b.dataset.exrm, 1); drawThumbs(); });
   };
   wireDrop($('#ex-drop'), $('#ex-file'), files => { for (const f of files) if (exImages.length < 4 && /^image\//.test(f.type)) exImages.push({ file: f, url: URL.createObjectURL(f) }); drawThumbs(); });
-  const redraw = () => { $('#ex-list').innerHTML = rec.expansions.slice().reverse().map(expansionHtml).join(''); wireItems(); };
-  function wireItems() {
-    $$('[data-keep]', box).forEach(c => c.onchange = async () => {
-      const [id, i] = c.dataset.keep.split(':'); const x = rec.expansions.find(e => e.id === id); if (!x) return;
-      x.kept = (x.kept || []).filter(k => k !== +i); if (c.checked) x.kept.push(+i);
-      try { await save('reviews', rec); } catch (e) {}
-    });
-    $$('[data-expdel]', box).forEach(b => b.onclick = async () => {
-      if (!confirm('Delete this expansion?')) return;
-      rec.expansions = rec.expansions.filter(e => e.id !== b.dataset.expdel);
-      try { await save('reviews', rec, 'Expansion deleted'); } catch (e) {}
-      redraw();
-    });
-  }
-  wireItems();
+
+  $('#df-undo').onclick = () => { if (!rec.draftHistory || !rec.draftHistory.length) return; rec.draft = rec.draftHistory.pop(); (rec.draftLog || []).pop(); redrawFields(); drawPic(); store(); toast('Last change undone'); };
+
   $('#ex-go').onclick = async () => {
+    readFields();
     const focus = $$('[data-focus]', box).filter(c => c.checked).map(c => c.dataset.focus);
-    const ask = $('#ex-ask').value.trim(), mine = $('#ex-mine').value.trim();
+    const ask = $('#ex-ask').value.trim();
+    const imgs = exImages.map(f => f.file);
+    if (!ask && !focus.length && !imgs.length) { toast('Write what to change, pick a part to expand, or add a picture.'); return; }
     const out = $('#ex-out'); const ctl = new AbortController(); const status = working(out, ctl); $('#ex-go').disabled = true;
     const r = rec.review || {};
-    const imgs = exImages.map(f => f.file);
     const kindText = r.kind === 'known' ? 'an UNCONTAINED ENTITY: Fal-125 knows about them and keeps a file, but does not hold them'
       : r.kind === 'oneoff' ? 'a ONE-OFF character (rival, enemy or side story) with their own story, who may connect to Fal-125 slowly or never'
       : r.kind === 'main' ? 'part of the main FAL-125 story' : 'not decided yet (one-off or main story)';
-    const earlier = rec.expansions.map(x => `- ${(x.focus || []).join(', ') || 'whole concept'}${x.ask ? ' (' + x.ask + ')' : ''}: ` + ((x.data && x.data.sections) || []).map((sec, i) => `${sec.title}${(x.kept || []).includes(i) ? ' [KEPT by the author]' : ''}: ${sec.text}`).join(' | ')).join('\n');
+    const cur = Object.fromEntries(DRAFT_FIELDS.map(([k]) => [k, rec.draft[k] || '']));
     const prompt = `${digest()}
 
 === TASK ===
-Expand on a character concept the author already had reviewed. Build the concept out in more depth.
+You are editing the author's working file for a character, together with the author. Apply what the author asks and give back the WHOLE updated file.
 The character is ${kindText}.
-The review (JSON): ${JSON.stringify({ name: r.name, first_impression: r.first_impression, strengths: r.strengths, problems: r.problems, place: r.place, file: r.file, ideas: r.ideas, questions: r.questions })}
-Author's original notes: ${$('#rv-notes').value.trim() || '(see the review)'}
-${earlier ? 'Earlier expansions (build on them, do not repeat them; parts marked KEPT are accepted by the author and count as decided):\n' + earlier : ''}
-What to expand: ${focus.length ? focus.join(', ') : 'whatever would help the concept most'}
-${ask ? 'The author asks: ' + ask : ''}
-${mine ? 'The author has already decided this, follow it exactly: ' + mine : ''}
-${imgs.length ? imgs.length + ' new picture(s) are attached for this expansion (new drawings, sketch pages or references from the author). Look at them closely and build on what they show: design details, poses, scenes, written notes. Read any handwriting carefully; if a word is unclear, ask about it in "questions" instead of guessing. What the author drew counts as decided.' : ''}
+The review they got earlier (for context only): ${JSON.stringify({ first_impression: r.first_impression, strengths: r.strengths, problems: r.problems, ideas: r.ideas })}
+The file as it is now (JSON): ${JSON.stringify(cur)}
+${ask ? 'The author asks for these changes: ' + ask : ''}
+${focus.length ? 'Also expand these parts of the file: ' + focus.join(', ') : ''}
+${imgs.length ? imgs.length + ' new picture(s) are attached (new drawings, sketch pages or references from the author). Build on what they show: design, poses, scenes, written notes. Read any handwriting carefully; if a word is unclear, ask about it in "questions" instead of guessing. What the author drew counts as decided.' : ''}
 Rules for this task:
-- Stay true to the author's notes, drawings and canon. Do not change what they decided. Fill gaps, do not replace.
-- Be concrete: real details, events, places, how the ability works step by step, what they want and fear. No vague filler.
-- Being new, a one-off or uncontained is never a problem. Do not force ties to the existing cast; mention a tie only if it really helps.
-- For "Encounters and Fal-125 records" you may write short in-universe file entries (sightings, incident notes, a failed capture) in a dry report style.
-- 3 to 6 sections, each one focused. Keep each section under about 150 words.
+- The author's instructions win, even over the review, earlier suggestions and anything already in the file. If they say change, remove or replace something, do exactly that, fully, everywhere in the file it appears.
+- Do not change fields the author did not ask about, unless they must change to stay consistent; list every such change in "changes".
+- When expanding, write into the fitting fields: story, backstory, encounters and records go in "desc" (use short headed paragraphs), ability details in "ability" and "abilityPlus", design and other notes in "notes". Be concrete, no vague filler.
+- Being new, a one-off or uncontained is never a problem. Do not force ties to the existing cast.
+- Keep "cid" as it is unless the author asks to change it.
+- Plain, simple English.
 
 Answer with this JSON shape:
-{"summary":"1-2 sentences on what you added","sections":[{"title":"","text":""}],"questions":["things only the author can decide"],"next":["2-4 ideas for what to expand next"]}`;
+{"file":{${DRAFT_FIELDS.map(([k]) => `"${k}":""`).join(',')}},"changes":["short list of what you changed"],"questions":["only things the author must decide"]}`;
     try {
       const { data } = await AI.run({ prompt, images: imgs, search: false, onStatus: status, signal: ctl.signal });
+      const nf = (data && data.file) || {};
+      rec.draftHistory = (rec.draftHistory || []).concat([Object.assign({}, rec.draft)]).slice(-10);
+      DRAFT_FIELDS.forEach(([k]) => { if (typeof nf[k] === 'string') rec.draft[k] = nf[k]; });
       const pics = [];
       for (const f of imgs) { try { pics.push(await shrinkToDataUrl(f, 200)); } catch (e) {} }
-      rec.expansions.push({ id: uid('x'), created: Date.now(), focus, ask, data, kept: [], pics });
-      try { await save('reviews', rec, 'Expansion saved'); } catch (e) {}
-      out.innerHTML = ''; $('#ex-ask').value = ''; exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = []; drawThumbs(); $$('[data-focus]', box).forEach(c => { c.checked = false; });
-      redraw();
-      const first = $('#ex-list .exp'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!rec.draft.image && imgs[0]) { try { rec.draft.image = await shrinkToDataUrl(imgs[0]); drawPic(); } catch (e) {} }
+      rec.draftLog = (rec.draftLog || []).concat([{ created: Date.now(), ask: ask || focus.join(', '), changes: data.changes || [], questions: data.questions || [], pics }]).slice(-10);
+      await save('reviews', rec, 'File updated').catch(() => {});
+      out.innerHTML = ''; $('#ex-ask').value = ''; $$('[data-focus]', box).forEach(c => { c.checked = false; });
+      exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = []; drawThumbs();
+      redrawFields();
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) { failed(out, e); }
     finally { $('#ex-go').disabled = false; }
+  };
+
+  const sv = $('#df-save');
+  if (sv) sv.onclick = async () => {
+    readFields();
+    const d = rec.draft;
+    if (!d.name.trim()) { toast('Give the file a name first.'); return; }
+    const target = ex && ex.mine ? ex.raw : (rec.savedAs ? (S.user.chars.find(c => c.id === rec.savedAs) || (S.staticChars || []).find(c => c.id === rec.savedAs)) : null);
+    if (target && !confirm('Write these changes into ' + (target.name || 'the file') + ' in the record?')) return;
+    const doc = Object.assign({}, target || { id: uid('c'), created: Date.now(), color: '' });
+    ['name', 'cid', 'title', 'role', 'type', 'containment', 'threat', 'scent', 'ability', 'abilityPlus', 'desc', 'notes'].forEach(k => { doc[k] = (d[k] || '').trim(); });
+    doc.image = d.image || doc.image || '';
+    doc.review = rec.review; doc.updated = Date.now();
+    sv.disabled = true;
+    try {
+      await save('chars', doc, target ? 'File updated in the record' : 'File added to the record');
+      rec.savedAs = doc.id; await save('reviews', rec).catch(() => {});
+      location.hash = '#file-' + doc.id;
+    } catch (e) { sv.disabled = false; }
   };
 }
 
