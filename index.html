@@ -1659,7 +1659,7 @@ function draftLogHtml(rec) {
     ${list(x.changes)}${x.questions && x.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>
     <p class="note">Answer the ones you want (leave the rest empty), then send. Claude works your answers into the file.</p>
     ${x.questions.map((q, i) => `<label class="field"><span style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">${esc(q)}</span><textarea data-qa="${i}" rows="2" placeholder="Your answer"></textarea></label>`).join('')}
-    <div class="row"><button class="btn primary" type="button" id="df-answer">Send answers</button></div>` : ''}</div>`;
+    <div class="row"><button class="btn primary" type="button" id="df-answer">Send answers</button></div><div id="qa-out"></div>` : ''}</div>`;
 }
 function wireDraft(rec, ex) {
   const box = $('#rvDraft'); if (!box) return;
@@ -1674,8 +1674,8 @@ function wireDraft(rec, ex) {
       const qa = $$('[data-qa]', box).map(t => [last.questions[+t.dataset.qa], t.value.trim()]).filter(([q, a]) => q && a);
       if (!qa.length) { toast('Write at least one answer first.'); return; }
       const extra = $('#ex-ask').value.trim();
-      $('#ex-ask').value = 'My answers to your questions (these are decided, work them into the file where they fit):\n' + qa.map(([q, a]) => 'Q: ' + q + '\nA: ' + a).join('\n') + (extra ? '\n\nAlso: ' + extra : '');
-      $('#ex-go').click();
+      const ask = 'My answers to your questions (these are decided, work them into the file where they fit):\n' + qa.map(([q, a]) => 'Q: ' + q + '\nA: ' + a).join('\n') + (extra ? '\n\nAlso: ' + extra : '');
+      runChange($('#qa-out'), btn, ask);
     };
   }
   $('#df-log').innerHTML = draftLogHtml(rec); wireFields();
@@ -1690,15 +1690,17 @@ function wireDraft(rec, ex) {
   };
   wireDrop($('#ex-drop'), $('#ex-file'), files => { for (const f of files) if (exImages.length < 4 && /^image\//.test(f.type)) exImages.push({ file: f, url: URL.createObjectURL(f) }); drawThumbs(); });
 
-  $('#df-undo').onclick = () => { if (!rec.draftHistory || !rec.draftHistory.length) return; rec.draft = rec.draftHistory.pop(); (rec.draftLog || []).pop(); redrawFields(); drawPic(); store(); toast('Last change undone'); };
+  $('#df-undo').onclick = () => { if (!rec.draftHistory || !rec.draftHistory.length) return; const img = rec.draft.image; rec.draft = rec.draftHistory.pop(); if (!rec.draft.image) rec.draft.image = img; (rec.draftLog || []).pop(); redrawFields(); drawPic(); store(); toast('Last change undone'); };
 
-  $('#ex-go').onclick = async () => {
+  $('#ex-go').onclick = () => runChange($('#ex-out'), $('#ex-go'));
+  async function runChange(out, btn, askOverride) {
     readFields();
     const focus = $$('[data-focus]', box).filter(c => c.checked).map(c => c.dataset.focus);
-    const ask = $('#ex-ask').value.trim();
+    const ask = askOverride || $('#ex-ask').value.trim();
     const imgs = exImages.map(f => f.file);
     if (!ask && !focus.length && !imgs.length) { toast('Write what to change, pick a part to expand, or add a picture.'); return; }
-    const out = $('#ex-out'); const ctl = new AbortController(); const status = working(out, ctl); $('#ex-go').disabled = true;
+    const ctl = new AbortController(); const status = working(out, ctl); btn.disabled = true; $('#ex-go').disabled = true;
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     const r = rec.review || {};
     const kindText = r.kind === 'known' ? 'an UNCONTAINED ENTITY: Fal-125 knows about them and keeps a file, but does not hold them'
       : r.kind === 'oneoff' ? 'a ONE-OFF character (rival, enemy or side story) with their own story, who may connect to Fal-125 slowly or never'
@@ -1729,20 +1731,20 @@ Answer with this JSON shape:
     try {
       const { data } = await AI.run({ prompt, images: imgs, search: false, onStatus: status, signal: ctl.signal });
       const nf = (data && data.file) || {};
-      rec.draftHistory = (rec.draftHistory || []).concat([Object.assign({}, rec.draft)]).slice(-10);
+      rec.draftHistory = (rec.draftHistory || []).concat([Object.assign({}, rec.draft)]).slice(-6).map(h => { const c = Object.assign({}, h); delete c.image; return c; });
       DRAFT_FIELDS.forEach(([k]) => { if (typeof nf[k] === 'string') rec.draft[k] = nf[k]; });
       const pics = [];
       for (const f of imgs) { try { pics.push(await shrinkToDataUrl(f, 200)); } catch (e) {} }
       if (!rec.draft.image && imgs[0]) { try { rec.draft.image = await shrinkToDataUrl(imgs[0]); drawPic(); } catch (e) {} }
       rec.draftLog = (rec.draftLog || []).concat([{ created: Date.now(), ask: ask || focus.join(', '), changes: data.changes || [], questions: data.questions || [], pics }]).slice(-10);
       await save('reviews', rec, 'File updated').catch(() => {});
-      out.innerHTML = ''; $('#ex-ask').value = ''; $$('[data-focus]', box).forEach(c => { c.checked = false; });
+      out.innerHTML = ''; $('#ex-out').innerHTML = ''; $('#ex-ask').value = ''; $$('[data-focus]', box).forEach(c => { c.checked = false; });
       exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = []; drawThumbs();
       redrawFields();
       box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } catch (e) { failed(out, e); }
-    finally { $('#ex-go').disabled = false; }
-  };
+    } catch (e) { failed(out, e); out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    finally { btn.disabled = false; $('#ex-go').disabled = false; }
+  }
 
   const sv = $('#df-save');
   if (sv) sv.onclick = async () => {
