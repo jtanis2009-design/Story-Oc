@@ -1656,15 +1656,29 @@ function draftLogHtml(rec) {
   const x = L[L.length - 1];
   return `<div class="panel report" style="margin-top:12px"><h3>Last change</h3>${x.ask ? `<p class="note">You asked: ${esc(x.ask)}</p>` : ''}
     ${x.pics && x.pics.length ? `<div class="thumbs" style="justify-content:flex-start;margin:6px 0 10px">${x.pics.map((u, i) => `<figure><img src="${esc(u)}" alt="Picture ${i + 1} used for this change"></figure>`).join('')}</div>` : ''}
-    ${list(x.changes)}${x.questions && x.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>${list(x.questions)}` : ''}</div>`;
+    ${list(x.changes)}${x.questions && x.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>
+    <p class="note">Answer the ones you want (leave the rest empty), then send. Claude works your answers into the file.</p>
+    ${x.questions.map((q, i) => `<label class="field"><span style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">${esc(q)}</span><textarea data-qa="${i}" rows="2" placeholder="Your answer"></textarea></label>`).join('')}
+    <div class="row"><button class="btn primary" type="button" id="df-answer">Send answers</button></div>` : ''}</div>`;
 }
 function wireDraft(rec, ex) {
   const box = $('#rvDraft'); if (!box) return;
   const store = () => save('reviews', rec).catch(() => {});
   const readFields = () => { $$('[data-df]', box).forEach(i => { rec.draft[i.dataset.df] = i.value; }); };
-  const redrawFields = () => { $('#df-fields').innerHTML = draftFieldsHtml(rec.draft); wireFields(); $('#df-undo').disabled = !(rec.draftHistory && rec.draftHistory.length); $('#df-log').innerHTML = draftLogHtml(rec); };
-  function wireFields() { $$('[data-df]', box).forEach(i => { i.onchange = () => { rec.draft[i.dataset.df] = i.value; store(); }; }); }
-  wireFields(); $('#df-log').innerHTML = draftLogHtml(rec);
+  const redrawFields = () => { $('#df-fields').innerHTML = draftFieldsHtml(rec.draft); $('#df-undo').disabled = !(rec.draftHistory && rec.draftHistory.length); $('#df-log').innerHTML = draftLogHtml(rec); wireFields(); };
+  function wireFields() { $$('[data-df]', box).forEach(i => { i.onchange = () => { rec.draft[i.dataset.df] = i.value; store(); }; }); wireAnswers(); }
+  function wireAnswers() {
+    const btn = $('#df-answer'); if (!btn) return;
+    btn.onclick = () => {
+      const last = (rec.draftLog || [])[(rec.draftLog || []).length - 1]; if (!last) return;
+      const qa = $$('[data-qa]', box).map(t => [last.questions[+t.dataset.qa], t.value.trim()]).filter(([q, a]) => q && a);
+      if (!qa.length) { toast('Write at least one answer first.'); return; }
+      const extra = $('#ex-ask').value.trim();
+      $('#ex-ask').value = 'My answers to your questions (these are decided, work them into the file where they fit):\n' + qa.map(([q, a]) => 'Q: ' + q + '\nA: ' + a).join('\n') + (extra ? '\n\nAlso: ' + extra : '');
+      $('#ex-go').click();
+    };
+  }
+  $('#df-log').innerHTML = draftLogHtml(rec); wireFields();
   const drawPic = () => { $('#df-pic').innerHTML = rec.draft.image ? `<figure><img src="${esc(rec.draft.image)}" alt="File picture" style="width:120px;height:120px"></figure>` : '<span class="note">No picture yet.</span>'; $('#df-picbtn').textContent = rec.draft.image ? 'Change picture' : 'Add picture'; };
   $('#df-picbtn').onclick = () => $('#df-picfile').click();
   $('#df-picfile').onchange = async () => { const f = $('#df-picfile').files[0]; $('#df-picfile').value = ''; if (!f) return; try { rec.draft.image = await shrinkToDataUrl(f); drawPic(); store(); } catch (e) { toast('That picture could not be read.'); } };
@@ -1706,6 +1720,8 @@ Rules for this task:
 - When expanding, write into the fitting fields: story, backstory, encounters and records go in "desc" (use short headed paragraphs), ability details in "ability" and "abilityPlus", design and other notes in "notes". Be concrete, no vague filler.
 - Being new, a one-off or uncontained is never a problem. Do not force ties to the existing cast.
 - Keep "cid" as it is unless the author asks to change it.
+- If the author answers your earlier questions, treat the answers as decided canon and write them into the fitting fields. Do not ask those questions again.
+- Only ask new questions when something truly needs the author's choice; never more than 4.
 - Plain, simple English.
 
 Answer with this JSON shape:
