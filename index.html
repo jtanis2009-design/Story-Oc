@@ -1595,6 +1595,7 @@ Scores are whole numbers from 1 to 10. Be strict: 5 is average.${kind === 'main'
   finally { $('#rv-go').disabled = false; }
 }
 function showReview(rec) {
+  rec = JSON.parse(JSON.stringify(rec)); /* the database hands back locked (read-only) objects: work on an editable copy */
   const out = $('#rv-out');
   const ex = rec.existing ? allChars().find(c => c.key === rec.existing) : null;
   if (!rec.draft) rec.draft = newDraft(rec, ex);
