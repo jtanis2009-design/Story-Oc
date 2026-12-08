@@ -1612,12 +1612,14 @@ function showReview(rec) {
 }
 
 /* ---------- expand a reviewed concept ---------- */
+let exImages = [];
 const EXPAND_FOCUS = ['Backstory and origin', 'Personality and behaviour', 'Ability in detail', 'Appearance and design', 'Encounters and Fal-125 records', 'Rivals and relationships', 'Weaknesses and limits', 'Their world or setting'];
 function expansionHtml(x) {
   const d = x.data || {};
   return `<div class="panel report exp" data-exp="${esc(x.id)}">
     <div class="row" style="justify-content:space-between;align-items:baseline"><h3>Expanded: ${esc((x.focus || []).join(', ') || 'whole concept')}</h3><span class="note">${when(x.created)}</span></div>
     ${x.ask ? `<p class="note">You asked: ${esc(x.ask)}</p>` : ''}
+    ${x.pics && x.pics.length ? `<div class="thumbs" style="justify-content:flex-start;margin:6px 0 10px">${x.pics.map((u, i) => `<figure><img src="${esc(u)}" alt="Picture ${i + 1} used for this expansion"></figure>`).join('')}</div>` : ''}
     ${d.summary ? `<p>${esc(d.summary)}</p>` : ''}
     ${(d.sections || []).map((sec, i) => `<div class="exp-sec"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:10px 0 4px">${esc(sec.title)} <span class="guess">Suggestion</span></h3><label class="check" style="margin:0"><input type="checkbox" data-keep="${esc(x.id)}:${i}" ${(x.kept || []).includes(i) ? 'checked' : ''}> <span>Keep</span></label></div><p class="pre">${esc(sec.text)}</p></div>`).join('')}
     ${d.questions && d.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>${list(d.questions)}` : ''}
@@ -1630,6 +1632,10 @@ function expandPanelHtml(rec) {
     <div class="eyebrow">Next step</div><h2>Expand on this concept</h2>
     <p class="note">Pick what to build out, or write what you want. Claude builds on your notes and this review. Everything it adds is a suggestion: tick "Keep" on the parts you like, and only those go into the file when you save it.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0">${EXPAND_FOCUS.map(f => `<label class="check" style="margin:0"><input type="checkbox" data-focus="${esc(f)}"> <span>${esc(f)}</span></label>`).join('')}</div>
+    <div class="field"><span>Pictures (optional, up to 4)</span>
+      <div class="drop" id="ex-drop" tabindex="0">Drop new drawings, sketch pages or references here, or click to choose<input type="file" id="ex-file" accept="image/*" multiple hidden></div>
+      <div class="thumbs" id="ex-thumbs"></div>
+    </div>
     <label class="field"><span>What do you want to expand? (optional)</span><textarea id="ex-ask" rows="3" placeholder="e.g. How did Fal-125 first find out about them? What happened at the failed capture?"></textarea></label>
     <label class="field"><span>Your own ideas to keep (optional)</span><textarea id="ex-mine" rows="2" placeholder="Anything you already decided that Claude must follow."></textarea></label>
     <div class="row"><button class="btn primary" type="button" id="ex-go">Expand</button></div>
@@ -1644,6 +1650,12 @@ function keptExpansionText(rec) {
 }
 function wireExpand(rec) {
   const box = $('#rvExpand'); if (!box) return;
+  exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = [];
+  const drawThumbs = () => {
+    $('#ex-thumbs').innerHTML = exImages.map((f, i) => `<figure><img src="${esc(f.url)}" alt="Picture ${i + 1}"><button type="button" data-exrm="${i}" aria-label="Remove picture">×</button></figure>`).join('');
+    $$('#ex-thumbs [data-exrm]').forEach(b => b.onclick = () => { URL.revokeObjectURL(exImages[+b.dataset.exrm].url); exImages.splice(+b.dataset.exrm, 1); drawThumbs(); });
+  };
+  wireDrop($('#ex-drop'), $('#ex-file'), files => { for (const f of files) if (exImages.length < 4 && /^image\//.test(f.type)) exImages.push({ file: f, url: URL.createObjectURL(f) }); drawThumbs(); });
   const redraw = () => { $('#ex-list').innerHTML = rec.expansions.slice().reverse().map(expansionHtml).join(''); wireItems(); };
   function wireItems() {
     $$('[data-keep]', box).forEach(c => c.onchange = async () => {
@@ -1664,6 +1676,7 @@ function wireExpand(rec) {
     const ask = $('#ex-ask').value.trim(), mine = $('#ex-mine').value.trim();
     const out = $('#ex-out'); const ctl = new AbortController(); const status = working(out, ctl); $('#ex-go').disabled = true;
     const r = rec.review || {};
+    const imgs = exImages.map(f => f.file);
     const kindText = r.kind === 'known' ? 'an UNCONTAINED ENTITY: Fal-125 knows about them and keeps a file, but does not hold them'
       : r.kind === 'oneoff' ? 'a ONE-OFF character (rival, enemy or side story) with their own story, who may connect to Fal-125 slowly or never'
       : r.kind === 'main' ? 'part of the main FAL-125 story' : 'not decided yet (one-off or main story)';
@@ -1679,6 +1692,7 @@ ${earlier ? 'Earlier expansions (build on them, do not repeat them; parts marked
 What to expand: ${focus.length ? focus.join(', ') : 'whatever would help the concept most'}
 ${ask ? 'The author asks: ' + ask : ''}
 ${mine ? 'The author has already decided this, follow it exactly: ' + mine : ''}
+${imgs.length ? imgs.length + ' new picture(s) are attached for this expansion (new drawings, sketch pages or references from the author). Look at them closely and build on what they show: design details, poses, scenes, written notes. Read any handwriting carefully; if a word is unclear, ask about it in "questions" instead of guessing. What the author drew counts as decided.' : ''}
 Rules for this task:
 - Stay true to the author's notes, drawings and canon. Do not change what they decided. Fill gaps, do not replace.
 - Be concrete: real details, events, places, how the ability works step by step, what they want and fear. No vague filler.
@@ -1689,10 +1703,12 @@ Rules for this task:
 Answer with this JSON shape:
 {"summary":"1-2 sentences on what you added","sections":[{"title":"","text":""}],"questions":["things only the author can decide"],"next":["2-4 ideas for what to expand next"]}`;
     try {
-      const { data } = await AI.run({ prompt, search: false, onStatus: status, signal: ctl.signal });
-      rec.expansions.push({ id: uid('x'), created: Date.now(), focus, ask, data, kept: [] });
+      const { data } = await AI.run({ prompt, images: imgs, search: false, onStatus: status, signal: ctl.signal });
+      const pics = [];
+      for (const f of imgs) { try { pics.push(await shrinkToDataUrl(f, 200)); } catch (e) {} }
+      rec.expansions.push({ id: uid('x'), created: Date.now(), focus, ask, data, kept: [], pics });
       try { await save('reviews', rec, 'Expansion saved'); } catch (e) {}
-      out.innerHTML = ''; $('#ex-ask').value = ''; $$('[data-focus]', box).forEach(c => { c.checked = false; });
+      out.innerHTML = ''; $('#ex-ask').value = ''; exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = []; drawThumbs(); $$('[data-focus]', box).forEach(c => { c.checked = false; });
       redraw();
       const first = $('#ex-list .exp'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (e) { failed(out, e); }
