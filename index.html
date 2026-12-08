@@ -356,6 +356,46 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
   background-size: 24px 24px !important; }
 .ib-pic:has(img[src*="sprites/"]) { color: var(--link); }
 .lightbox img[src*="sprites/"] { background: transparent; }
+
+/* ---- New sections: relationship web, elimination games, facility map, incident reports ---- */
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.blank { color: var(--warn); font-style: italic; opacity: .85; }
+.pre { white-space: pre-wrap; }
+.hist .t.full { white-space: normal; }
+.web-wrap, .map-wrap, .inc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.inc-wrap { grid-template-columns: 320px minmax(0, 1fr); }
+@media (max-width: 900px) { .web-wrap, .map-wrap, .inc-wrap { grid-template-columns: 1fr; } }
+.web-canvas { padding: 6px; }
+.web-canvas svg { display: block; width: 100%; height: auto; }
+.web-canvas text { fill: var(--ink); font-family: var(--f-mono); font-size: 13px; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.web-canvas text.q { fill: var(--warn); font-size: 12px; stroke-width: 0; }
+.web-canvas .wnode { cursor: pointer; }
+.web-canvas .wnode:focus { outline: none; }
+.web-canvas .wnode:focus-visible circle { stroke: var(--link); stroke-width: 3; }
+.legend { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+.legend .lg { display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: 4px; }
+.links-list { padding-left: 18px; margin: 8px 0 12px; }
+.links-list li { margin: 4px 0; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
+.game h2 { font-size: 32px; }
+.wings { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.wing { display: flex; flex-direction: column; gap: 16px; border: 1px solid var(--line); background: var(--panel); padding: 12px; }
+.wing-h { font-family: var(--f-display); font-size: 26px; color: var(--stamp); line-height: 1; }
+.room { position: relative; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 10px 12px; border: 1px solid var(--line); background: var(--band); color: var(--ink); cursor: pointer; font: inherit; }
+.room:hover { border-color: var(--ink); }
+.room.on { border-color: var(--stamp); box-shadow: 0 0 12px rgba(255,65,54,.3); }
+.room b { font-family: var(--f-display); font-weight: 400; font-size: 22px; line-height: 1; }
+.room span { font-size: 12px; color: var(--muted); }
+.room .tag { color: var(--link); }
+.room:not(:last-child)::after { content: "▼"; position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); font-size: 10px; color: var(--line); }
+.inc-item { width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; }
+.inc-item.on { border-color: var(--stamp); }
+.inc-item .id-s { color: var(--stamp); font-size: 12px; }
+.incdoc h2 { margin-top: 4px; }
+.inc-body { white-space: pre-wrap; border-top: 1px dashed var(--line); padding-top: 14px; line-height: 1.7; }
+.redact { background: var(--ink); color: transparent; cursor: pointer; border-radius: 1px; padding: 0 2px; user-select: none; }
+.redact.shown { background: transparent; color: var(--stamp); outline: 1px dashed var(--stamp); user-select: auto; }
+.web-canvas text.gname { fill: #d1c4e9; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -365,6 +405,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
     <nav class="tabs" aria-label="Sections">
       <a href="#files" data-tab="files">Files</a>
       <a href="#lore" data-tab="lore">Lore</a>
+      <a href="#web" data-tab="web">Web</a>
+      <a href="#games" data-tab="games">Games</a>
+      <a href="#map" data-tab="map">Map</a>
+      <a href="#incidents" data-tab="incidents">Incidents</a>
       <a href="#review" data-tab="review">Review</a>
       <a href="#abilities" data-tab="abilities">Abilities</a>
       <a href="#critic" data-tab="critic">Critic</a>
@@ -452,6 +496,132 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
       <div class="row" style="margin-top:14px"><button class="btn primary" type="submit">Save entry</button><button class="btn" type="button" id="lf-cancel">Cancel</button><button class="btn" type="button" id="lf-critic">Check it with the Critic</button></div>
     </form>
     <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- RELATIONSHIP WEB -->
+  <section class="view" id="v-web" hidden>
+    <div class="head">
+      <div>
+        <div class="eyebrow">Who is tied to whom</div>
+        <h1>Relationship Web</h1>
+        <p class="lede">The connections from your notes, plus any you add. Click a subject to see only their ties. A dashed circle with a ? is someone you have not decided yet.</p>
+      </div>
+      <select id="webKind" aria-label="Kind of connection" style="width:auto"><option value="">All connections</option></select>
+    </div>
+    <div class="web-wrap">
+      <div class="panel web-canvas" id="webSvg"></div>
+      <aside class="docs">
+        <div class="panel" id="webInfo"></div>
+        <form class="panel stack" id="linkForm" autocomplete="off">
+          <h2 id="lkTitle">Add a connection</h2>
+          <label class="field"><span>Subject</span><select id="lk-a" required></select></label>
+          <label class="field"><span>Connection</span><select id="lk-kind"></select></label>
+          <label class="field"><span>Other subject</span><select id="lk-b"></select></label>
+          <label class="field"><span>Note</span><textarea id="lk-note" rows="3" placeholder="Optional. How or why they are connected."></textarea></label>
+          <div class="row"><button class="btn primary" type="submit">Save connection</button><button class="btn" type="button" id="lk-cancel" hidden>Cancel</button></div>
+        </form>
+        <form class="panel stack" id="groupForm" autocomplete="off">
+          <h2 id="grTitle">Add a group</h2>
+          <label class="field"><span>Group name</span><input type="text" id="gr-name" placeholder="e.g. a cult, a team, a family"></label>
+          <label class="field"><span>About the group</span><textarea id="gr-note" rows="2"></textarea></label>
+          <div class="row"><button class="btn primary" type="submit">Save group</button><button class="btn" type="button" id="gr-cancel" hidden>Cancel</button></div>
+          <p class="note" style="margin:0">Then link subjects to it above with "Member of" or "Leads".</p>
+        </form>
+      </aside>
+    </div>
+    <h2 style="margin:30px 0 10px">Groups</h2>
+    <div class="history" id="groupList"></div>
+    <h2 style="margin:30px 0 10px">All connections</h2>
+    <div class="history" id="webList"></div>
+  </section>
+
+  <!-- ELIMINATION GAMES -->
+  <section class="view" id="v-games" hidden>
+    <div class="head">
+      <div>
+        <div class="eyebrow">Before Fal-125</div>
+        <h1>Elimination Games</h1>
+        <p class="lede">The games some subjects came out of. Only what your notes say is filled in. Everything marked "Not written yet" is yours to decide. Your notes say these games may be rewritten later.</p>
+      </div>
+      <button class="btn primary" type="button" id="gameAdd">+ New game</button>
+    </div>
+    <form id="gameForm" class="panel stack" hidden autocomplete="off" style="margin-bottom:18px">
+      <h2 id="gfTitle">New game</h2>
+      <div class="grid2">
+        <label class="field"><span>Name of the game</span><input type="text" id="gf-name"></label>
+        <label class="field"><span>Winner</span><input type="text" id="gf-winner"></label>
+      </div>
+      <label class="field"><span>Players (comma separated)</span><input type="text" id="gf-players" placeholder="Names that match a file become links"></label>
+      <label class="field"><span>Rules</span><textarea id="gf-rules" rows="4"></textarea></label>
+      <label class="field"><span>What happened after</span><textarea id="gf-aftermath" rows="3"></textarea></label>
+      <label class="field"><span>Notes</span><textarea id="gf-notes" rows="3"></textarea></label>
+      <div class="row"><button class="btn primary" type="submit">Save game</button><button class="btn" type="button" id="gf-cancel">Cancel</button></div>
+    </form>
+    <div class="games" id="gamesList"></div>
+  </section>
+
+  <!-- FACILITY MAP -->
+  <section class="view" id="v-map" hidden>
+    <div class="head">
+      <div>
+        <div class="eyebrow">Game world</div>
+        <h1>Facility Map</h1>
+        <p class="lede">The rooms of Fal-125 from the game worlds set inside it, in the order you go through them. This is not a real floor plan yet. Click a room to see its boss and story scenes, and to write down who is held there.</p>
+      </div>
+      <button class="btn primary" type="button" id="roomAdd">+ Add room</button>
+    </div>
+    <form id="roomForm" class="panel stack" hidden autocomplete="off" style="margin-bottom:18px">
+      <h2 id="rfTitle">New room</h2>
+      <div class="grid2">
+        <label class="field"><span>Room name</span><input type="text" id="rf-name" required></label>
+        <label class="field"><span>Wing</span><input type="text" id="rf-wing" list="wingList" placeholder="Pick one or type a new wing"></label>
+      </div>
+      <label class="field"><span>What the room is like</span><textarea id="rf-desc" rows="4"></textarea></label>
+      <label class="field"><span>Subjects held here (comma separated)</span><input type="text" id="rf-held"></label>
+      <div class="row"><button class="btn primary" type="submit">Save room</button><button class="btn" type="button" id="rf-cancel">Cancel</button></div>
+    </form>
+    <datalist id="wingList"></datalist>
+    <div class="map-wrap">
+      <div class="wings" id="wings"></div>
+      <aside class="panel" id="roomInfo"></aside>
+    </div>
+  </section>
+
+  <!-- INCIDENT REPORTS -->
+  <section class="view" id="v-incidents" hidden>
+    <div class="head">
+      <div>
+        <div class="eyebrow">Leaked documents</div>
+        <h1>Incident Reports</h1>
+        <p class="lede">In-universe documents from inside Fal-125: breaches, interview logs, memos. Click a black bar to read what is under it.</p>
+      </div>
+      <button class="btn primary" type="button" id="incAdd">+ New report</button>
+    </div>
+    <form id="incForm" class="panel stack" hidden autocomplete="off" style="margin-bottom:18px">
+      <h2 id="ifTitle">New report</h2>
+      <div class="notice stack">
+        <label class="field"><span>Let Claude draft it (optional)</span><textarea id="inc-idea" rows="3" placeholder="What happens in this report? e.g. Hound Dog gets out of its cell during feeding time and two guards go missing."></textarea></label>
+        <div class="row"><button class="btn" type="button" id="inc-draft">Draft with Claude</button><span class="note ai-note"></span></div>
+        <div id="inc-drafting"></div>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>Title</span><input type="text" id="inc-title" required></label>
+        <label class="field"><span>Kind of document</span><select id="inc-kind"></select></label>
+        <label class="field"><span>Clearance</span><select id="inc-level"></select></label>
+        <label class="field"><span>Canon</span><select id="inc-canon"><option value="game">Game world</option><option value="main">Main universe</option></select></label>
+        <label class="field"><span>Date or time (in the story)</span><input type="text" id="inc-date"></label>
+        <label class="field"><span>Location</span><input type="text" id="inc-location" list="roomList"></label>
+      </div>
+      <label class="field"><span>Subjects involved (comma separated)</span><input type="text" id="inc-subjects"></label>
+      <label class="field"><span>The document</span><textarea id="inc-body" rows="12" required></textarea></label>
+      <p class="note" style="margin:0">Put [[double square brackets]] around words to black them out.</p>
+      <div class="row"><button class="btn primary" type="submit">File report</button><button class="btn" type="button" id="inc-cancel">Cancel</button></div>
+    </form>
+    <datalist id="roomList"></datalist>
+    <div class="inc-wrap">
+      <div class="history" id="incList"></div>
+      <div id="incDoc"></div>
+    </div>
   </section>
 
   <!-- REVIEW -->
@@ -569,7 +739,7 @@ function confirmBtn(btn, fn) { /* two-step confirm: the viewer frame blocks conf
 const searchUrl = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
 
 /* ---------- state ---------- */
-const COLS = ['chars', 'lore', 'reviews', 'ideas', 'abilities', 'notes', 'art'];
+const COLS = ['chars', 'lore', 'reviews', 'ideas', 'abilities', 'notes', 'art', 'links', 'games', 'rooms', 'incidents', 'groups'];
 const S = { canon: { characters: [], worlds: [] }, user: Object.fromEntries(COLS.map(c => [c, []])), staticArt: [], ready: false };
 const BUILDS = { Damage: ['Burst', 'Charger', 'Controller', 'Bomber', 'Duelist', 'Execute', 'Hunter', 'Leech', 'Plague', 'Sweeper'], Healer: ['Medic', 'Warden', 'Amplifier', 'Debuffer', 'Leech'], Tank: ['Guardian', 'Protector', 'Disruptor', 'Bruiser', 'Regenerator', 'Retaliator'] };
 
@@ -577,7 +747,7 @@ const BUILDS = { Damage: ['Burst', 'Charger', 'Controller', 'Bomber', 'Duelist',
 const CANON_NOTES = [
   { anchor: 'origins', title: 'Fal-125 is founded', text: 'Fuja and Radiant are the two founders of Fal-125. Radiant designed the building and signed the drainage plans; Fuja "signed for cells". Both ended up contained inside the place they built, and someone kept building after they were put away.' },
   { anchor: 'origins', title: 'The elimination games', text: 'Before Fal-125, several subjects came out of elimination games: Hide and Bleed (won by Player 9, Soundemon, who killed Player 2 afterwards), Hot Touch (Gutter, Marrowline and Demure come from it), Mimic Ball (won by Slinder) and Fade Bite (won by Luckster). Caspic comes from a different numbered game. These games may be rewritten later.' },
-  { anchor: 'origins', title: 'Known bonds', text: 'Xainbow is a puppet made by Rainbow Ripper. Toon and Limit are Sna\'s good friends and are usually found together. Dog Hunter is connected to Hound Dog. Dollion has a rivalry with another subject who killed his brother (which one is not decided yet). Sunshine and Nukasaurus are allies.' }
+  { anchor: 'origins', title: 'Known bonds', text: 'Xainbow is a puppet made by Rainbow Ripper. Toon and Limit know each other from the same game (they do not know Sna well). Dog Hunter is connected to Hound Dog. Dollion has a rivalry with another subject who killed his brother (which one is not decided yet). Sunshine and Nukasaurus are allies.' }
 ];
 const ANCHORS = () => {
   const w = S.canon.worlds;
@@ -614,7 +784,7 @@ const Store = {
     }
     try {
       this.idb = await new Promise((res, rej) => {
-        const r = indexedDB.open('fal125-archive', 2);
+        const r = indexedDB.open('fal125-archive', 4);
         r.onupgradeneeded = () => COLS.forEach(c => { if (!r.result.objectStoreNames.contains(c)) r.result.createObjectStore(c, { keyPath: 'id' }); });
         r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
       });
@@ -829,11 +999,12 @@ function digest() {
     L.push('', "=== THE AUTHOR'S OWN LORE ENTRIES ===");
     loreSorted().forEach(e => L.push(`(${placeLabel(canonOf(e), e.after)}) ${e.title}: ${trim(e.text, 600)}${e.chars ? ' [characters: ' + e.chars + ']' : ''}`));
   }
+  digestExtra(L);
   return L.join('\n');
 }
 
 /* ---------- routing ---------- */
-const VIEWS = ['files', 'file', 'new', 'lore', 'review', 'abilities', 'critic', 'setup'];
+const VIEWS = ['files', 'file', 'new', 'lore', 'web', 'games', 'map', 'incidents', 'review', 'abilities', 'critic', 'setup'];
 let editing = null;
 function route() {
   const h = (location.hash || '#files').slice(1);
@@ -848,6 +1019,10 @@ function route() {
   if (v === 'new') openEditor(h.startsWith('edit-') ? h.slice(5) : null);
   if (v === 'files') renderFiles();
   if (v === 'lore') renderLore();
+  if (v === 'web') renderWeb();
+  if (v === 'games') renderGames();
+  if (v === 'map') renderMap();
+  if (v === 'incidents') renderIncidents();
   if (v === 'setup') renderSetup();
   window.scrollTo(0, 0);
 }
@@ -856,6 +1031,10 @@ function rerender() {
   if (h === 'files' || !h) renderFiles();
   else if (h.startsWith('file-')) renderFile(h.slice(5));
   else if (h === 'lore') renderLore();
+  else if (h === 'web') renderWeb();
+  else if (h === 'games') renderGames();
+  else if (h === 'map') renderMap();
+  else if (h === 'incidents') renderIncidents();
   renderHistories(); fillSelects();
 }
 
@@ -952,7 +1131,7 @@ function renderFile(key) {
   const sheet = sh ? sh.sheet : null;
   const fromDrawing = sheet && (sheet.abilities || []).length;
   const guess = b.source === 'Generated' ? '<span class="guess" title="These sheet values were guessed when the Character Book was filled in, not written by you">Guess</span>' : '';
-  const kv = [['File', 'FAL-' + (c.id || '????')], ['Role', c.role], ['Type', c.type || b.bookType], ['Build', c.build], ['Containment', b.containment], ['Threat', b.threat], ['Scent', b.scent], ['Awakened', b.awakened], ['Drawn', sheet && sheet.date]].filter(x => x[1]);
+  const kv = [['File', 'FAL-' + (c.id || '????')], ['Old universe ID', OLD_IDS[c.key]], ['Role', c.role], ['Type', c.type || b.bookType], ['Build', c.build], ['Containment', b.containment], ['Threat', b.threat], ['Scent', b.scent], ['Awakened', b.awakened], ['Drawn', sheet && sheet.date]].filter(x => x[1]);
   const sections = [];
   const sec = (id, title, html) => { if (html) sections.push({ id, title, html }); };
   const abil = fromDrawing
@@ -976,6 +1155,8 @@ function renderFile(key) {
   if ((c.archive || []).length) sec('archive', 'Archive entries', c.archive.map(a => `<p class="entry">${esc(a)}</p>`).join(''));
   if ((c.recruit || []).length) sec('seen', 'First seen', c.recruit.map(a => `<p class="entry">${esc(a)}</p>`).join(''));
   if (c.mine && c.raw.review) sec('review', 'Last review', '<div id="fileReview"></div>');
+  const myLinks = allLinks().filter(l => l.a === c.key || l.b === c.key);
+  sec('links', 'Connections', myLinks.length ? `<ul>${myLinks.map(l => `<li>${esc(linkLine(l))}</li>`).join('')}</ul><p class="note"><a href="#web">Open the relationship web</a></p>` : '');
   sec('notes', 'Your notes', `<textarea id="noteBox" rows="4" placeholder="Anything to remember about ${esc(c.name)}…">${esc(c.mine ? (c.raw.notes || '') : c.note)}</textarea><div class="row" style="margin-top:8px"><button class="btn small" type="button" id="noteSave">Save note</button></div>`);
   const heroDrawing = main ? `<img src="${esc(artSrc(main))}" alt="${esc(c.name)}, main drawing">` : '';
   const byDate = arts.slice().sort((a, b) => (dateKey(artDate(a)) || '9999') < (dateKey(artDate(b)) || '9999') ? -1 : (dateKey(artDate(a)) || '9999') > (dateKey(artDate(b)) || '9999') ? 1 : 0);
@@ -1536,6 +1717,407 @@ function fillSelects() {
   const an = ANCHORS().map(a => `<option value="${esc(a.id)}">${esc(a.label)}</option>`).join('');
   const lf = $('#lf-after'), lv = lf.value; lf.innerHTML = placeOptions($('#lf-canon').value); lf.value = lv || 'concept'; if (!lf.value) lf.value = 'concept';
   const cw = $('#cr-where'), cv = cw.value; cw.innerHTML = placeOptions($('#cr-canon').value); cw.value = cv || 'concept'; if (!cw.value) cw.value = 'concept';
+  fillExtraSelects();
+}
+
+/* ---------- shared: built-in entries (from your notes) you can edit, plus your own ---------- */
+function overlay(seed, col) {
+  const mine = new Map(S.user[col].map(d => [d.id, d]));
+  return seed.map(s => mine.has(s.id) ? Object.assign({}, s, mine.get(s.id), { seed: true }) : Object.assign({ seed: true }, s))
+    .concat(S.user[col].filter(d => !seed.some(s => s.id === d.id)).sort((a, b) => (a.created || 0) - (b.created || 0)))
+    .filter(d => !d.deleted);
+}
+async function removeDoc(col, d) { if (d.seed) await save(col, { id: d.id, deleted: true }); else await Store.del(col, d.id); }
+const strip = d => { const o = Object.assign({}, d); delete o.seed; return o; };
+const normName = s => String(s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function linkNames(text) {
+  const by = new Map(allChars().map(c => [normName(c.name), c]));
+  return String(text || '').split(',').map(p => p.trim()).filter(Boolean).map(p => { const c = by.get(normName(p)); return c ? `<a href="#file-${esc(c.key)}">${esc(p)}</a>` : esc(p); }).join(', ');
+}
+const blank = (v, f = esc) => v && String(v).trim() ? f(v) : '<span class="blank">Not written yet</span>';
+const charMap = () => Object.fromEntries(allChars().map(c => [c.key, c]));
+
+/* ---------- relationship web ---------- */
+const LINK_KINDS = {
+  allies: { label: 'Allies', color: '#7dffb0' },
+  friends: { label: 'Friends', color: '#4fc3f7' },
+  family: { label: 'Family', color: '#ce93d8' },
+  founders: { label: 'Founded together', color: '#ffc94d' },
+  created: { label: 'Created', color: '#f2f2f2', dir: true, verb: 'created' },
+  rivals: { label: 'Rivals', color: '#ff9f43' },
+  enemies: { label: 'Enemies', color: '#ff4136' },
+  killed: { label: 'Killed', color: '#d0342c', dir: true, verb: 'killed' },
+  connected: { label: 'Connected', color: '#8a9ba8' },
+  worked: { label: 'Worked together', color: '#80cbc4' },
+  leads: { label: 'Leads', color: '#ffd54f', dir: true, verb: 'leads' },
+  member: { label: 'Member of', color: '#b39ddb', dir: true, verb: 'is in' }
+};
+/* Groups: cults, teams, families. They show as squares in the web. */
+const SEED_GROUPS = [
+  { id: 'grp-mushroom', name: 'Mushroom cult', note: 'A mushroom-infected cult led by Mother Mushroom. Being fully infected is part of belonging.' },
+  { id: 'grp-sinister7', name: 'Sinister 7', note: 'Seven members. Only C-Ruin and Shamoon are written so far.' },
+  { id: 'grp-clowns', name: 'The Clowns', note: 'Ripper made all of the clowns except Nose.' },
+  { id: 'grp-swp', name: 'Skinwalker team (Paradise)', note: 'The skinwalker side in the death game Skinwalker Paradise: the Mimic (#3), the Fake Friend (#5), the Observer (#8) and the Group Maker (#11). The Red Walker played the Group Maker for this team. He is not a skinwalker himself.' }
+];
+const allGroups = () => overlay(SEED_GROUPS, 'groups');
+let groupEditing = null;
+/* Only what the author's notes say. Open ends stay open. */
+const SEED_LINKS = [
+  { id: 'k-founders', a: 'fuja', b: 'radiant', kind: 'founders', note: 'The two founders of Fal-125. Both ended up contained in it.' },
+  { id: 'k-xainbow', a: 'rainbowripper', b: 'xainbow', kind: 'created', note: 'Xainbow is a puppet made by Rainbow Ripper.' },
+  { id: 'k-toon-limit', a: 'toon', b: 'limit', kind: 'connected', note: 'Know each other from the same game.' },
+  { id: 'k-void-fuja', a: 'void', b: 'fuja', kind: 'worked', note: 'Fuja is the reason Void turned into what she is now.' },
+  { id: 'k-void-radiant', a: 'void', b: 'radiant', kind: 'worked', note: '' },
+  { id: 'k-mm-leads', a: 'c0140', aName: 'Mother Mushroom', b: 'grp-mushroom', kind: 'leads', note: '' },
+  { id: 'k-mushroom', a: 'proto_0066', b: 'grp-mushroom', kind: 'member', note: 'Fully infected.' },
+  { id: 'k-ripper-clowns', a: 'ripper', b: 'grp-clowns', kind: 'created', note: 'All the clowns except Nose.' },
+  { id: 'k-clownx2', a: 'clownx2', b: 'grp-clowns', kind: 'member', note: '' },
+  { id: 'k-clownx25', a: 'clownx25', b: 'grp-clowns', kind: 'member', note: '' },
+  { id: 'k-clownx33', a: 'clownx33', b: 'grp-clowns', kind: 'member', note: '' },
+  { id: 'k-nose', a: 'nose', b: 'grp-clowns', kind: 'member', note: 'Not made by Ripper.' },
+  { id: 'k-reflux-kasugu', a: 'reflux', b: 'kasugu', kind: 'friends', note: '' },
+  { id: 'k-reflux-nane', a: 'reflux', b: 'nanenane', kind: 'friends', note: '' },
+  { id: 'k-kasugu-nane', a: 'kasugu', b: 'nanenane', kind: 'friends', note: '' },
+  { id: 'k-cruin', a: 'cruin', b: 'grp-sinister7', kind: 'member', note: '' },
+  { id: 'k-shamoon', a: 'shamoon', b: 'grp-sinister7', kind: 'member', note: '' },
+  { id: 'k-rw-swp', a: 'redwalker', b: 'grp-swp', kind: 'member', note: 'Played the Group Maker for this team (seat #11). Not a skinwalker himself.' },
+  { id: 'k-p3-swp', a: '', aName: 'Player 3', b: 'grp-swp', kind: 'member', note: 'The Mimic.' },
+  { id: 'k-p5-swp', a: '', aName: 'Player 5', b: 'grp-swp', kind: 'member', note: 'The Fake Friend.' },
+  { id: 'k-p8-swp', a: '', aName: 'Player 8', b: 'grp-swp', kind: 'member', note: 'The Observer.' },
+  { id: 'k-rw-p3', a: 'redwalker', b: '', bName: 'Player 3', kind: 'killed', note: 'After Skinwalker Paradise ended.' },
+  { id: 'k-rw-p8', a: 'redwalker', b: '', bName: 'Player 8', kind: 'killed', note: 'After Skinwalker Paradise ended.' },
+  { id: 'k-maw-walker', a: 'maw', b: 'walker', kind: 'enemies', note: '' },
+  { id: 'k-sna-snavo', a: 'snavo', b: 'sna', kind: 'connected', note: 'Snavo\'s dead snake took over Sna.' },
+  { id: 'k-wugang-anigari', a: 'wugang', b: 'anigari', kind: 'enemies', note: '' },
+  { id: 'k-gutter-ronin', a: 'gutter', b: 'ronin', kind: 'friends', note: '' },
+  { id: 'k-gutter-nero', a: 'gutter', b: 'nero', kind: 'friends', note: '' },
+  { id: 'k-gutter-iris', a: 'gutter', b: 'iris', kind: 'friends', note: '' },
+  { id: 'k-ronin-nero', a: 'ronin', b: 'nero', kind: 'friends', note: '' },
+  { id: 'k-ronin-iris', a: 'ronin', b: 'iris', kind: 'friends', note: '' },
+  { id: 'k-nero-iris', a: 'nero', b: 'iris', kind: 'friends', note: '' },
+  { id: 'k-dog', a: 'doghunter', b: 'hounddog', kind: 'connected', note: 'How they are connected is not written yet.' },
+  { id: 'k-sun', a: 'sunshine', b: 'nukasaurus', kind: 'allies', note: '' },
+  { id: 'k-dollion', a: 'dollion', b: '', kind: 'rivals', note: 'This subject killed Dollion\'s brother. Which subject is not decided yet.' },
+  { id: 'k-soundemon', a: 'soundemon', b: '', bName: 'Player 2', kind: 'killed', note: 'After winning Hide and Bleed.' }
+];
+const allLinks = () => overlay(SEED_LINKS, 'links');
+let webSel = '', linkEditing = null;
+const isGroup = k => String(k || '').startsWith('grp-');
+function groupOf(k) { return allGroups().find(g => g.id === k) || null; }
+function endName(l, side, cm) { const k = l[side]; if (k && cm[k]) return cm[k].name; if (isGroup(k)) { const g = groupOf(k); return g ? g.name : 'Deleted group'; } return l[side + 'Name'] || (k ? k : 'Not decided yet'); }
+function linkLine(l, cm = charMap()) {
+  const K = LINK_KINDS[l.kind] || LINK_KINDS.connected;
+  return `${endName(l, 'a', cm)} ${K.dir ? K.verb : '— ' + K.label.toLowerCase() + ' —'} ${endName(l, 'b', cm)}${l.note ? ' (' + l.note + ')' : ''}`;
+}
+const isOpen = l => (!l.a && !l.aName) || (!l.b && !l.bName);
+function renderWeb() {
+  const cm = charMap(), kf = $('#webKind').value;
+  const links = allLinks().filter(l => !kf || l.kind === kf);
+  const nodes = new Map();
+  const add = (key, name, open) => { if (!nodes.has(key)) nodes.set(key, { key, name, open, c: cm[key] || null, grp: isGroup(key) }); return nodes.get(key); };
+  const edges = links.map(l => ({
+    l,
+    a: add(l.a || (l.aName ? 'n-' + normName(l.aName) : 'x-a-' + l.id), endName(l, 'a', cm), !l.a && !l.aName),
+    b: add(l.b || (l.bName ? 'n-' + normName(l.bName) : 'x-b-' + l.id), endName(l, 'b', cm), !l.b && !l.bName)
+  })).filter(e => e.a !== e.b);
+  const N = [...nodes.values()], W = 1000, H = 820;
+  if (webSel && !nodes.has(webSel)) webSel = '';
+  N.forEach((n, i) => { const t = i / Math.max(1, N.length) * Math.PI * 2; n.x = W / 2 + Math.cos(t) * 260; n.y = H / 2 + Math.sin(t) * 220; });
+  for (let it = 0; it < 700; it++) {
+    const cool = 1 - it / 700;
+    N.forEach(n => { n.fx = (W / 2 - n.x) * 0.0025; n.fy = (H / 2 - n.y) * 0.0035; });
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const p = N[i], q = N[j]; let dx = p.x - q.x, dy = p.y - q.y; const d2 = Math.max(dx * dx + dy * dy, 25), d = Math.sqrt(d2), f = 16000 / d2;
+      dx /= d; dy /= d; p.fx += dx * f; p.fy += dy * f; q.fx -= dx * f; q.fy -= dy * f;
+    }
+    edges.forEach(({ a, b }) => { let dx = b.x - a.x, dy = b.y - a.y; const d = Math.max(1, Math.hypot(dx, dy)), f = (d - 150) * 0.03; dx /= d; dy /= d; a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f; });
+    N.forEach(n => { n.x = Math.max(60, Math.min(W - 60, n.x + Math.max(-20, Math.min(20, n.fx)) * cool * 2)); n.y = Math.max(24, Math.min(H - 36, n.y + Math.max(-20, Math.min(20, n.fy)) * cool * 2)); });
+  }
+  const edgeOn = e => !webSel || e.a.key === webSel || e.b.key === webSel;
+  const near = new Set(); edges.forEach(e => { if (webSel && edgeOn(e)) { near.add(e.a.key); near.add(e.b.key); } });
+  const markers = Object.entries(LINK_KINDS).filter(([, k]) => k.dir).map(([id, k]) => `<marker id="mk-${id}" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${k.color}"/></marker>`).join('');
+  const lines = edges.map(e => {
+    const K = LINK_KINDS[e.l.kind] || LINK_KINDS.connected;
+    return `<line x1="${e.a.x.toFixed(1)}" y1="${e.a.y.toFixed(1)}" x2="${e.b.x.toFixed(1)}" y2="${e.b.y.toFixed(1)}" stroke="${K.color}" stroke-width="2.2"${K.dir ? ` marker-end="url(#mk-${e.l.kind})"` : ''}${e.a.open || e.b.open ? ' stroke-dasharray="6 5"' : ''} opacity="${edgeOn(e) ? .9 : .1}"><title>${esc(linkLine(e.l, cm))}</title></line>`;
+  }).join('');
+  const dots = N.map(n => {
+    const fill = n.open ? 'none' : n.grp ? '#2a1f3d' : (n.c ? n.c.color : '#3f7a57');
+    const sel = n.key === webSel;
+    const shape = n.grp ? `<rect x="-14" y="-14" width="28" height="28" fill="${fill}" stroke="${sel ? '#ff4136' : '#b39ddb'}" stroke-width="${sel ? 3 : 2}"/>` : '';
+    return `<g class="wnode" data-node="${esc(n.key)}" tabindex="0" role="button" aria-label="${esc(n.name)}" transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})" opacity="${!webSel || near.has(n.key) ? 1 : .18}">${shape || `<circle r="11" fill="${esc(fill)}" stroke="${sel ? '#ff4136' : '#c4ffd8'}" stroke-width="${sel ? 3 : 1.5}"${n.open ? ' stroke-dasharray="3 3"' : ''}/>`}${n.open ? '<text class="q" y="4" text-anchor="middle">?</text>' : ''}<text y="${n.grp ? 32 : 28}" text-anchor="middle"${n.grp ? ' class="gname"' : ''}>${esc(n.name)}</text></g>`;
+  }).join('');
+  $('#webSvg').innerHTML = N.length ? `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Relationship web"><defs>${markers}</defs>${lines}${dots}</svg>` : '<div class="empty">No connections of this kind yet.</div>';
+  $$('#webSvg [data-node]').forEach(g => {
+    const pick = () => { webSel = webSel === g.dataset.node ? '' : g.dataset.node; renderWeb(); };
+    g.onclick = pick; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+  });
+  renderWebInfo(cm, edges);
+  renderWebList(cm);
+  renderGroupList();
+}
+function renderWebInfo(cm, edges) {
+  const el = $('#webInfo');
+  if (!webSel) {
+    el.innerHTML = `<h2>Legend</h2><ul class="legend">${Object.values(LINK_KINDS).map(k => `<li><span class="lg" style="background:${k.color}"></span>${esc(k.label)}${k.dir ? ' (arrow points at who it was done to)' : ''}</li>`).join('')}<li><span class="lg" style="background:#b39ddb;height:10px;width:10px;margin-right:16px;vertical-align:0"></span>A group</li><li><span class="lg" style="background:repeating-linear-gradient(90deg,var(--muted) 0 5px,transparent 5px 9px)"></span>Someone not decided yet</li></ul><p class="note" style="margin:0">Click a subject to see only their ties.</p>`;
+    return;
+  }
+  const mine = edges.filter(e => e.a.key === webSel || e.b.key === webSel);
+  const n = mine.length ? (mine[0].a.key === webSel ? mine[0].a : mine[0].b) : null;
+  el.innerHTML = `<div class="eyebrow">Selected</div><h2>${esc(n ? n.name : '')}</h2>
+    ${n && n.grp ? `<p style="margin:6px 0 0">${blank((groupOf(n.key) || {}).note)}</p><p class="note" style="margin:6px 0 0">Group · ${mine.length} link${mine.length === 1 ? '' : 's'}</p>` : n && n.c ? `<p style="margin:6px 0 0"><a href="#file-${esc(n.c.key)}">Open file FAL-${esc(n.c.id || '????')}</a></p>` : n && n.open ? '<p class="blank" style="margin:6px 0 0">Not decided yet. Edit the connection to choose who it is.</p>' : '<p class="note" style="margin:6px 0 0">Has no character file.</p>'}
+    <ul class="links-list">${mine.map(e => `<li>${esc(linkLine(e.l, cm))}</li>`).join('')}</ul>
+    <button class="btn small" type="button" id="webClear">Show everyone</button>`;
+  $('#webClear').onclick = () => { webSel = ''; renderWeb(); };
+}
+function renderWebList(cm) {
+  const ls = allLinks();
+  $('#webList').innerHTML = ls.length ? ls.map(l => `<div class="hist"><span class="t full">${isOpen(l) ? '<span class="pill" style="color:var(--warn)">Open</span> ' : ''}${esc(linkLine(l, cm))}</span><span class="row"><button class="btn small" type="button" data-lked="${esc(l.id)}">Edit</button><button class="btn small danger" type="button" data-lkdel="${esc(l.id)}">Delete</button></span></div>`).join('') : '<div class="empty">No connections yet.</div>';
+  $$('[data-lked]').forEach(b => b.onclick = () => openLinkForm(allLinks().find(l => l.id === b.dataset.lked)));
+  $$('[data-lkdel]').forEach(b => b.onclick = () => confirmBtn(b, async () => { await removeDoc('links', allLinks().find(l => l.id === b.dataset.lkdel)); toast('Connection deleted'); renderWeb(); }));
+}
+function renderGroupList() {
+  const gs = allGroups(), ls = allLinks();
+  $('#groupList').innerHTML = gs.length ? gs.map(g => { const n = ls.filter(l => l.a === g.id || l.b === g.id).length; return `<div class="hist"><span class="t full"><b>${esc(g.name)}</b> <span class="note">· ${n} link${n === 1 ? '' : 's'}</span>${g.note ? `<br><span class="note">${esc(g.note)}</span>` : ''}</span><span class="row"><button class="btn small" type="button" data-gred="${esc(g.id)}">Edit</button><button class="btn small danger" type="button" data-grdel="${esc(g.id)}">Delete</button></span></div>`; }).join('') : '<div class="empty">No groups yet.</div>';
+  $$('[data-gred]').forEach(b => b.onclick = () => openGroupForm(allGroups().find(g => g.id === b.dataset.gred)));
+  $$('[data-grdel]').forEach(b => b.onclick = () => confirmBtn(b, async () => { await removeDoc('groups', allGroups().find(g => g.id === b.dataset.grdel)); toast('Group deleted. Its links stay, so you can point them somewhere else.'); fillSelects(); renderWeb(); }));
+}
+function openGroupForm(g) {
+  groupEditing = g ? g.id : null;
+  $('#grTitle').textContent = g ? 'Edit group' : 'Add a group';
+  $('#gr-name').value = g ? g.name : ''; $('#gr-note').value = g ? (g.note || '') : '';
+  $('#gr-cancel').hidden = !g;
+  $('#groupForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#gr-name').focus();
+}
+async function saveGroup(e) {
+  e.preventDefault();
+  const name = $('#gr-name').value.trim(); if (!name) { toast('Give the group a name.'); return; }
+  const old = groupEditing ? allGroups().find(g => g.id === groupEditing) : null;
+  const doc = Object.assign(strip(old || { id: 'grp-' + uid(''), created: Date.now() }), { name, note: $('#gr-note').value.trim() });
+  await save('groups', doc, 'Group saved');
+  groupEditing = null; $('#gr-name').value = ''; $('#gr-note').value = ''; $('#grTitle').textContent = 'Add a group'; $('#gr-cancel').hidden = true;
+  fillSelects(); renderWeb();
+}
+function openLinkForm(l) {
+  linkEditing = l ? l.id : null;
+  $('#lkTitle').textContent = l ? 'Edit connection' : 'Add a connection';
+  $('#lk-a').value = l ? l.a : ''; $('#lk-b').value = l ? (l.b || '') : ''; $('#lk-kind').value = l ? l.kind : 'allies'; $('#lk-note').value = l ? (l.note || '') : '';
+  $('#lk-cancel').hidden = !l;
+  $('#linkForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+async function saveLink(e) {
+  e.preventDefault();
+  const a = $('#lk-a').value, b = $('#lk-b').value;
+  if (!a) { toast('Pick a subject first.'); return; }
+  if (a === b) { toast('Pick two different subjects.'); return; }
+  const old = linkEditing ? allLinks().find(x => x.id === linkEditing) : null;
+  const doc = Object.assign(strip(old || { id: uid('k'), created: Date.now() }), { a, b, kind: $('#lk-kind').value, note: $('#lk-note').value.trim() });
+  if (b) delete doc.bName;
+  await save('links', doc, 'Connection saved');
+  openLinkForm(null); webSel = a; renderWeb();
+}
+
+/* ---------- elimination games ---------- */
+const SEED_GAMES = [
+  { id: 'g-hab', name: 'Hide and Bleed', players: 'Soundemon (Player 9), Player 2', winner: 'Soundemon (Player 9)', rules: '', aftermath: 'Soundemon killed Player 2 after the game.', notes: '' },
+  { id: 'g-hot', name: 'Hot Touch', players: 'Gutter, Marrowline, Demure', winner: 'Gutter, Marrowline, Demure', rules: '', aftermath: '', notes: 'A death game. Gutter, Marrowline and Demure all won it.' },
+  { id: 'g-mimic', name: 'Mimic Ball', players: 'Slinder', winner: 'Slinder', rules: '', aftermath: '', notes: '' },
+  { id: 'g-fade', name: 'Fade Bite', players: 'Luckster', winner: 'Luckster', rules: '', aftermath: '', notes: '' },
+  { id: 'g-swp', name: 'Skinwalker Paradise', players: 'The Red Walker (seat #11), 14 others', winner: 'The Red Walker', rules: 'Fifteen people are sealed in Paradise, a room with big TV screens in the middle. Four of them are skinwalkers wearing borrowed faces. The humans have to find them and vote them out before the humans drop below their number. Each round: talk, vote, lights out. Every human death puts a sharper clue about one skinwalker on the screens.', aftermath: 'The Red Walker is the only one who actually walked out of there. After the game ended, he killed Players 3 and 8 (the Mimic and the Observer), his own teammates on the skinwalker side.', notes: 'The skinwalker team: #3 the Mimic, #5 the Fake Friend, #8 the Observer and #11 the Group Maker. The Red Walker (#11) played for the skinwalker team, but he is not a skinwalker. His ID back then was 5942, his ID in the old universe.' },
+  { id: 'g-num', name: '', players: 'Caspic', winner: '', rules: '', aftermath: '', notes: 'Caspic comes from a numbered game. Its name and number are not written yet.' }
+];
+const GF = ['name', 'players', 'winner', 'rules', 'aftermath', 'notes'];
+const allGames = () => overlay(SEED_GAMES, 'games');
+let gameEditing = null;
+function renderGames() {
+  const gs = allGames();
+  $('#gamesList').innerHTML = gs.length ? gs.map(g => `<article class="panel game">
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><h2>${g.name ? esc(g.name) : '<span class="blank">Name not written yet</span>'}</h2><span class="row"><button class="btn small" type="button" data-ged="${esc(g.id)}">Edit</button><button class="btn small danger" type="button" data-gdel="${esc(g.id)}">Delete</button></span></div>
+      <dl class="kv" style="padding:0;margin-top:12px"><dt>Players</dt><dd>${blank(g.players, linkNames)}</dd><dt>Winner</dt><dd>${blank(g.winner, linkNames)}</dd><dt>Rules</dt><dd class="pre">${blank(g.rules)}</dd><dt>After</dt><dd class="pre">${blank(g.aftermath)}</dd>${g.notes ? `<dt>Notes</dt><dd class="pre">${esc(g.notes)}</dd>` : ''}</dl>
+    </article>`).join('') : '<div class="empty">No games yet.</div>';
+  $$('[data-ged]').forEach(b => b.onclick = () => openGameForm(allGames().find(g => g.id === b.dataset.ged)));
+  $$('[data-gdel]').forEach(b => b.onclick = () => confirmBtn(b, async () => { await removeDoc('games', allGames().find(g => g.id === b.dataset.gdel)); toast('Game deleted'); renderGames(); }));
+}
+function openGameForm(g) {
+  gameEditing = g ? g.id : null;
+  $('#gfTitle').textContent = g ? 'Edit ' + (g.name || 'game') : 'New game';
+  GF.forEach(f => { $('#gf-' + f).value = g ? (g[f] || '') : ''; });
+  $('#gameForm').hidden = false; $('#gameForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#gf-name').focus();
+}
+async function saveGame(e) {
+  e.preventDefault();
+  const old = gameEditing ? allGames().find(g => g.id === gameEditing) : null;
+  const doc = strip(old || { id: uid('g'), created: Date.now() });
+  GF.forEach(f => { doc[f] = $('#gf-' + f).value.trim(); });
+  await save('games', doc, 'Game saved');
+  $('#gameForm').hidden = true; gameEditing = null; renderGames();
+}
+
+/* ---------- facility map ---------- */
+const MAP_WORLDS = [0, 4]; /* Containment Facility and Freedom at a Price: the worlds set inside Fal-125 */
+function seedRooms() {
+  const out = [];
+  MAP_WORLDS.forEach(wi => { const w = S.canon.worlds[wi]; if (!w) return; w.floors.forEach((f, i) => out.push({ id: `r${wi}-${i}`, wing: w.name, name: f, boss: w.bosses[i] || '', world: wi, order: i, desc: '', held: '' })); });
+  return out;
+}
+const allRooms = () => overlay(seedRooms(), 'rooms');
+let roomSel = '', roomEditing = null;
+function roomScenes(r) {
+  const w = S.canon.worlds[r.world]; if (!w || !w.story) return [];
+  return ['start', 'mid', 'end'].flatMap(k => (w.story[k] || []).filter(sc => normName(sc.place) === normName(r.name)).map(sc => ({ k, sc })));
+}
+function roomLore(r) { const n = (r.name || '').toLowerCase(); return n ? S.user.lore.filter(e => ((e.title || '') + ' ' + (e.text || '')).toLowerCase().includes(n)) : []; }
+function renderMap() {
+  const rooms = allRooms();
+  const wings = [...new Set(rooms.map(r => r.wing || 'Unsorted'))];
+  $('#wings').innerHTML = wings.length ? wings.map(w => `<div class="wing"><div class="wing-h">${esc(w)}</div>${rooms.filter(r => (r.wing || 'Unsorted') === w).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (a.created || 0) - (b.created || 0)).map(r => { const n = roomScenes(r).length; return `<button type="button" class="room${r.id === roomSel ? ' on' : ''}" data-room="${esc(r.id)}"><b>${esc(r.name)}</b><span>${r.held ? esc(trim(r.held, 50)) : 'No subjects placed yet'}</span>${n ? `<span class="tag">${n} story scene${n > 1 ? 's' : ''}</span>` : ''}</button>`; }).join('')}</div>`).join('') : '<div class="empty">Opening the map…</div>';
+  $$('[data-room]').forEach(b => b.onclick = () => { roomSel = b.dataset.room; renderMap(); if (matchMedia('(max-width: 900px)').matches) $('#roomInfo').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const r = rooms.find(x => x.id === roomSel), el = $('#roomInfo');
+  if (!r) { el.innerHTML = '<p class="note" style="margin:0">Click a room to open it.</p>'; return; }
+  const scenes = roomScenes(r), lore = roomLore(r);
+  el.innerHTML = `<div class="eyebrow">${esc(r.wing || 'Unsorted')}</div><h2>${esc(r.name)}</h2>
+    <dl class="kv" style="padding:12px 0">${r.boss ? `<dt>Boss</dt><dd>${esc(r.boss)}</dd>` : ''}<dt>The room</dt><dd class="pre">${blank(r.desc)}</dd><dt>Held here</dt><dd>${blank(r.held, linkNames)}</dd></dl>
+    ${scenes.length ? `<h3>Story scenes here</h3>${scenes.map(({ k, sc }) => `<div class="scene"><div class="where">${{ start: 'Opening', mid: 'Midpoint', end: 'Ending' }[k]}</div>${sc.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>`).join('')}` : ''}
+    ${lore.length ? `<h3 style="margin-top:12px">In your lore</h3><ul class="links-list">${lore.map(e => `<li><a href="#lore">${esc(e.title)}</a></li>`).join('')}</ul>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn small" type="button" id="roomEdit">Edit room</button><button class="btn small danger" type="button" id="roomDel">Delete</button></div>`;
+  $('#roomEdit').onclick = () => openRoomForm(r);
+  $('#roomDel').onclick = e => confirmBtn(e.currentTarget, async () => { await removeDoc('rooms', r); roomSel = ''; toast('Room deleted'); renderMap(); });
+}
+function openRoomForm(r) {
+  roomEditing = r ? r.id : null;
+  $('#rfTitle').textContent = r ? 'Edit ' + r.name : 'New room';
+  ['name', 'wing', 'desc', 'held'].forEach(f => { $('#rf-' + f).value = r ? (r[f] || '') : ''; });
+  $('#roomForm').hidden = false; $('#roomForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#rf-name').focus();
+}
+async function saveRoom(e) {
+  e.preventDefault();
+  const old = roomEditing ? allRooms().find(r => r.id === roomEditing) : null;
+  const doc = strip(old || { id: uid('r'), created: Date.now(), order: 99 });
+  ['name', 'wing', 'desc', 'held'].forEach(f => { doc[f] = $('#rf-' + f).value.trim(); });
+  await save('rooms', doc, 'Room saved');
+  $('#roomForm').hidden = true; roomEditing = null; roomSel = doc.id; renderMap();
+}
+
+/* ---------- incident reports ---------- */
+const INC_KINDS = ['Containment breach', 'Interview log', 'Memo', 'Medical report', 'Transcript', 'Other'];
+const INC_LEVELS = ['Routine', 'Restricted', 'Classified', 'Black'];
+const LEVEL_STAMP = { Routine: 'works', Restricted: 'needs_work', Classified: 'wont_work', Black: 'wont_work' };
+const incNo = d => 'INC-125-' + String(d.no || 0).padStart(3, '0');
+const IF = ['title', 'kind', 'level', 'canon', 'date', 'location', 'subjects', 'body'];
+let incSel = '', incEditing = null;
+function redact(text) { return esc(text).replace(/\[\[([\s\S]+?)\]\]/g, (m, t) => `<span class="redact" tabindex="0" role="button" title="Click to reveal">${t}</span>`); }
+function renderIncidents() {
+  const list = S.user.incidents.slice().sort((a, b) => (b.no || 0) - (a.no || 0));
+  if (!list.some(d => d.id === incSel)) incSel = list[0] ? list[0].id : '';
+  $('#incList').innerHTML = list.length ? list.map(d => `<button type="button" class="hist inc-item${d.id === incSel ? ' on' : ''}" data-inc="${esc(d.id)}"><span class="t"><span class="id-s">${incNo(d)}</span> ${esc(d.title || 'Untitled')}</span><span class="pill ${LEVEL_STAMP[d.level] || ''}">${esc(d.level || 'Routine')}</span></button>`).join('') : '<div class="empty">No reports yet. Write one, or let Claude draft one from your idea.</div>';
+  $$('[data-inc]').forEach(b => b.onclick = () => { incSel = b.dataset.inc; renderIncidents(); });
+  const d = list.find(x => x.id === incSel), el = $('#incDoc');
+  if (!d) { el.innerHTML = ''; return; }
+  el.innerHTML = `<article class="panel incdoc">
+    <div class="stampbox"><span class="stampmark ${LEVEL_STAMP[d.level] || 'works'}">${esc((d.level || 'Routine').toUpperCase())}</span><div style="min-width:0;flex:1"><div class="file-no">${incNo(d)}${d.kind ? ' · ' + esc(d.kind.toUpperCase()) : ''}</div><h2>${esc(d.title || 'Untitled')}</h2></div></div>
+    <dl class="kv" style="padding:14px 0">${d.date ? `<dt>Date</dt><dd>${esc(d.date)}</dd>` : ''}${d.location ? `<dt>Location</dt><dd>${esc(d.location)}</dd>` : ''}${d.subjects ? `<dt>Subjects</dt><dd>${linkNames(d.subjects)}</dd>` : ''}<dt>Canon</dt><dd>${canonOf(d) === 'main' ? 'Main universe' : 'Game world'}</dd></dl>
+    <div class="inc-body">${redact(d.body)}</div>
+    <div class="row" style="margin-top:16px"><button class="btn small" type="button" id="incEdit">Edit</button><button class="btn small" type="button" id="incCritic">Check it with the Critic</button><button class="btn small danger" type="button" id="incDel">Delete</button></div>
+  </article>`;
+  $$('#incDoc .redact').forEach(s => { const t = () => s.classList.toggle('shown'); s.onclick = t; s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }; });
+  $('#incEdit').onclick = () => openIncForm(d);
+  $('#incDel').onclick = e => confirmBtn(e.currentTarget, async () => { await Store.del('incidents', d.id); incSel = ''; toast('Report deleted'); renderIncidents(); });
+  $('#incCritic').onclick = () => { $('#cr-idea').value = d.title + '\n\n' + d.body.replace(/\[\[|\]\]/g, ''); $('#cr-kind').value = 'scene'; $('#cr-canon').value = canonOf(d); $('#cr-canon').onchange(); location.hash = '#critic'; };
+}
+function openIncForm(d) {
+  incEditing = d ? d.id : null;
+  $('#ifTitle').textContent = d ? 'Edit ' + incNo(d) : 'New report';
+  IF.forEach(f => { $('#inc-' + f).value = d ? (d[f] || '') : ''; });
+  if (!d) { $('#inc-kind').value = INC_KINDS[0]; $('#inc-level').value = 'Restricted'; $('#inc-canon').value = 'game'; }
+  $('#inc-idea').value = ''; $('#inc-drafting').innerHTML = '';
+  $('#incForm').hidden = false; $('#incForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+async function saveIncident(e) {
+  e.preventDefault();
+  const old = incEditing ? S.user.incidents.find(x => x.id === incEditing) : null;
+  const doc = Object.assign({}, old || { id: uid('x'), created: Date.now(), no: S.user.incidents.reduce((m, x) => Math.max(m, x.no || 0), 0) + 1 });
+  IF.forEach(f => { doc[f] = $('#inc-' + f).value.trim(); });
+  await save('incidents', doc, 'Report filed');
+  $('#incForm').hidden = true; incEditing = null; incSel = doc.id; renderIncidents();
+}
+async function draftIncident() {
+  const idea = $('#inc-idea').value.trim();
+  if (idea.length < 10) { toast('Write a bit more about what happens first.'); return; }
+  if (AI.mode === 'none') { toast('Connect Claude in Setup to draft reports.'); return; }
+  const out = $('#inc-drafting'), ctl = new AbortController(), status = working(out, ctl), btn = $('#inc-draft'); btn.disabled = true;
+  const canon = $('#inc-canon').value;
+  const prompt = `${digest()}
+
+=== TASK ===
+Write an in-universe document from inside Fal-125: a report the facility staff wrote, that has now leaked.
+Kind of document: ${$('#inc-kind').value}. Canon: ${canon === 'main' ? 'MAIN UNIVERSE (do not use game-only story events)' : 'GAME WORLD'}.
+The author's idea:
+"""
+${idea}
+"""
+Rules:
+- Use only facts from the author's idea and the archive above. Do not invent new abilities, deaths, relationships or history for existing characters.
+- You may add everyday facility detail: times, procedures, staff job titles, a cold clinical tone. Any staff name you make up must be blacked out.
+- List every detail you made up that is not in the idea or the archive in "added", so the author can check them.
+- Black out sensitive words by putting them in double square brackets, like [[Subject 0042]]. Use it a few times, not everywhere.
+- Plain, simple English. 150 to 350 words in "body". Put line breaks between parts (header lines, log entries).
+Answer with this JSON shape:
+{"title":"","kind":"${INC_KINDS.join('|')}","level":"${INC_LEVELS.join('|')}","date":"in-story date or time, or empty","location":"room or wing","subjects":"names, comma separated","body":"","added":[""]}`;
+  try {
+    const { data } = await AI.run({ prompt, search: false, effort: 'medium', onStatus: status, signal: ctl.signal });
+    ['title', 'date', 'location', 'subjects', 'body'].forEach(f => { if (data[f]) $('#inc-' + f).value = data[f]; });
+    if (INC_KINDS.includes(data.kind)) $('#inc-kind').value = data.kind;
+    if (INC_LEVELS.includes(data.level)) $('#inc-level').value = data.level;
+    const added = (data.added || []).filter(Boolean);
+    out.innerHTML = `<div class="notice"><b>Draft filled in below.</b> Read it and change anything before you file it.${added.length ? `<br>Claude made these details up, so check them:<ul class="links-list">${added.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>`;
+  } catch (e) { failed(out, e); }
+  finally { btn.disabled = false; }
+}
+
+/* ---------- what Claude is told about the new sections ---------- */
+const OLD_IDS = { redwalker: '5942' };
+function digestExtra(L) {
+  L.push('', '=== OLD UNIVERSE IDS (the new file number is the current one) ===', ...Object.entries(OLD_IDS).map(([k, v]) => `${(charMap()[k] || { name: k }).name}: old ID ${v}`));
+  const cm = charMap();
+  const grs = allGroups();
+  if (grs.length) { L.push('', '=== GROUPS ==='); grs.forEach(g => L.push(`${g.name}${g.note ? ': ' + g.note : ''}`)); }
+  const ls = allLinks();
+  if (ls.length) { L.push('', '=== CONNECTIONS BETWEEN CHARACTERS AND GROUPS ==='); ls.forEach(l => L.push(linkLine(l, cm) + (isOpen(l) ? ' [one side not decided yet]' : ''))); }
+  const gs = allGames();
+  if (gs.length) { L.push('', '=== ELIMINATION GAMES (before Fal-125) ==='); gs.forEach(g => L.push(`${g.name || 'Unnamed game'}: players ${g.players || 'not written'}; winner ${g.winner || 'not written'}${g.rules ? '; rules: ' + trim(g.rules, 250) : ''}${g.aftermath ? '; after: ' + trim(g.aftermath, 200) : ''}${g.notes ? '; notes: ' + trim(g.notes, 150) : ''}`)); }
+  const rs = allRooms().filter(r => r.desc || r.held || !r.seed);
+  if (rs.length) { L.push('', '=== FACILITY ROOMS THE AUTHOR DESCRIBED ==='); rs.forEach(r => L.push(`${r.wing || 'Unsorted'} / ${r.name}${r.desc ? ': ' + trim(r.desc, 250) : ''}${r.held ? ' [held here: ' + r.held + ']' : ''}`)); }
+  const inc = S.user.incidents;
+  if (inc.length) { L.push('', '=== INCIDENT REPORTS ==='); inc.forEach(d => L.push(`${incNo(d)} (${canonOf(d) === 'main' ? 'main universe' : 'game world'}) ${d.title}: ${trim(String(d.body || '').replace(/\[\[|\]\]/g, ''), 300)}`)); }
+}
+
+function fillExtraSelects() {
+  const cs = allChars().slice().sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join('');
+  const gs = allGroups().length ? `<optgroup label="Groups">${allGroups().map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</optgroup><optgroup label="Subjects">${cs}</optgroup>` : cs;
+  const a = $('#lk-a'), av = a.value; a.innerHTML = '<option value="">Pick a subject</option>' + gs; a.value = av;
+  const b = $('#lk-b'), bv = b.value; b.innerHTML = '<option value="">Not decided yet</option>' + gs; b.value = bv;
+  $('#wingList').innerHTML = [...new Set(allRooms().map(r => r.wing).filter(Boolean))].map(w => `<option value="${esc(w)}">`).join('');
+  $('#roomList').innerHTML = allRooms().map(r => `<option value="${esc(r.name)}">`).join('');
+}
+function wireExtras() {
+  const kinds = Object.entries(LINK_KINDS).map(([id, k]) => `<option value="${id}">${esc(k.label)}</option>`).join('');
+  $('#lk-kind').innerHTML = kinds; $('#webKind').innerHTML = '<option value="">All connections</option>' + kinds;
+  $('#webKind').onchange = () => { webSel = ''; renderWeb(); };
+  $('#linkForm').onsubmit = saveLink;
+  $('#lk-cancel').onclick = () => openLinkForm(null);
+  $('#groupForm').onsubmit = saveGroup;
+  $('#gr-cancel').onclick = () => { groupEditing = null; $('#gr-name').value = ''; $('#gr-note').value = ''; $('#grTitle').textContent = 'Add a group'; $('#gr-cancel').hidden = true; };
+  $('#gameAdd').onclick = () => openGameForm(null);
+  $('#gameForm').onsubmit = saveGame;
+  $('#gf-cancel').onclick = () => { $('#gameForm').hidden = true; gameEditing = null; };
+  $('#roomAdd').onclick = () => openRoomForm(null);
+  $('#roomForm').onsubmit = saveRoom;
+  $('#rf-cancel').onclick = () => { $('#roomForm').hidden = true; roomEditing = null; };
+  $('#inc-kind').innerHTML = INC_KINDS.map(k => `<option>${k}</option>`).join('');
+  $('#inc-level').innerHTML = INC_LEVELS.map(k => `<option>${k}</option>`).join('');
+  $('#incAdd').onclick = () => openIncForm(null);
+  $('#incForm').onsubmit = saveIncident;
+  $('#inc-cancel').onclick = () => { $('#incForm').hidden = true; incEditing = null; };
+  $('#inc-draft').onclick = draftIncident;
 }
 
 /* ---------- setup ---------- */
@@ -1625,6 +2207,7 @@ function wire() {
   });
   $('#crForm').onsubmit = runCritic;
   $('#exportBtn').onclick = exportBackup;
+  wireExtras();
   $('#importBtn').onclick = () => $('#importFile').click();
   $('#importFile').onchange = e => { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ''; };
 }
