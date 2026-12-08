@@ -5505,6 +5505,55 @@
 "thumb": "drawings/thumb/hemo-sheet-2026.webp"
 },
 {
+"id": "a-redwalker-notebook",
+"char": "redwalker",
+"caption": "The Red Walker with the Shield of Doom",
+"main": true,
+"drawn": "Sep 13, 2025",
+"ar": 0.699,
+"crop": {
+"bg": "#f2f0ec",
+"x": 0.45,
+"y": 0.42
+},
+"src": "drawings/redwalker-notebook.webp",
+"thumb": "drawings/thumb/redwalker-notebook.webp",
+"created": 1796730000000,
+"updated": 1796730000000
+},
+{
+"id": "a-redwalker-shield",
+"char": "redwalker",
+"caption": "Shield of Doom",
+"main": false,
+"ar": 1.0,
+"crop": {
+"bg": "#f2f0ec",
+"x": 0.5,
+"y": 0.5
+},
+"src": "drawings/redwalker-shield.webp",
+"thumb": "drawings/thumb/redwalker-shield.webp",
+"created": 1796730000001,
+"updated": 1796730000001
+},
+{
+"id": "a-redwalker-old",
+"char": "redwalker",
+"caption": "Old design",
+"main": false,
+"ar": 0.644,
+"crop": {
+"bg": "#f2f0ec",
+"x": 0.5,
+"y": 0.45
+},
+"src": "drawings/redwalker-old-design.webp",
+"thumb": "drawings/thumb/redwalker-old-design.webp",
+"created": 1796730000002,
+"updated": 1796730000002
+},
+{
 "ar": 1.879,
 "caption": "Javana (ID 0142)",
 "char": "cmxf7vpm71gtp",
