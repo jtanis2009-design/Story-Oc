@@ -1594,18 +1594,110 @@ Scores are whole numbers from 1 to 10. Be strict: 5 is average.${kind === 'main'
 }
 function showReview(rec) {
   const out = $('#rv-out');
+  rec.expansions = rec.expansions || [];
   const ex = rec.existing ? allChars().find(c => c.key === rec.existing) : null;
-  out.innerHTML = reviewHtml(rec.review, rec.sources) + `<div class="row">${ex && !ex.mine ? '' : `<button class="btn primary" type="button" id="rvSave">${ex ? 'Attach to ' + esc(ex.name) + "'s file" : 'Save as a new character file'}</button>`}<button class="btn" type="button" id="rvAbil">Ability ideas for this character</button></div>`;
+  out.innerHTML = reviewHtml(rec.review, rec.sources) + `<div class="row">${ex && !ex.mine ? '' : `<button class="btn primary" type="button" id="rvSave">${ex ? 'Attach to ' + esc(ex.name) + "'s file" : 'Save as a new character file'}</button>`}<button class="btn" type="button" id="rvAbil">Ability ideas for this character</button></div>` + expandPanelHtml(rec);
+  wireExpand(rec);
   const sv = $('#rvSave');
   if (sv) sv.onclick = async () => {
     const r = rec.review, f = r.file || {};
-    if (ex && ex.mine) { await save('chars', Object.assign({}, ex.raw, { review: r }), 'Review attached'); location.hash = '#file-' + ex.key; return; }
+    const kept = keptExpansionText(rec);
+    if (ex && ex.mine) { await save('chars', Object.assign({}, ex.raw, { review: r }, kept ? { notes: (ex.raw.notes ? ex.raw.notes + '\n\n' : '') + kept } : {}), 'Review attached'); location.hash = '#file-' + ex.key; return; }
     let image = '';
     if (rvImages[0]) { try { image = await shrinkToDataUrl(rvImages[0].file); } catch (e) {} }
-    window.__prefill = { name: r.name || $('#rv-name').value, role: f.role, type: f.type, title: f.title, ability: f.ability, abilityPlus: f.ability_plus, containment: f.containment, threat: f.threat, scent: f.scent, desc: $('#rv-notes').value + (r.place && r.place.story_role ? (Array.isArray(r.place.slow_links) ? '\n\nTheir story: ' : '\n\nWhere they fit: ') + r.place.where + '. ' + r.place.story_role : ''), image, review: r };
+    window.__prefill = { name: r.name || $('#rv-name').value, role: f.role, type: f.type, title: f.title, ability: f.ability, abilityPlus: f.ability_plus, containment: f.containment, threat: f.threat, scent: f.scent, desc: $('#rv-notes').value + (r.place && r.place.story_role ? (Array.isArray(r.place.slow_links) ? '\n\nTheir story: ' : '\n\nWhere they fit: ') + r.place.where + '. ' + r.place.story_role : ''), image, review: r, notes: kept };
     location.hash = '#new';
   };
   $('#rvAbil').onclick = () => { $('#ab-theme').value = (rec.review.name || '') + ': ' + (rec.review.first_impression || ''); if (ex) $('#ab-char').value = ex.key; location.hash = '#abilities'; };
+}
+
+/* ---------- expand a reviewed concept ---------- */
+const EXPAND_FOCUS = ['Backstory and origin', 'Personality and behaviour', 'Ability in detail', 'Appearance and design', 'Encounters and Fal-125 records', 'Rivals and relationships', 'Weaknesses and limits', 'Their world or setting'];
+function expansionHtml(x) {
+  const d = x.data || {};
+  return `<div class="panel report exp" data-exp="${esc(x.id)}">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h3>Expanded: ${esc((x.focus || []).join(', ') || 'whole concept')}</h3><span class="note">${when(x.created)}</span></div>
+    ${x.ask ? `<p class="note">You asked: ${esc(x.ask)}</p>` : ''}
+    ${d.summary ? `<p>${esc(d.summary)}</p>` : ''}
+    ${(d.sections || []).map((sec, i) => `<div class="exp-sec"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:10px 0 4px">${esc(sec.title)} <span class="guess">Suggestion</span></h3><label class="check" style="margin:0"><input type="checkbox" data-keep="${esc(x.id)}:${i}" ${(x.kept || []).includes(i) ? 'checked' : ''}> <span>Keep</span></label></div><p class="pre">${esc(sec.text)}</p></div>`).join('')}
+    ${d.questions && d.questions.length ? `<h3 style="margin-top:10px">Questions for you</h3>${list(d.questions)}` : ''}
+    ${d.next && d.next.length ? `<h3 style="margin-top:10px">Could expand next</h3>${list(d.next)}` : ''}
+    <div class="row"><button class="btn small danger" type="button" data-expdel="${esc(x.id)}">Delete this expansion</button></div>
+  </div>`;
+}
+function expandPanelHtml(rec) {
+  return `<div class="panel report" id="rvExpand" style="margin-top:18px">
+    <div class="eyebrow">Next step</div><h2>Expand on this concept</h2>
+    <p class="note">Pick what to build out, or write what you want. Claude builds on your notes and this review. Everything it adds is a suggestion: tick "Keep" on the parts you like, and only those go into the file when you save it.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0">${EXPAND_FOCUS.map(f => `<label class="check" style="margin:0"><input type="checkbox" data-focus="${esc(f)}"> <span>${esc(f)}</span></label>`).join('')}</div>
+    <label class="field"><span>What do you want to expand? (optional)</span><textarea id="ex-ask" rows="3" placeholder="e.g. How did Fal-125 first find out about them? What happened at the failed capture?"></textarea></label>
+    <label class="field"><span>Your own ideas to keep (optional)</span><textarea id="ex-mine" rows="2" placeholder="Anything you already decided that Claude must follow."></textarea></label>
+    <div class="row"><button class="btn primary" type="button" id="ex-go">Expand</button></div>
+    <div id="ex-out"></div>
+    <div id="ex-list" class="stack" style="margin-top:12px">${rec.expansions.slice().reverse().map(expansionHtml).join('')}</div>
+  </div>`;
+}
+function keptExpansionText(rec) {
+  const parts = [];
+  (rec.expansions || []).forEach(x => (x.kept || []).forEach(i => { const sec = x.data && x.data.sections && x.data.sections[i]; if (sec) parts.push(sec.title + ':\n' + sec.text); }));
+  return parts.length ? 'Expanded concept (kept from Claude suggestions):\n\n' + parts.join('\n\n') : '';
+}
+function wireExpand(rec) {
+  const box = $('#rvExpand'); if (!box) return;
+  const redraw = () => { $('#ex-list').innerHTML = rec.expansions.slice().reverse().map(expansionHtml).join(''); wireItems(); };
+  function wireItems() {
+    $$('[data-keep]', box).forEach(c => c.onchange = async () => {
+      const [id, i] = c.dataset.keep.split(':'); const x = rec.expansions.find(e => e.id === id); if (!x) return;
+      x.kept = (x.kept || []).filter(k => k !== +i); if (c.checked) x.kept.push(+i);
+      try { await save('reviews', rec); } catch (e) {}
+    });
+    $$('[data-expdel]', box).forEach(b => b.onclick = async () => {
+      if (!confirm('Delete this expansion?')) return;
+      rec.expansions = rec.expansions.filter(e => e.id !== b.dataset.expdel);
+      try { await save('reviews', rec, 'Expansion deleted'); } catch (e) {}
+      redraw();
+    });
+  }
+  wireItems();
+  $('#ex-go').onclick = async () => {
+    const focus = $$('[data-focus]', box).filter(c => c.checked).map(c => c.dataset.focus);
+    const ask = $('#ex-ask').value.trim(), mine = $('#ex-mine').value.trim();
+    const out = $('#ex-out'); const ctl = new AbortController(); const status = working(out, ctl); $('#ex-go').disabled = true;
+    const r = rec.review || {};
+    const kindText = r.kind === 'known' ? 'an UNCONTAINED ENTITY: Fal-125 knows about them and keeps a file, but does not hold them'
+      : r.kind === 'oneoff' ? 'a ONE-OFF character (rival, enemy or side story) with their own story, who may connect to Fal-125 slowly or never'
+      : r.kind === 'main' ? 'part of the main FAL-125 story' : 'not decided yet (one-off or main story)';
+    const earlier = rec.expansions.map(x => `- ${(x.focus || []).join(', ') || 'whole concept'}${x.ask ? ' (' + x.ask + ')' : ''}: ` + ((x.data && x.data.sections) || []).map((sec, i) => `${sec.title}${(x.kept || []).includes(i) ? ' [KEPT by the author]' : ''}: ${sec.text}`).join(' | ')).join('\n');
+    const prompt = `${digest()}
+
+=== TASK ===
+Expand on a character concept the author already had reviewed. Build the concept out in more depth.
+The character is ${kindText}.
+The review (JSON): ${JSON.stringify({ name: r.name, first_impression: r.first_impression, strengths: r.strengths, problems: r.problems, place: r.place, file: r.file, ideas: r.ideas, questions: r.questions })}
+Author's original notes: ${$('#rv-notes').value.trim() || '(see the review)'}
+${earlier ? 'Earlier expansions (build on them, do not repeat them; parts marked KEPT are accepted by the author and count as decided):\n' + earlier : ''}
+What to expand: ${focus.length ? focus.join(', ') : 'whatever would help the concept most'}
+${ask ? 'The author asks: ' + ask : ''}
+${mine ? 'The author has already decided this, follow it exactly: ' + mine : ''}
+Rules for this task:
+- Stay true to the author's notes, drawings and canon. Do not change what they decided. Fill gaps, do not replace.
+- Be concrete: real details, events, places, how the ability works step by step, what they want and fear. No vague filler.
+- Being new, a one-off or uncontained is never a problem. Do not force ties to the existing cast; mention a tie only if it really helps.
+- For "Encounters and Fal-125 records" you may write short in-universe file entries (sightings, incident notes, a failed capture) in a dry report style.
+- 3 to 6 sections, each one focused. Keep each section under about 150 words.
+
+Answer with this JSON shape:
+{"summary":"1-2 sentences on what you added","sections":[{"title":"","text":""}],"questions":["things only the author can decide"],"next":["2-4 ideas for what to expand next"]}`;
+    try {
+      const { data } = await AI.run({ prompt, search: false, onStatus: status, signal: ctl.signal });
+      rec.expansions.push({ id: uid('x'), created: Date.now(), focus, ask, data, kept: [] });
+      try { await save('reviews', rec, 'Expansion saved'); } catch (e) {}
+      out.innerHTML = ''; $('#ex-ask').value = ''; $$('[data-focus]', box).forEach(c => { c.checked = false; });
+      redraw();
+      const first = $('#ex-list .exp'); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { failed(out, e); }
+    finally { $('#ex-go').disabled = false; }
+  };
 }
 
 /* ---------- abilities ---------- */
