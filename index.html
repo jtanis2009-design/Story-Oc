@@ -1166,7 +1166,7 @@ function renderFile(key) {
     <div class="head"><div><a href="#files" class="note">← All files</a><div class="file-no" style="margin-top:8px">ITEM FAL-${esc(c.id || '????')}${c.origin === 'book' ? ' · CHARACTER BOOK ONLY' : c.mine ? ' · NEW FILE' : ''}</div><h1>${esc(c.name)}</h1>${c.title ? `<p class="lede">${esc(c.title)}</p>` : ''}</div>
       <div class="row">${c.mine ? `<a class="btn" href="#edit-${esc(c.key)}">Edit</a><button class="btn danger" type="button" id="delChar">Delete</button>` : ''}<button class="btn" type="button" id="toReview">Review with Claude</button><button class="btn" type="button" id="toAbil">Ability ideas</button></div></div>
     <figure class="hero">
-      <div class="pswitch" role="group" aria-label="Picture">${main ? '<button type="button" data-pv="drawing" aria-pressed="true">Main drawing</button>' : ''}<button type="button" data-pv="sprite" aria-pressed="${main ? 'false' : 'true'}">In game</button></div>
+      <div class="pswitch" role="group" aria-label="Picture">${main ? '<button type="button" data-pv="drawing" aria-pressed="true">Main drawing</button>' : ''}${main && !c.sprite ? '' : `<button type="button" data-pv="sprite" aria-pressed="${main ? 'false' : 'true'}">In game</button>`}</div>
       <div class="vchips" id="vchips" ${main ? 'hidden' : ''}>${(c.versions || []).length > 1 ? c.versions.map((v, i) => `<button type="button" data-ver="${i}" aria-pressed="${i === c.versions.length - 1}">${esc(v.label.replace(' (now)', ''))}<small>${i === c.versions.length - 1 ? 'now' : esc(v.note.replace('game ', ''))}</small></button>`).join('') : ''}</div>
       <div class="vchips" id="dchips" ${main && arts.length > 1 ? '' : 'hidden'}>${byDate.map(a => `<button type="button" data-dv="${esc(a.id)}" aria-pressed="${a === main}">${esc(dateKey(artDate(a)).slice(0, 4) || 'Undated')}<small>${a === main ? 'main' : esc(artDate(a) && artDate(a).length > 4 ? artDate(a) : '')}</small></button>`).join('')}</div>
       <button type="button" class="hero-img" id="heroPic" aria-label="Open picture">${main ? heroDrawing : picHtml(c)}</button>
@@ -1588,8 +1588,9 @@ Scores are whole numbers from 1 to 10. Be strict: 5 is average.${kind === 'main'
     const { data, sources } = await AI.run({ prompt, images: imgs, search: $('#rv-search').checked, onStatus: status, signal: ctl.signal });
     if (data && typeof data === 'object') data.kind = kind;
     let image = '';
-    if (rvImages[0]) { try { image = await shrinkToDataUrl(rvImages[0].file); } catch (e) {} }
-    const rec = await save('reviews', { id: uid('r'), created: Date.now(), name: data.name || name || (ex && ex.name) || 'Unnamed', review: data, sources, existing: exKey || '', kind, notes, image });
+    let pic = null;
+    if (rvImages[0]) { try { const k = await keepPic(rvImages[0].file); image = k.image; pic = k.pic; } catch (e) {} }
+    const rec = await save('reviews', { id: uid('r'), created: Date.now(), name: data.name || name || (ex && ex.name) || 'Unnamed', review: data, sources, existing: exKey || '', kind, notes, image, pic });
     showReview(rec); renderHistories();
   } catch (e) { failed(out, e); }
   finally { $('#rv-go').disabled = false; }
@@ -1605,6 +1606,14 @@ function showReview(rec) {
 }
 
 /* ---------- working file: change and expand a reviewed concept, then add it to the record ---------- */
+async function keepPic(file) {
+  const image = await shrinkToDataUrl(file);
+  const pic = { key: uid('p') };
+  try { const bm = await createImageBitmap(file); pic.ar = +(bm.width / bm.height).toFixed(3); pic.crop = await autoCrop(file); } catch (e) {}
+  if (Store.mode === 'cloud' && Store.assets) { try { pic.assetId = (await Store.assets.upload(await shrinkToBlob(file, 2400))).id; } catch (e) {} }
+  else pic.src = await shrinkToDataUrl(file, 2000);
+  return { image, pic };
+}
 const DRAFT_FIELDS = [['name', 'Name'], ['cid', 'File number'], ['title', 'Title'], ['role', 'Role'], ['type', 'Type'], ['containment', 'Containment'], ['threat', 'Threat'], ['scent', 'Scent'], ['ability', 'Ability'], ['abilityPlus', 'Ability+'], ['desc', 'Description and lore'], ['notes', 'Notes']];
 const DRAFT_LONG = { ability: 3, abilityPlus: 2, desc: 10, notes: 4 };
 const EXPAND_FOCUS = ['Backstory and origin', 'Personality and behaviour', 'Ability in detail', 'Appearance and design', 'Encounters and Fal-125 records', 'Rivals and relationships', 'Weaknesses and limits', 'Their world or setting'];
@@ -1615,7 +1624,7 @@ function newDraft(rec, ex) {
   const story = [rec.notes || '', p.story_role ? (r.kind === 'known' ? 'Where they are: ' : Array.isArray(p.slow_links) ? 'Their story: ' : 'Where they fit: ') + [p.where, p.why, p.story_role].filter(Boolean).join('. ') : ''].filter(Boolean).join('\n\n');
   const kept = [];
   (rec.expansions || []).forEach(x => (x.kept || []).forEach(i => { const s = x.data && x.data.sections && x.data.sections[i]; if (s) kept.push(s.title + ':\n' + s.text); }));
-  return { name: r.name || rec.name || '', cid: nextFreeId(), title: f.title || '', role: f.role || '', type: f.type || '', containment: f.containment || '', threat: f.threat || '', scent: f.scent || '', ability: f.ability || '', abilityPlus: f.ability_plus || '', desc: story + (kept.length ? '\n\n' + kept.join('\n\n') : ''), notes: '', image: rec.image || '' };
+  return { name: r.name || rec.name || '', cid: nextFreeId(), title: f.title || '', role: f.role || '', type: f.type || '', containment: f.containment || '', threat: f.threat || '', scent: f.scent || '', ability: f.ability || '', abilityPlus: f.ability_plus || '', desc: story + (kept.length ? '\n\n' + kept.join('\n\n') : ''), notes: '', image: rec.image || '', pic: rec.pic || null };
 }
 function draftFieldsHtml(d) {
   return DRAFT_FIELDS.map(([k, l]) => DRAFT_LONG[k]
@@ -1682,7 +1691,7 @@ function wireDraft(rec, ex) {
   $('#df-log').innerHTML = draftLogHtml(rec); wireFields();
   const drawPic = () => { $('#df-pic').innerHTML = rec.draft.image ? `<figure><img src="${esc(rec.draft.image)}" alt="File picture" style="width:120px;height:120px"></figure>` : '<span class="note">No picture yet.</span>'; $('#df-picbtn').textContent = rec.draft.image ? 'Change picture' : 'Add picture'; };
   $('#df-picbtn').onclick = () => $('#df-picfile').click();
-  $('#df-picfile').onchange = async () => { const f = $('#df-picfile').files[0]; $('#df-picfile').value = ''; if (!f) return; try { rec.draft.image = await shrinkToDataUrl(f); drawPic(); store(); } catch (e) { toast('That picture could not be read.'); } };
+  $('#df-picfile').onchange = async () => { const f = $('#df-picfile').files[0]; $('#df-picfile').value = ''; if (!f) return; try { const k = await keepPic(f); rec.draft.image = k.image; rec.draft.pic = k.pic; drawPic(); store(); } catch (e) { toast('That picture could not be read.'); } };
 
   exImages.forEach(f => URL.revokeObjectURL(f.url)); exImages = [];
   const drawThumbs = () => {
@@ -1691,7 +1700,7 @@ function wireDraft(rec, ex) {
   };
   wireDrop($('#ex-drop'), $('#ex-file'), files => { for (const f of files) if (exImages.length < 4 && /^image\//.test(f.type)) exImages.push({ file: f, url: URL.createObjectURL(f) }); drawThumbs(); });
 
-  $('#df-undo').onclick = () => { if (!rec.draftHistory || !rec.draftHistory.length) return; const img = rec.draft.image; rec.draft = rec.draftHistory.pop(); if (!rec.draft.image) rec.draft.image = img; (rec.draftLog || []).pop(); redrawFields(); drawPic(); store(); toast('Last change undone'); };
+  $('#df-undo').onclick = () => { if (!rec.draftHistory || !rec.draftHistory.length) return; const img = rec.draft.image, pic = rec.draft.pic; rec.draft = rec.draftHistory.pop(); if (!rec.draft.image) { rec.draft.image = img; rec.draft.pic = pic; } (rec.draftLog || []).pop(); redrawFields(); drawPic(); store(); toast('Last change undone'); };
 
   $('#ex-go').onclick = () => runChange($('#ex-out'), $('#ex-go'));
   async function runChange(out, btn, askOverride) {
@@ -1732,11 +1741,11 @@ Answer with this JSON shape:
     try {
       const { data } = await AI.run({ prompt, images: imgs, search: false, onStatus: status, signal: ctl.signal });
       const nf = (data && data.file) || {};
-      rec.draftHistory = (rec.draftHistory || []).concat([Object.assign({}, rec.draft)]).slice(-6).map(h => { const c = Object.assign({}, h); delete c.image; return c; });
+      rec.draftHistory = (rec.draftHistory || []).concat([Object.assign({}, rec.draft)]).slice(-6).map(h => { const c = Object.assign({}, h); delete c.image; delete c.pic; return c; });
       DRAFT_FIELDS.forEach(([k]) => { if (typeof nf[k] === 'string') rec.draft[k] = nf[k]; });
       const pics = [];
       for (const f of imgs) { try { pics.push(await shrinkToDataUrl(f, 200)); } catch (e) {} }
-      if (!rec.draft.image && imgs[0]) { try { rec.draft.image = await shrinkToDataUrl(imgs[0]); drawPic(); } catch (e) {} }
+      if (!rec.draft.image && imgs[0]) { try { const k = await keepPic(imgs[0]); rec.draft.image = k.image; rec.draft.pic = k.pic; drawPic(); } catch (e) {} }
       rec.draftLog = (rec.draftLog || []).concat([{ created: Date.now(), ask: ask || focus.join(', '), changes: data.changes || [], questions: data.questions || [], pics }]).slice(-10);
       await save('reviews', rec, 'File updated').catch(() => {});
       out.innerHTML = ''; $('#ex-out').innerHTML = ''; $('#ex-ask').value = ''; $$('[data-focus]', box).forEach(c => { c.checked = false; });
@@ -1756,11 +1765,23 @@ Answer with this JSON shape:
     if (target && !confirm('Write these changes into ' + (target.name || 'the file') + ' in the record?')) return;
     const doc = Object.assign({}, target || { id: uid('c'), created: Date.now(), color: '' });
     ['name', 'cid', 'title', 'role', 'type', 'containment', 'threat', 'scent', 'ability', 'abilityPlus', 'desc', 'notes'].forEach(k => { doc[k] = (d[k] || '').trim(); });
-    doc.image = d.image || doc.image || '';
-    doc.review = rec.review; doc.updated = Date.now();
+    if (!target) doc.image = '';
+    delete doc.review; doc.updated = Date.now();
     sv.disabled = true;
     try {
       await save('chars', doc, target ? 'File updated in the record' : 'File added to the record');
+      const pic = d.pic || (d.image ? { key: 'img-' + d.image.length + d.image.slice(-24), src: d.image } : null);
+      if (pic && pic.key !== rec.savedPicKey) {
+        let src = pic.src;
+        if (!pic.assetId && Store.mode === 'cloud' && Store.assets && src) { try { pic.assetId = (await Store.assets.upload(dataUrlToBlob(src))).id; src = ''; } catch (e) {} }
+        for (const a of artFor(doc.id).filter(a => a.main)) await save('art', Object.assign({}, a, { main: false }));
+        const art = { id: uid('a'), char: doc.id, caption: doc.name + (doc.cid ? ' (ID ' + doc.cid + ')' : ''), main: true, created: Date.now(), drawn: '' };
+        if (pic.ar) art.ar = pic.ar;
+        if (pic.crop) art.crop = pic.crop;
+        if (pic.assetId) art.assetId = pic.assetId; else art.src = src;
+        await save('art', art);
+        rec.savedPicKey = pic.key;
+      }
       rec.savedAs = doc.id; await save('reviews', rec).catch(() => {});
       location.hash = '#file-' + doc.id;
     } catch (e) { sv.disabled = false; }

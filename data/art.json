@@ -5503,5 +5503,22 @@
 "id": "a-hemo-sheet-2026",
 "src": "drawings/hemo-sheet-2026.webp",
 "thumb": "drawings/thumb/hemo-sheet-2026.webp"
+},
+{
+"ar": 1.879,
+"caption": "Javana (ID 0142)",
+"char": "cmxf7vpm71gtp",
+"created": 1796766000000,
+"crop": {
+"bg": "#fafafa",
+"x": 0.74,
+"y": 0.5
+},
+"drawn": "",
+"main": true,
+"updated": 1796766000000,
+"id": "a-javana-sheet",
+"src": "drawings/javana-sheet.webp",
+"thumb": "drawings/thumb/javana-sheet.webp"
 }
 ]
