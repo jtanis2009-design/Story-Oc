@@ -459,7 +459,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
     <div class="head"><div>
       <div class="eyebrow">Intake review</div>
       <h1>Character Review</h1>
-      <p class="lede">Show Claude a drawing or describe a character. You get an honest review, the existing characters it is close to, and where it could fit in your universe.</p>
+      <p class="lede">Show Claude a drawing or describe a character. You get an honest review, the existing characters it is close to, and either its own story (for one-off rivals and enemies) or where it fits in your universe.</p>
     </div></div>
     <div class="tool">
       <form id="revForm" class="panel" autocomplete="off">
@@ -469,6 +469,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: n
         </div>
         <label class="field"><span>Name</span><input type="text" id="rv-name" placeholder="Leave empty if it has none yet"></label>
         <label class="field"><span>What you have so far</span><textarea id="rv-notes" rows="6" placeholder="Ability, personality, where they come from, which game they won, anything."></textarea></label>
+        <label class="field"><span>What kind of character</span><select id="rv-kind"><option value="oneoff">One-off (rival, enemy, side story) that can connect to Fal-125 slowly</option><option value="main">Part of the main Fal-125 story</option><option value="">Not sure yet</option></select></label>
         <label class="field"><span>Role you want</span><select id="rv-role"><option value="">Let Claude suggest</option><option>Tank</option><option>Damage</option><option>Healer</option></select></label>
         <label class="field"><span>Or review an existing file</span><select id="rv-existing"><option value="">None</option></select></label>
         <label class="check"><input type="checkbox" id="rv-search" checked> <span class="search-lab">Search the web for inspirations</span></label>
@@ -769,7 +770,7 @@ const SYSTEM = `You are the story editor and lore keeper for FAL-125, an origina
 Rules:
 - The author's canon always wins. Never change established facts. When you suggest something new, say it is a suggestion.
 - Give real, honest criticism. Do not flatter. If something does not work, say so plainly, explain why, and say how to fix it.
-- Always compare against the existing characters and story you are given, and name the ones that are similar.
+- Compare against the existing characters and story you are given to spot real overlap, and name the ones that are similar. But new concepts are welcome: the author often makes one-off rivals and enemies that only slowly connect to Fal-125. Never treat "new" or "not connected yet" as a flaw.
 - Write in plain, simple English with short sentences. The author's first language is not English.
 - Inspirations are real works, myths, science, history or tropes the author can learn from. Never suggest copying another work.
 - Reply with ONE JSON object in a \`\`\`json code block, in exactly the shape asked for, and nothing after it.`;
@@ -1352,10 +1353,10 @@ function reviewHtml(r, sources, o = {}) {
   const f = r.file || {}; const p = r.place || {};
   const core = `
     <div class="panel report"><div class="eyebrow">Review</div><h2>${esc(r.name || 'Unnamed character')}</h2><p>${esc(r.first_impression)}</p>
-      <div class="scores">${scoreBox('design', 'Design')}${scoreBox('originality', 'Originality')}${scoreBox('fits_universe', 'Fits the universe')}${scoreBox('story_potential', 'Story potential')}</div></div>
+      <div class="scores">${scoreBox('design', 'Design')}${scoreBox('originality', 'Originality')}${scoreBox('fits_universe', 'Fits the universe')}${scoreBox('stands_alone', 'Works on its own')}${scoreBox('story_potential', 'Story potential')}</div></div>
     <div class="grid2"><div class="panel report"><h3>Strong points</h3>${list(r.strengths)}</div><div class="panel report"><h3>Problems</h3>${list(r.problems)}</div></div>
     <div class="panel report"><h3>Already in your universe</h3>${list(r.similar_existing, s => `<b>${esc(s.name)}</b>: ${esc(s.why)}${s.keep_different ? `<br><span class="note">Keep it different: ${esc(s.keep_different)}</span>` : ''}`)}</div>
-    <div class="panel report"><h3>Where it fits</h3><p><b>${esc(p.where)}</b>${p.why ? ' ' + esc(p.why) : ''}</p>${p.story_role ? `<p>${esc(p.story_role)}</p>` : ''}${p.first_scene ? `<p class="entry">${esc(p.first_scene)}</p>` : ''}${Array.isArray(p.connections) && p.connections.length ? `<h3 style="margin-top:8px">Connections</h3>${list(p.connections, c => `<b>${esc(c.name)}</b>: ${esc(c.relation)}`)}` : ''}</div>`;
+    <div class="panel report"><h3>${Array.isArray(p.slow_links) ? 'Their own story' : 'Where it fits'}</h3><p><b>${esc(p.where)}</b>${p.why ? ' ' + esc(p.why) : ''}</p>${p.story_role ? `<p>${esc(p.story_role)}</p>` : ''}${p.first_scene ? `<p class="entry">${esc(p.first_scene)}</p>` : ''}${Array.isArray(p.connections) && p.connections.length ? `<h3 style="margin-top:8px">Connections</h3>${list(p.connections, c => `<b>${esc(c.name)}</b>: ${esc(c.relation)}`)}` : ''}${Array.isArray(p.slow_links) && p.slow_links.length ? `<h3 style="margin-top:8px">Slow ways to connect to Fal-125 later <span class="guess">Optional</span></h3>${list(p.slow_links)}` : ''}</div>`;
   if (o.compact) return core;
   return core + `
     <div class="panel report"><h3>Suggested file <span class="guess">Suggestion</span></h3><dl class="kv" style="padding:0">${[['Role', f.role], ['Type', f.type], ['Title', f.title], ['Ability', f.ability], ['Ability+', f.ability_plus], ['Containment', f.containment], ['Threat', f.threat], ['Scent', f.scent]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
@@ -1364,7 +1365,7 @@ function reviewHtml(r, sources, o = {}) {
 }
 async function runReview(ev) {
   ev.preventDefault();
-  const name = $('#rv-name').value.trim(), notes = $('#rv-notes').value.trim(), role = $('#rv-role').value, exKey = $('#rv-existing').value;
+  const name = $('#rv-name').value.trim(), notes = $('#rv-notes').value.trim(), role = $('#rv-role').value, kind = $('#rv-kind').value, exKey = $('#rv-existing').value;
   const ex = exKey ? allChars().find(c => c.key === exKey) : null;
   const imgs = rvImages.map(f => f.file);
   if (ex && !imgs.length) {
@@ -1377,7 +1378,14 @@ async function runReview(ev) {
   const prompt = `${digest()}
 
 === TASK ===
-Review a character the author is working on, and say where it could fit in the FAL-125 universe.
+Review a character the author is working on.
+${kind === 'oneoff' ? `This is a ONE-OFF character: a rival, enemy or side-story character with their own story. The author often makes these first and only slowly connects them to Fal-125 over time, or never.
+- Judge the character on their own: design, idea, personality, ability and the story they could carry by themselves.
+- Not being connected to Fal-125, the facility or the main cast is NOT a problem. Never list it as a problem and never lower a score for it.
+- New ideas, new places, new kinds of beings and new rules are welcome. Do not push the character to match the existing story.
+- In "place": "where" is the character's own setting or story, and "story_role" is their own arc (a rivalry, a hunt, a one-off fight). "connections" is ONLY for real overlap or a rival the author named; it can be empty.
+- In "place.slow_links" give 2-4 small, optional hints that could tie them to Fal-125 later (a rumour, an object, a sighting, a file that mentions them). Keep them light, the author decides if and when.
+- Use "similar_existing" only to warn about real overlap with an existing character, so the new one stays original.` : kind === 'main' ? 'This character is meant to be part of the main FAL-125 story. Say where they could fit in the universe.' : 'The author has not decided yet if this is a one-off character (rival, enemy, side story) or part of the main FAL-125 story. Judge the character on their own first. Being new or not connected yet is NOT a problem. Then say how they could work either way.'}
 Name: ${name || (ex ? ex.name : '(not named yet)')}
 Author's notes: ${notes || '(none)'}
 Role the author wants: ${role || 'not decided, suggest one'}${exText}
@@ -1385,11 +1393,11 @@ ${imgs.length ? imgs.length + ' picture(s) of the character are attached (drawin
 The next free file number is ${nextFreeId()}.
 
 Answer with this JSON shape:
-{"name":"","first_impression":"2-4 sentences","scores":{"design":0,"originality":0,"fits_universe":0,"story_potential":0},"strengths":[""],"problems":["honest problems"],"similar_existing":[{"name":"existing character or story beat","why":"how it is similar","keep_different":"how to keep the new one distinct"}],"place":{"where":"world, saga or moment in the timeline","why":"","story_role":"what they do in the story","first_scene":"a short idea for their first appearance","connections":[{"name":"existing character","relation":""}]},"file":{"role":"Tank|Damage|Healer","type":"Angel|Demon|Human|Hybrid|Other","title":"","ability":"","ability_plus":"","containment":"Low|Medium|High|Extreme|Unknown","threat":"Low|Medium|High|Extreme","scent":""},"ideas":[""],"questions":[""],"inspirations":[{"title":"","why":"","url":"","search":""}]}
-Scores are whole numbers from 1 to 10. Be strict: 5 is average.`;
+{"name":"","first_impression":"2-4 sentences","scores":{"design":0,"originality":0,${kind === 'main' ? '"fits_universe":0' : '"stands_alone":0'},"story_potential":0},"strengths":[""],"problems":["honest problems"],"similar_existing":[{"name":"existing character or story beat","why":"how it is similar","keep_different":"how to keep the new one distinct"}],"place":{"where":"world, saga or moment in the timeline","why":"","story_role":"what they do in the story","first_scene":"a short idea for their first appearance","connections":[{"name":"existing character","relation":""}]${kind === 'main' ? '' : ',"slow_links":[""]'}},"file":{"role":"Tank|Damage|Healer","type":"Angel|Demon|Human|Hybrid|Other","title":"","ability":"","ability_plus":"","containment":"Low|Medium|High|Extreme|Unknown","threat":"Low|Medium|High|Extreme","scent":""},"ideas":[""],"questions":[""],"inspirations":[{"title":"","why":"","url":"","search":""}]}
+Scores are whole numbers from 1 to 10. Be strict: 5 is average.${kind === 'main' ? '' : ' "stands_alone" means how well the character works as their own story, without needing the rest of the universe.'}`;
   try {
     const { data, sources } = await AI.run({ prompt, images: imgs, search: $('#rv-search').checked, onStatus: status, signal: ctl.signal });
-    const rec = await save('reviews', { id: uid('r'), created: Date.now(), name: data.name || name || (ex && ex.name) || 'Unnamed', review: data, sources, existing: exKey || '' });
+    const rec = await save('reviews', { id: uid('r'), created: Date.now(), name: data.name || name || (ex && ex.name) || 'Unnamed', review: data, sources, existing: exKey || '', kind });
     showReview(rec); renderHistories();
   } catch (e) { failed(out, e); }
   finally { $('#rv-go').disabled = false; }
@@ -1404,7 +1412,7 @@ function showReview(rec) {
     if (ex && ex.mine) { await save('chars', Object.assign({}, ex.raw, { review: r }), 'Review attached'); location.hash = '#file-' + ex.key; return; }
     let image = '';
     if (rvImages[0]) { try { image = await shrinkToDataUrl(rvImages[0].file); } catch (e) {} }
-    window.__prefill = { name: r.name || $('#rv-name').value, role: f.role, type: f.type, title: f.title, ability: f.ability, abilityPlus: f.ability_plus, containment: f.containment, threat: f.threat, scent: f.scent, desc: $('#rv-notes').value + (r.place && r.place.story_role ? '\n\nWhere they fit: ' + r.place.where + '. ' + r.place.story_role : ''), image, review: r };
+    window.__prefill = { name: r.name || $('#rv-name').value, role: f.role, type: f.type, title: f.title, ability: f.ability, abilityPlus: f.ability_plus, containment: f.containment, threat: f.threat, scent: f.scent, desc: $('#rv-notes').value + (r.place && r.place.story_role ? (Array.isArray(r.place.slow_links) ? '\n\nTheir story: ' : '\n\nWhere they fit: ') + r.place.where + '. ' + r.place.story_role : ''), image, review: r };
     location.hash = '#new';
   };
   $('#rvAbil').onclick = () => { $('#ab-theme').value = (rec.review.name || '') + ': ' + (rec.review.first_impression || ''); if (ex) $('#ab-char').value = ex.key; location.hash = '#abilities'; };
