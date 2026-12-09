@@ -55,5 +55,43 @@
 "type": "Demon",
 "updated": 1796766000000,
 "id": "cmxf7vpm71gtp"
+},
+{
+"ability": "",
+"abilityPlus": "",
+"containment": "",
+"desc": "",
+"image": "",
+"notes": "",
+"role": "",
+"scent": "",
+"threat": "",
+"title": "",
+"type": "",
+"cid": "0143",
+"color": "#3a2a20",
+"created": 1796900000000,
+"updated": 1796900000000,
+"name": "The Skull Frog",
+"id": "c0143"
+},
+{
+"ability": "",
+"abilityPlus": "",
+"containment": "",
+"desc": "",
+"image": "",
+"notes": "",
+"role": "",
+"scent": "",
+"threat": "",
+"title": "",
+"type": "",
+"cid": "0144",
+"color": "#2a1a1c",
+"created": 1796900000001,
+"updated": 1796900000001,
+"name": "Beakon",
+"id": "c0144"
 }
 ]

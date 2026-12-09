@@ -1198,6 +1198,8 @@ function renderFile(key) {
     $$('#dchips [data-dv]').forEach(x => x.setAttribute('aria-pressed', String(!!main && x.dataset.dv === main.id)));
     $$('#vchips [data-ver]').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.ver === vers.length - 1)));
   };
+  /* only sketches so far (none marked main): show the game sprite first */
+  if (main && !main.main && c.sprite) setHero('sprite');
   $$('#vchips [data-ver]').forEach(x => x.onclick = () => {
     const v = vers[+x.dataset.ver];
     $$('#vchips [data-ver]').forEach(y => y.setAttribute('aria-pressed', String(y === x)));

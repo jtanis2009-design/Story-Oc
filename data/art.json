@@ -5569,5 +5569,39 @@
 "id": "a-javana-sheet",
 "src": "drawings/javana-sheet.webp",
 "thumb": "drawings/thumb/javana-sheet.webp"
+},
+{
+"id": "a-skullfrog-sketch",
+"char": "c0143",
+"caption": "The Skull Frog (ID 0143), sketch",
+"main": false,
+"created": 1796900000000,
+"updated": 1796900000000,
+"drawn": "",
+"ar": 0.979,
+"crop": {
+"bg": "#e8e6e2",
+"x": 0.5,
+"y": 0.5
+},
+"src": "drawings/skullfrog-sketch.webp",
+"thumb": "drawings/thumb/skullfrog-sketch.webp"
+},
+{
+"id": "a-beakon-sketch",
+"char": "c0144",
+"caption": "Beakon (ID 0144), sketch",
+"main": false,
+"created": 1796900000000,
+"updated": 1796900000000,
+"drawn": "",
+"ar": 0.783,
+"crop": {
+"bg": "#e8e6e2",
+"x": 0.5,
+"y": 0.5
+},
+"src": "drawings/beakon-sketch.webp",
+"thumb": "drawings/thumb/beakon-sketch.webp"
 }
 ]

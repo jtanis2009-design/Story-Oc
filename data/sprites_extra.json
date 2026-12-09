@@ -61,5 +61,35 @@
     "src": "sprites/extra/hole_devil_ko.webp"
    }
   ]
+ },
+ "c0143": {
+  "sprite": "sprites/extra/c0143.webp",
+  "gallery": [
+   {
+    "label": "Attack pose",
+    "kind": "pose",
+    "src": "sprites/extra/c0143_atk.webp"
+   },
+   {
+    "label": "Knocked out",
+    "kind": "pose",
+    "src": "sprites/extra/c0143_ko.webp"
+   }
+  ]
+ },
+ "c0144": {
+  "sprite": "sprites/extra/c0144.webp",
+  "gallery": [
+   {
+    "label": "Attack pose",
+    "kind": "pose",
+    "src": "sprites/extra/c0144_atk.webp"
+   },
+   {
+    "label": "Knocked out",
+    "kind": "pose",
+    "src": "sprites/extra/c0144_ko.webp"
+   }
+  ]
  }
 }
