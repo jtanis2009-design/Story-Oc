@@ -91,5 +91,20 @@
     "src": "sprites/extra/c0144_ko.webp"
    }
   ]
+ },
+ "cmxf7vpm71gtp": {
+  "sprite": "sprites/extra/cmxf7vpm71gtp.webp",
+  "gallery": [
+   {
+    "label": "Attack pose",
+    "kind": "pose",
+    "src": "sprites/extra/cmxf7vpm71gtp_atk.webp"
+   },
+   {
+    "label": "Knocked out",
+    "kind": "pose",
+    "src": "sprites/extra/cmxf7vpm71gtp_ko.webp"
+   }
+  ]
  }
 }
