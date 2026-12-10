@@ -147,5 +147,57 @@
     "src": "sprites/extra/cmxf7vpm71gtp_ko.webp"
    }
   ]
+ },
+ "snavo": {
+  "gallery": [
+   {
+    "label": "Snavo · New Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/snavo_legend2.webp"
+   },
+   {
+    "label": "New Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/snavo_legend2_atk.webp"
+   },
+   {
+    "label": "New Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/snavo_legend2_ko.webp"
+   }
+  ]
+ },
+ "sna": {
+  "gallery": [
+   {
+    "label": "Sna · New Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/sna_legend2.webp"
+   },
+   {
+    "label": "New Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/sna_legend2_atk.webp"
+   }
+  ]
+ },
+ "bearer": {
+  "gallery": [
+   {
+    "label": "Bearer · New Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/bearer_legend2.webp"
+   },
+   {
+    "label": "New Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/bearer_legend2_atk.webp"
+   },
+   {
+    "label": "New Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/bearer_legend2_ko.webp"
+   }
+  ]
  }
 }
