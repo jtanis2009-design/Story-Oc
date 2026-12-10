@@ -202,6 +202,7 @@ details.scenes summary { cursor: pointer; font-family: var(--f-mono); font-size:
 .pswitch button { flex: 1; border: 0; background: transparent; padding: 8px 6px; cursor: pointer; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pswitch button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--stamp); }
 .gal-sec + .gal-sec { margin-top: 16px; }
+.gal-note { font-size: 12.5px; color: var(--muted); margin: -4px 0 8px; }
 .gal-sec h3 { font-family: var(--f-mono); font-size: 11.5px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; align-items: start; }
 .gal .g { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); padding: 0; cursor: pointer; display: flex; flex-direction: column; text-align: left; overflow: hidden; color: inherit; }
@@ -978,7 +979,14 @@ function applyExtraSprites(list) {
     }
     if (x.gallery && x.gallery.length) o.gallery = (o.gallery || []).filter(g => !x.gallery.some(n => n.label === g.label && n.kind === g.kind)).concat(x.gallery);
     return o;
-  });
+  }).map(addWildsLooks);
+}
+/* Shiny, Breach and Frostbitten: looks that only exist in Wilds (the game in the Uquna app), from data/wilds_looks.json */
+function addWildsLooks(c) {
+  const W = S.wildsLooks, n = W && W.chars ? W.chars[c.key] : undefined;
+  if (n == null || !c.sprite) return c;
+  const looks = W.looks.map(l => ({ label: l.label, kind: 'wilds', filter: Array.isArray(l.filter) ? l.filter[n % l.filter.length] : l.filter, about: l.about || '' }));
+  return Object.assign({}, c, { gallery: (c.gallery || []).filter(g => g.kind !== 'wilds').concat(looks) });
 }
 function nextFreeId() { let m = 0; for (const c of allChars()) { const n = parseInt(c.id, 10); if (n > m) m = n; } return String(m + 1).padStart(4, '0'); }
 function charLine(c) {
@@ -1354,11 +1362,11 @@ async function shrinkToBlob(blob, max) {
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   return await new Promise(res => c.toBlob(b => res(b || blob), 'image/webp', 0.9));
 }
-const GAL_GROUPS = [['form', 'Forms'], ['mini', 'Mini forms'], ['pose', 'Poses'], ['drawing', 'Drawings already in the game'], ['skin', 'Skins'], ['recolour', 'Recolours']];
+const GAL_GROUPS = [['form', 'Forms'], ['mini', 'Mini forms'], ['pose', 'Poses'], ['drawing', 'Drawings already in the game'], ['skin', 'Skins'], ['recolour', 'Recolours'], ['wilds', 'Wilds looks']];
 function versionItems(c) { const v = c.versions || []; return v.length > 1 ? v.map(x => ({ src: x.src, filter: '', label: `${x.label} · ${x.note}` })) : []; }
 function galleryItems(c) {
   const g = c.gallery || [];
-  return versionItems(c).concat(GAL_GROUPS.flatMap(([k]) => g.filter(x => x.kind === k)).map(x => ({ src: x.src || c.sprite, filter: x.filter || '', label: x.label })));
+  return versionItems(c).concat(GAL_GROUPS.flatMap(([k]) => g.filter(x => x.kind === k)).map(x => ({ src: x.src || c.sprite, filter: x.filter || '', label: x.kind === 'wilds' ? `${x.label} · only in Wilds for now. ${x.about || ''}` : x.label })));
 }
 function galleryHtml(c) {
   const g = c.gallery || [], vi = versionItems(c);
@@ -1368,7 +1376,7 @@ function galleryHtml(c) {
   const secs = vsec + GAL_GROUPS.map(([k, title]) => {
     const items = g.filter(x => x.kind === k);
     if (!items.length) return '';
-    return `<div class="gal-sec"><h3>${title} <span class="count">${items.length}</span></h3><div class="gal">${items.map(x => `<button type="button" class="g" data-lb="gal:${i++}"><span class="im"><img src="${esc(x.src || c.sprite)}" alt="${esc(x.label)}" loading="lazy"${x.filter ? ` style="filter:${esc(x.filter)}"` : ''}></span><span class="cap">${esc(x.label)}</span></button>`).join('')}</div></div>`;
+    return `<div class="gal-sec"><h3>${title} <span class="count">${items.length}</span></h3>${k === 'wilds' && S.wildsLooks ? `<p class="gal-note">${esc(S.wildsLooks.note)}</p>` : ''}<div class="gal">${items.map(x => `<button type="button" class="g" data-lb="gal:${i++}"><span class="im"><img src="${esc(x.src || c.sprite)}" alt="${esc(x.label)}" loading="lazy"${x.filter ? ` style="filter:${esc(x.filter)}"` : ''}></span><span class="cap">${esc(x.label)}</span></button>`).join('')}</div></div>`;
   }).join('');
   return secs;
 }
@@ -2413,6 +2421,7 @@ async function start() {
     try { S.staticArt = await (await fetch('data/art.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticArt = []; }
     try { S.staticChars = await (await fetch('data/chars.json', { cache: 'no-cache' })).json(); } catch (e) { S.staticChars = []; }
     try { S.extraSprites = await (await fetch('data/sprites_extra.json', { cache: 'no-cache' })).json(); } catch (e) { S.extraSprites = {}; }
+    try { S.wildsLooks = await (await fetch('data/wilds_looks.json', { cache: 'no-cache' })).json(); } catch (e) { S.wildsLooks = null; }
   } catch (e) { $('#cards').innerHTML = '<div class="empty">Could not load the built-in files. Reload the page.</div>'; }
   await Promise.all([Store.init(), AI.init()]);
   S.ready = true;

@@ -11,12 +11,33 @@
     "label": "Knocked out",
     "kind": "pose",
     "src": "sprites/extra/c0140_ko.webp"
+   },
+   {
+    "label": "Toxic Spore",
+    "kind": "recolour",
+    "filter": "hue-rotate(95deg) saturate(1.5)"
+   },
+   {
+    "label": "Midnight Cap",
+    "kind": "recolour",
+    "filter": "hue-rotate(230deg) saturate(1.3) brightness(.9)"
    }
   ]
  },
  "c0141": {
   "sprite": "sprites/extra/c0141.webp",
-  "gallery": []
+  "gallery": [
+   {
+    "label": "Ember Smile",
+    "kind": "recolour",
+    "filter": "sepia(1) saturate(4) hue-rotate(-30deg)"
+   },
+   {
+    "label": "Old Film",
+    "kind": "recolour",
+    "filter": "grayscale(1) sepia(.6) contrast(1.1)"
+   }
+  ]
  },
  "hole": {
   "sprite": "sprites/extra/hole_v3.webp",
@@ -74,6 +95,16 @@
     "label": "Knocked out",
     "kind": "pose",
     "src": "sprites/extra/c0143_ko.webp"
+   },
+   {
+    "label": "Bog Moss",
+    "kind": "recolour",
+    "filter": "sepia(1) saturate(3) hue-rotate(55deg) brightness(.95)"
+   },
+   {
+    "label": "Ash Bone",
+    "kind": "recolour",
+    "filter": "grayscale(1) brightness(1.15)"
    }
   ]
  },
@@ -89,6 +120,16 @@
     "label": "Knocked out",
     "kind": "pose",
     "src": "sprites/extra/c0144_ko.webp"
+   },
+   {
+    "label": "Rust Beak",
+    "kind": "recolour",
+    "filter": "sepia(1) saturate(4) hue-rotate(-25deg)"
+   },
+   {
+    "label": "Raven Night",
+    "kind": "recolour",
+    "filter": "grayscale(1) brightness(.85) contrast(1.15)"
    }
   ]
  },
