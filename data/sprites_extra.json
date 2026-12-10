@@ -197,6 +197,59 @@
     "label": "New Legendary: death",
     "kind": "pose",
     "src": "sprites/extra/bearer_legend2_ko.webp"
+   },
+   {
+    "label": "Attack pose",
+    "kind": "pose",
+    "src": "sprites/extra/bearer_v2_atk.webp"
+   },
+   {
+    "label": "Knocked out",
+    "kind": "pose",
+    "src": "sprites/extra/bearer_v2_ko.webp"
+   }
+  ],
+  "sprite": "sprites/extra/bearer_v2.webp",
+  "version": {
+   "label": "V2",
+   "note": "new main sprite (Dec 2026)"
+  }
+ },
+ "radiant": {
+  "gallery": [
+   {
+    "label": "Radiant · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/radiant_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/radiant_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/radiant_legend_ko.webp"
+   }
+  ]
+ },
+ "eyianix": {
+  "gallery": [
+   {
+    "label": "Eyianix · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/eyianix_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/eyianix_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/eyianix_legend_ko.webp"
    }
   ]
  }
