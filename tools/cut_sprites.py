@@ -47,6 +47,9 @@ def clean(im, keep=0.004, k=6, pockets=False):
     bg = flood(diff < tol).astype(bool)
     if dark:  # black parts of the sprite touch the black background through thin gaps: seal them
         bg = dilate(flood(~dilate(~bg, k)).astype(bool), k) & bg
+        # gaps the sprite closes in (between hair and face, between legs, eye holes) stay black like the original
+        from scipy import ndimage
+        bg &= ~ndimage.binary_fill_holes(~bg)
     if dark and pockets:  # pure black pockets shut in by puppet strings
         lab, n = label((rgb.max(-1) < 8) & ~bg)
         sizes = np.bincount(lab.ravel()); sizes[0] = 0
@@ -86,7 +89,7 @@ CUTS = [
     ('654e2693-image.png', None, 'tulu_legend'),
     ('0449f187-image.png', (0, .2, .5, 1), 'tulu_legend_atk'),
     ('0449f187-image.png', (.5, .2, 1, 1), 'tulu_legend_ko'),
-    ('5117dcd8-image.jpg', None, 'renku_legend'),
+    ('5117dcd8-image.jpg', None, 'renku_legend', 16),
     ('11ceb211-image.jpg', (0, 0, .53, .86), 'renku_legend_atk', 2, True),
     ('11ceb211-image.jpg', (.53, 0, 1, .86), 'renku_legend_ko'),
     ('90816210-image.jpg', None, 'lovesick_legend'),
@@ -94,7 +97,7 @@ CUTS = [
     ('b4364f89-image.jpg', (.53, .19, 1, 1), 'lovesick_legend_ko'),
     ('1d5507fb-image.jpg', (0, 0, .52, .84), 'void_atk'),
     ('1d5507fb-image.jpg', (.52, 0, 1, .84), 'void_ko'),
-    ('b6fa14e9-image.jpg', None, 'void_legend'),
+    ('b6fa14e9-image.jpg', None, 'void_legend', 16),
     ('c469824d-image.jpg', None, 'void_legend_atk'),
     ('3c70a2e9-image.jpg', None, 'void_legend_ko'),
 ]
