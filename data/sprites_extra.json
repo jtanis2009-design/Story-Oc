@@ -252,5 +252,110 @@
     "src": "sprites/extra/eyianix_legend_ko.webp"
    }
   ]
+ },
+ "vor": {
+  "gallery": [
+   {
+    "label": "Vor · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/vor_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/vor_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/vor_legend_ko.webp"
+   }
+  ]
+ },
+ "tulu": {
+  "gallery": [
+   {
+    "label": "Tulu · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/tulu_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/tulu_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/tulu_legend_ko.webp"
+   }
+  ]
+ },
+ "renku": {
+  "gallery": [
+   {
+    "label": "Renku · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/renku_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/renku_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/renku_legend_ko.webp"
+   }
+  ]
+ },
+ "lovesick": {
+  "gallery": [
+   {
+    "label": "Lovesick · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/lovesick_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/lovesick_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/lovesick_legend_ko.webp"
+   }
+  ]
+ },
+ "void": {
+  "gallery": [
+   {
+    "label": "Attack pose",
+    "kind": "pose",
+    "src": "sprites/extra/void_atk.webp"
+   },
+   {
+    "label": "Knocked out",
+    "kind": "pose",
+    "src": "sprites/extra/void_ko.webp"
+   },
+   {
+    "label": "Void · Legendary",
+    "kind": "skin",
+    "src": "sprites/extra/void_legend.webp"
+   },
+   {
+    "label": "Legendary: attack",
+    "kind": "pose",
+    "src": "sprites/extra/void_legend_atk.webp"
+   },
+   {
+    "label": "Legendary: death",
+    "kind": "pose",
+    "src": "sprites/extra/void_legend_ko.webp"
+   }
+  ]
  }
 }
