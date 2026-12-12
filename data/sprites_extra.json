@@ -326,8 +326,23 @@
     "label": "Legendary: death",
     "kind": "pose",
     "src": "sprites/extra/lovesick_legend_ko.webp"
+   },
+   {
+    "label": "Attack pose",
+    "kind": "pose",
+    "src": "sprites/extra/lovesick_v2_atk.webp"
+   },
+   {
+    "label": "Knocked out",
+    "kind": "pose",
+    "src": "sprites/extra/lovesick_v2_ko.webp"
    }
-  ]
+  ],
+  "sprite": "sprites/extra/lovesick_v2.webp",
+  "version": {
+   "label": "V2",
+   "note": "new main sprite (Dec 2026)"
+  }
  },
  "void": {
   "gallery": [

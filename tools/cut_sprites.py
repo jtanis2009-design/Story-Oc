@@ -104,10 +104,10 @@ def save(im, n, h=360):
     im.save(f'sprites/extra/{n}.webp', 'WEBP', quality=90, method=6); print(n, im.size)
 
 
-def cut(f, box, n, k=6, pockets=False, gentle=None):
+def cut(f, box, n, k=6, pockets=False, gentle=None, keep=0.004):
     im = Image.open(U + f).convert('RGB')
     if box: W, H = im.size; im = im.crop((int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)))
-    save(clean(im, k=k, pockets=pockets, gentle=gentle), n)
+    save(clean(im, keep=keep, k=k, pockets=pockets, gentle=gentle), n)
 
 
 CUTS = [
@@ -125,6 +125,9 @@ CUTS = [
     ('b4364f89-image.jpg', (.53, .19, 1, 1), 'lovesick_legend_ko'),
     ('1d5507fb-image.jpg', (0, 0, .52, .84), 'void_atk'),
     ('1d5507fb-image.jpg', (.52, 0, 1, .84), 'void_ko'),
+    ('7c550b9d-image.jpg', None, 'lovesick_v2'),
+    ('18a5bf61-image.jpg', None, 'lovesick_v2_atk', 6, False, None, .00015),
+    ('6031b621-image.jpg', None, 'lovesick_v2_ko', 6, False, None, .00015),
     ('b6fa14e9-image.jpg', None, 'void_legend', 16),
     ('c469824d-image.jpg', None, 'void_legend_atk'),
     ('3c70a2e9-image.jpg', None, 'void_legend_ko'),
