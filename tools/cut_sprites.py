@@ -37,14 +37,24 @@ def dilate(m, n):
     return m
 
 
-def clean(im, keep=0.004, k=6, pockets=False):
+def clean(im, keep=0.004, k=6, pockets=False, gentle=None):
     a = np.array(im.convert('RGBA')); rgb = a[..., :3].astype(int)
     border = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
     bgc = np.median(border, 0)
     dark = bgc.max() < 40
-    tol = 26 if dark else 30
+    tol = 12 if dark else 30  # black backgrounds are 0-2, the sprites' own black outlines start near 20
     diff = np.abs(rgb - bgc).max(-1)
+    grey = not dark and bgc.min() < 200
+    if grey:  # grey backgrounds carry a soft darker shadow around the sprite: take it too
+        lum = rgb.mean(-1); sat = rgb.max(-1) - rgb.min(-1)
+        floor = 36 if pockets else 55  # the posed sheets have a darker drop shadow, stopped only by the black outline
+        top = bgc.mean() + (6 if pockets else 25)  # the shadow is darker than the background; grey metal is often lighter
+        diff = np.where((sat < (30 if pockets else 22)) & (lum > floor) & (lum < top), 0, 99)
     bg = flood(diff < tol).astype(bool)
+    if gentle:  # area (fractions x0,y0,x1,y1) cut with the plain colour test only, e.g. grey metal near the shadow
+        H, W = bg.shape; x0, y0, x1, y1 = int(gentle[0] * W), int(gentle[1] * H), int(gentle[2] * W), int(gentle[3] * H)
+        plain = flood(np.abs(rgb - bgc).max(-1) < 30).astype(bool)
+        bg[y0:y1, x0:x1] = plain[y0:y1, x0:x1]
     if dark:  # black parts of the sprite touch the black background through thin gaps: seal them
         bg = dilate(flood(~dilate(~bg, k)).astype(bool), k) & bg
         # gaps the sprite closes in (between hair and face, between legs, eye holes) stay black like the original
@@ -54,6 +64,24 @@ def clean(im, keep=0.004, k=6, pockets=False):
         lab, n = label((rgb.max(-1) < 8) & ~bg)
         sizes = np.bincount(lab.ravel()); sizes[0] = 0
         bg |= np.isin(lab, np.nonzero(sizes >= 1500)[0])
+    if grey and pockets:  # background-grey pockets shut in between dreadlocks, arms and cape
+        lab, n = label((sat < 16) & (lum > 80) & (lum < bgc.mean() + 20) & ~bg)
+        sizes = np.bincount(lab.ravel()); sizes[0] = 0
+        for i in np.nonzero(sizes >= 150)[0]:
+            m = lab == i
+            if lum[m].std() < 8: bg |= m  # flat like the background; shaded metal stays
+        for _ in range(2):
+            bg |= dilate(bg, 1) & (sat < 30) & (lum > floor) & (lum < top)
+    if not dark and bgc.min() > 240:  # pure white pockets shut in (inside coils, between threads)
+        # only pockets edged by dark lines (threads, outlines); white highlights edged by light feathers stay
+        lab, n = label((rgb.min(-1) >= 246) & ~bg)
+        sizes = np.bincount(lab.ravel()); sizes[0] = 0
+        for i in np.nonzero(sizes >= 120)[0]:
+            m = lab == i; ys, xs = np.nonzero(m)
+            y0, x0 = max(ys.min() - 6, 0), max(xs.min() - 6, 0)
+            mm = m[y0:ys.max() + 7, x0:xs.max() + 7]
+            ring = dilate(mm, 5) & ~dilate(mm, 1)
+            if (rgb[y0:ys.max() + 7, x0:xs.max() + 7][ring].min(-1) < 120).mean() >= .4: bg |= m
     if not dark:  # soft fringe left by JPEG next to the background
         for _ in range(3):
             bg |= dilate(bg, 1) & (diff < tol * 2)
@@ -76,10 +104,10 @@ def save(im, n, h=360):
     im.save(f'sprites/extra/{n}.webp', 'WEBP', quality=90, method=6); print(n, im.size)
 
 
-def cut(f, box, n, k=6, pockets=False):
+def cut(f, box, n, k=6, pockets=False, gentle=None):
     im = Image.open(U + f).convert('RGB')
     if box: W, H = im.size; im = im.crop((int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)))
-    save(clean(im, k=k, pockets=pockets), n)
+    save(clean(im, k=k, pockets=pockets, gentle=gentle), n)
 
 
 CUTS = [
@@ -87,8 +115,8 @@ CUTS = [
     ('fac8ed7d-image.jpg', (0, .17, .52, 1), 'vor_legend_atk'),
     ('fac8ed7d-image.jpg', (.52, .17, 1, 1), 'vor_legend_ko'),
     ('654e2693-image.png', None, 'tulu_legend'),
-    ('0449f187-image.png', (0, .2, .5, 1), 'tulu_legend_atk'),
-    ('0449f187-image.png', (.5, .2, 1, 1), 'tulu_legend_ko'),
+    ('0449f187-image.png', (0, .2, .5, 1), 'tulu_legend_atk', 6, True, (.78, .55, 1, .9)),
+    ('0449f187-image.png', (.5, .2, 1, 1), 'tulu_legend_ko', 6, True),
     ('5117dcd8-image.jpg', None, 'renku_legend', 16),
     ('11ceb211-image.jpg', (0, 0, .53, .86), 'renku_legend_atk', 2, True),
     ('11ceb211-image.jpg', (.53, 0, 1, .86), 'renku_legend_ko'),
